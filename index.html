@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:07 UTC">
+<meta name="build" content="2026-12-22 20:12 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
 
@@ -672,6 +672,22 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
 @media (max-width:1023px),(max-height:699px){html.zefpage #zef .split.first{padding-top:calc(var(--hh,65px) + 36px)!important}}
 @media (max-width:760px) and (min-height:600px){html.zefpage #zef .split.first{padding-top:calc(var(--hh,65px) + 8px)!important}}
 html.zefpage #zef{scroll-margin-top:0}
+/* C2: short landscape screens — title below the header, compact card, dots in their own rail */
+@media (orientation:landscape) and (max-height:500px){
+ .hv-card{left:auto!important;right:calc(52px + env(safe-area-inset-right,0px))!important;width:min(340px,calc(100vw - 180px))!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;grid-template-columns:96px 1fr!important}
+ .hv-card .cb{min-height:88px!important;padding:10px 38px 10px 12px!important}
+ .hv-card .cm{margin-top:2px!important}
+ .hv-ctrl{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+ .hv-rail{top:calc(var(--hh,65px) + 12px)!important;transform:none!important;right:max(14px,env(safe-area-inset-right,0px))!important;gap:6px!important}
+ .hv-rail button{height:16px!important}
+ .hv-rail button.on,.hv-rail button.on::before{height:32px!important}
+ #house .panel .over{padding-bottom:124px!important}
+ #house .panel .over h1{font-size:28px!important}
+}
+@media (orientation:landscape) and (max-height:360px){#house .panel .over .olead{display:none}}
+/* C3: the footer's wordmark clears the fixed header when snapped to */
+.hfoot{scroll-margin-top:0}
+html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -1118,7 +1134,7 @@ html.zefpage #zef{scroll-margin-top:0}
     if(still){scrollTo(0,to);idx=i;return;}
     anim=true;idx=i;root.style.scrollSnapType='none';const t0=performance.now(),D=1000;
     const step=n=>{const k=Math.min(1,(n-t0)/D);scrollTo(0,from+(to-from)*ease(k));if(k<1)requestAnimationFrame(step);else{root.style.scrollSnapType='';setTimeout(()=>anim=false,120);}};requestAnimationFrame(step);};
-  const cur=()=>{const max=root.scrollHeight-innerHeight;if(scrollY>=max-4)return panels.length-1;let b=0;panels.forEach((p,i)=>{if(Math.abs(p.offsetTop-scrollY)<Math.abs(panels[b].offsetTop-scrollY))b=i;});return b;};
+  const cur=()=>{const max=root.scrollHeight-innerHeight;if(max>innerHeight&&scrollY>=max-4)return panels.length-1;let b=0;panels.forEach((p,i)=>{if(Math.abs(p.offsetTop-scrollY)<Math.abs(panels[b].offsetTop-scrollY))b=i;});return b;};
   addEventListener('wheel',e=>{if(!root.classList.contains('house')||document.getElementById('nav').classList.contains('open'))return;e.preventDefault();if(anim||Math.abs(e.deltaY)<4)return;goTo(cur()+(e.deltaY>0?1:-1));},{passive:false});
   addEventListener('keydown',e=>{if(!root.classList.contains('house')||e.target.closest('input,textarea,select'))return;const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(!k)return;e.preventDefault();if(!anim)goTo(cur()+k);});
 
@@ -1134,13 +1150,13 @@ html.zefpage #zef{scroll-margin-top:0}
   const rail=document.getElementById('hvRail');
   const dots=panels.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(it?'Sezione ':'Section ')+(i+1));b.onclick=()=>goTo(i);rail.appendChild(b);return b;});
   let raf=0,last=-1;
-  const pos=()=>{raf=0;const c=cur();if(c!==last){last=c;dots.forEach((d,i)=>{d.classList.toggle('on',i===c);d.setAttribute('aria-current',i===c?'true':'false');});}
+  const pos=()=>{raf=0;if(!root.classList.contains('house'))return;const c=cur();if(c!==last){last=c;dots.forEach((d,i)=>{d.classList.toggle('on',i===c);d.setAttribute('aria-current',i===c?'true':'false');});}
     const nowVid=scrollY<innerHeight*.5;if(nowVid!==onVid){onVid=nowVid;sync();}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pos);},{passive:true});addEventListener('resize',pos);
   const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn'),hdr=document.getElementById('hdr');
   const closeNav=()=>{if(nav.classList.contains('open'))mb.click();};
   const setCurrent=k=>nav.querySelectorAll('[data-k]').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  const showHouse=(y)=>{closeNav();setCurrent('nHouse');root.classList.remove('zefpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);pos();sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
+  const showHouse=(y)=>{closeNav();setCurrent('nHouse');root.classList.remove('zefpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
   const showProduct=()=>{closeNav();setCurrent('nProducts');root.classList.remove('house','zefpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
   // forward: the card photo grows into the Hand Cream hero (same photo, same framing), the landing steps back
   let busy=false,landY=0;
