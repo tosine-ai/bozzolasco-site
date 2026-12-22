@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:28 UTC">
+<meta name="build" content="2026-12-22 20:38 UTC">
 <meta name="robots" content="noindex, nofollow">
-<script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
+<script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
+if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
+window.BZL=L;window.BZV=V;window.__bzPop=0;
+window.bzHash=function(v,l){l=l||window.BZL;return '#'+l+(v==='product'?(l==='it'?'-crema-mani':'-hand-cream'):v==='zef'?'-zefferino':'');};
+window.bzTitle=function(v){var it=window.BZL==='it';document.title=v==='product'?(it?'Crema mani · Bozzolasco':'Hand Cream · Bozzolasco'):v==='zef'?'Zefferino · Bozzolasco':(it?'La Casa · Bozzolasco':'The House · Bozzolasco');};
+window.bzNav=function(v){window.BZV=v;window.bzTitle(v);var h=window.bzHash(v);try{if(window.__bzPop){return;}if(!window.__bzInit){window.__bzInit=1;history.replaceState({v:v},'',h);return;}
+if(location.hash!==h){var st=history.state||{};try{history.replaceState(Object.assign({},st,{y:scrollY}),'',location.hash)}catch(e){}history.pushState({v:v},'',h);}}catch(e){}
+document.querySelectorAll('[data-langswitch] a[data-l]').forEach(function(a){a.setAttribute('href',window.bzHash(v,a.dataset.l));});};
+if(V!=='product')document.documentElement.classList.add('house');})();</script>
 
 
 <meta name="description" content="Bozzolasco Hand Cream, 50 ml">
@@ -703,6 +711,9 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
 /* the riddle "?" gets a larger tap area without looking bigger */
 #zef #riddle .q{position:relative;z-index:3}
 #zef #riddle .q::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* N3: the menu scrolls on short screens so IT / EN are always reachable */
+#nav{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:500px){#nav ul{margin-top:28px!important;margin-bottom:18px!important;gap:12px!important}#nav ul a{font-size:18px}}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -903,7 +914,7 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
 
 <script>
 (() => {
-  const LANG = location.hash==='#it' ? 'it' : 'en'; document.documentElement.lang = LANG; addEventListener('hashchange', () => location.reload());           // 'it' or 'en', one per URL
+  const LANG = window.BZL==='it' ? 'it' : 'en'; document.documentElement.lang = LANG; addEventListener('hashchange', () => { const m=/^#(it|en)/.exec(location.hash); if((m?m[1]:'en')!==LANG) location.reload(); });           // 'it' or 'en', one per URL
   const URL_OF = {it: '#it', en: '#en'};
   const T = {
     en: {
@@ -984,7 +995,7 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
   })();
   document.getElementById('labels').innerHTML = t.formula.map(([a,b]) => `<div class="label"><b>${a}</b><span>${b}</span></div>`).join('');
   document.querySelectorAll('[data-langswitch]').forEach(el => {
-    el.innerHTML = ['it','en'].map(l => `<a href="${URL_OF[l]}" data-l="${l}" class="${l===LANG?'on':''}" ${l===LANG?'aria-current="true"':''}>${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>');
+    el.innerHTML = ['it','en'].map(l => `<a href="${window.bzHash(window.BZV||'house',l)}" data-l="${l}" class="${l===LANG?'on':''}" ${l===LANG?'aria-current="true"':''}>${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>');
   });
 
   // quantity and cart survive a language switch and a return visit
@@ -1088,8 +1099,8 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
     const pb=document.getElementById('rvPlay'), sb=document.getElementById('rvSound'), fb=document.getElementById('rvFull'), tr=document.getElementById('rvTrack'), fill=document.getElementById('rvFill'), tm=document.getElementById('rvTime'), sec=document.getElementById('ritv');
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches; let userPaused=false;
     const f=x=>{x=Math.max(0,Math.floor(x||0));return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
-    const ui=()=>{ pb.classList.toggle('on',!v.paused); pb.setAttribute('aria-label',v.paused?'Play':'Pause');
-      sb.classList.toggle('on',!v.muted); sb.setAttribute('aria-label',v.muted?'Sound on':'Sound off');
+    const ui=()=>{ pb.classList.toggle('on',!v.paused); pb.setAttribute('aria-label',(window.BZL==='it'?(v.paused?'Riproduci':'Pausa'):(v.paused?'Play':'Pause')));
+      sb.classList.toggle('on',!v.muted); sb.setAttribute('aria-label',(window.BZL==='it'?(v.muted?'Attiva audio':'Disattiva audio'):(v.muted?'Sound on':'Sound off')));
       const d=v.duration||0, p=d?v.currentTime/d*100:0; fill.style.width=p+'%'; tr.setAttribute('aria-valuenow',Math.round(p)); tm.textContent=f(v.currentTime)+' / '+f(d); };
     ['play','pause','timeupdate','loadedmetadata','volumechange'].forEach(e=>v.addEventListener(e,ui));
     pb.onclick=()=>{ if(v.paused){userPaused=false;v.play().catch(()=>{});} else {userPaused=true;v.pause();} };
@@ -1121,7 +1132,7 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
 </script>
 <script>
 {
-  const it=location.hash==='#it';
+  const it=window.BZL==='it';
   const t=it?{title:'La Casa',lead:'Varigotti, Liguria. Dove nascono l’olio d’oliva e la Crema mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
             :{title:'The House',lead:'Varigotti, Liguria. Where the olive oil and the Hand Cream begin.',go:'Discover the Hand Cream',sOn:'Sound on',sOff:'Sound off',pause:'Pause',play:'Play'};
   document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvPrice').textContent='38 €';document.getElementById('hvSize').textContent='Formato 50 ml';document.getElementById('hvGo').setAttribute('aria-label','Scopri la Crema mani');}
@@ -1178,8 +1189,8 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
   const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn'),hdr=document.getElementById('hdr');
   const closeNav=()=>{if(nav.classList.contains('open'))mb.click();};
   const setCurrent=k=>nav.querySelectorAll('[data-k]').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  const showHouse=(y)=>{closeNav();setCurrent('nHouse');root.classList.remove('zefpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
-  const showProduct=()=>{closeNav();setCurrent('nProducts');root.classList.remove('house','zefpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
+  const showHouse=(y)=>{closeNav();setCurrent('nHouse');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
+  const showProduct=()=>{closeNav();setCurrent('nProducts');window.bzNav&&window.bzNav('product');root.classList.remove('house','zefpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
   // forward: the card photo grows into the Hand Cream hero (same photo, same framing), the landing steps back
   let busy=false,landY=0;
   const E='cubic-bezier(.77,0,.18,1)';
@@ -1218,17 +1229,22 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
   const afterMenu=fn=>{if(nav.classList.contains('open')){mb.click();setTimeout(fn,600);}else fn();};
 
   document.querySelectorAll('#hdr a.mark,#nav [data-k="nHouse"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();afterMenu(closeToHouse);}));
-  window.openZef=()=>{if(root.classList.contains('house'))showProduct();closeNav();root.classList.add('zefpage');setCurrent('nZef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
+  window.openZef=()=>{if(root.classList.contains('house')){window.__bzPop++;showProduct();window.__bzPop--;}closeNav();root.classList.add('zefpage');setCurrent('nZef');window.bzNav&&window.bzNav('zef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
   const zl=document.querySelector('#nav [data-k="nZef"]');if(zl)zl.addEventListener('click',e=>{e.preventDefault();afterMenu(()=>openZef());});
   const prod=document.querySelector('#nav [data-k="nProducts"]');if(prod)prod.addEventListener('click',e=>{e.preventDefault();afterMenu(()=>{if(root.classList.contains('house'))document.getElementById('hvGo').click();else scrollTo({top:0,behavior:'smooth'});});});
   const keep=()=>{if(root.classList.contains('at-foot')){if(hdr.classList.contains('over-img'))hdr.classList.remove('over-img');return;}if(root.classList.contains('house')&&!nav.classList.contains('open')&&!hdr.classList.contains('over-img'))hdr.classList.add('over-img');};
   addEventListener('scroll',keep,{passive:true});new MutationObserver(keep).observe(hdr,{attributes:true,attributeFilter:['class']});
-  let s=null;try{s=sessionStorage.getItem('bz_view')}catch(e){}
+  const s=window.BZV;
   if(s==='product')showProduct();else if(s==='zef')openZef();else showHouse();
+  addEventListener('popstate',e=>{const m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(location.hash);const v=m?(m[2]?(m[2]==='zefferino'?'zef':'product'):'house'):'house';
+    if(m&&m[1]!==window.BZL){location.reload();return;}
+    const y=e.state&&typeof e.state.y==='number'?e.state.y:null;window.__bzPop=1;
+    try{if(v==='product')showProduct();else if(v==='zef')openZef();else showHouse(y||0);}finally{window.__bzPop=0;}
+    window.BZV=v;window.bzTitle(v);if(y!==null&&v!=='house')setTimeout(()=>scrollTo(0,y),120);});
 }
 </script>
 <script>
-const ZIT=location.hash==='#it';
+const ZIT=window.BZL==='it';
 if(ZIT)document.querySelectorAll('#zef [data-it]').forEach(e=>{e.textContent=e.dataset.it;});
 (()=>{const d=document.getElementById('dock'),z=document.getElementById('zef');if(!d||!z)return;const f=()=>d.classList.toggle('gone',z.offsetParent!==null&&z.getBoundingClientRect().top<innerHeight*.85);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 
@@ -1361,11 +1377,12 @@ Z.querySelectorAll('.stories .words p').forEach((p,i)=>p.style.transitionDelay=(
 <script>
 (function(){
 const lb=document.createElement('div');lb.className='zlb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-const it=location.hash==='#it';lb.innerHTML='<img alt=""><button type="button">'+(it?'Chiudi':'Close')+'</button>';document.body.appendChild(lb);
+const it=window.BZL==='it';lb.innerHTML='<img alt=""><button type="button">'+(it?'Chiudi':'Close')+'</button>';document.body.appendChild(lb);
 const im=lb.querySelector('img');const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow='';};
 lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
-const open=src=>{im.src=src;lb.classList.add('on');document.documentElement.style.overflow='hidden';};
-document.getElementById('fNext')&&document.getElementById('fNext').addEventListener('click',e=>e.preventDefault());document.querySelectorAll('#zef .pic.full').forEach(f=>{const img=f.querySelector('img');const z=f.querySelector('.zoom');[img,z].forEach(el=>{if(!el)return;el.style.cursor='zoom-in';el.addEventListener('click',e=>{e.preventDefault();open(img.currentSrc||img.src);});});});
+const open=(src,alt)=>{im.src=src;im.alt=alt||'';lb.classList.add('on');document.documentElement.style.overflow='hidden';};
+document.getElementById('fNext')&&document.getElementById('fNext').addEventListener('click',e=>e.preventDefault());document.querySelectorAll('#zef .pic.full').forEach(f=>{const img=f.querySelector('img');const z=f.querySelector('.zoom');[img,z].forEach(el=>{if(!el)return;el.style.cursor='zoom-in';el.addEventListener('click',e=>{e.preventDefault();open(img.currentSrc||img.src,img.alt);});});
+  if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(it?'Ingrandisci: ':'Enlarge: ')+(img.alt||''));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img.currentSrc||img.src,img.alt);}});}});
 })();
 </script>
 
@@ -1386,11 +1403,11 @@ R.querySelectorAll('.yr').forEach(y=>{if(still)y.classList.add('in');else yo.obs
 R.querySelectorAll('.words-in').forEach(p=>{p.textContent=p.textContent;p.classList.add('fl');io.observe(p);});
 })();
 </script>
-<script>(function(){const t=document.querySelector('#zef .triad');if(!t)return;if(location.hash==='#it')t.querySelectorAll('span').forEach(x=>x.textContent=x.dataset.it);t.classList.add('in');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{rootMargin:'0px 0px -30% 0px'});t.querySelectorAll('span').forEach(x=>o.observe(x));setTimeout(()=>{},0);})();</script>
+<script>(function(){const t=document.querySelector('#zef .triad');if(!t)return;if(window.BZL==='it')t.querySelectorAll('span').forEach(x=>x.textContent=x.dataset.it);t.classList.add('in');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{rootMargin:'0px 0px -30% 0px'});t.querySelectorAll('span').forEach(x=>o.observe(x));setTimeout(()=>{},0);})();</script>
 <script>
 (function(){
 const F=document.getElementById('finale');if(!F)return;
-const it=location.hash==='#it';if(it)document.querySelectorAll('#zef .finale [data-it],#zef .fend [data-it]').forEach(e=>e.textContent=e.dataset.it);
+const it=window.BZL==='it';if(it)document.querySelectorAll('#zef .finale [data-it],#zef .fend [data-it]').forEach(e=>e.textContent=e.dataset.it);
 const ph=document.getElementById('fPhoto'),ln=document.getElementById('fLine'),vw=document.getElementById('fVid'),v=document.getElementById('fv'),cp=document.getElementById('fCap');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -1424,7 +1441,7 @@ requestAnimationFrame(frame);
 <script>
 (function(){
 const R=document.getElementById('riddle'),P=document.getElementById('zr');if(!R||!P)return;
-const IT=location.hash==='#it';if(IT)P.querySelectorAll('[data-it]').forEach(e=>e.textContent=e.dataset.it);
+const IT=window.BZL==='it';if(IT)P.querySelectorAll('[data-it]').forEach(e=>e.textContent=e.dataset.it);
 const tip=IT?'Posso farti un indovinello?':'May I ask you a riddle?';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg=document.getElementById('zrCube'),btn=document.getElementById('zrRev'),ans=document.getElementById('zrA');
@@ -1501,7 +1518,7 @@ btn.addEventListener('click',()=>{btn.disabled=true;wt=.999;ptarget=1;start();se
 nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,ans].forEach(e=>e.classList.add('zr-swap','out'));setTimeout(()=>{pos=(pos+1)%RID.length;save();setRiddle(RID[order[pos]]);[box,ans].forEach(e=>e.classList.remove('out'));dispatchEvent(new CustomEvent('zefRiddle',{detail:'open'}));start();},450);});
 })();
 </script>
-<script>(function(){const b=document.getElementById('zMore');if(!b)return;if(location.hash==='#it')b.textContent=b.dataset.it;b.addEventListener('click',e=>{e.preventDefault();window.openZef&&openZef();});})();</script>
+<script>(function(){const b=document.getElementById('zMore');if(!b)return;if(window.BZL==='it')b.textContent=b.dataset.it;b.addEventListener('click',e=>{e.preventDefault();window.openZef&&openZef();});})();</script>
 <script>(function(){const root=document.documentElement;const leave=()=>{if(root.classList.contains('zefpage')){root.classList.remove('zefpage');try{sessionStorage.setItem('bz_view','product')}catch(e){}document.querySelectorAll('#nav ul a').forEach(x=>x.removeAttribute('aria-current'));const pr=document.querySelector('#nav [data-k="nProducts"]');if(pr)pr.setAttribute('aria-current','page');}};
 ['#nav [data-k="nProducts"]','#nav [data-k="nHouse"]','#hdr a.mark','#hvGo'].forEach(q=>document.querySelectorAll(q).forEach(el=>el.addEventListener('click',leave,true)));})();</script>
 <script>(()=>{const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);})();</script>
@@ -1509,3 +1526,39 @@ nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,an
 b.setAttribute('aria-controls','zrA');a.setAttribute('aria-live','polite');
 const sync=()=>{const on=a.classList.contains('on'),nx=n.classList.contains('on');a.setAttribute('aria-hidden',on?'false':'true');n.setAttribute('aria-hidden',nx?'false':'true');n.tabIndex=nx?0:-1;b.setAttribute('aria-expanded',on?'true':'false');};
 [a,n].forEach(e=>new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['class']}));sync();})();</script>
+<script>(()=>{ // N2: keyboard stays inside open panels; closed panels can't be reached; Escape closes; focus returns
+const F='a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+const vis=e=>!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)&&getComputedStyle(e).visibility!=='hidden';
+const watch=(el,isOpen,closeFn)=>{if(!el)return;let back=null,was=false;
+ const key=e=>{if(!isOpen())return;if(e.key==='Escape'){e.preventDefault();closeFn();return;}
+  if(e.key!=='Tab')return;const f=[...el.querySelectorAll(F)].filter(vis);if(!f.length){e.preventDefault();return;}
+  const a=f[0],z=f[f.length-1];if(!el.contains(document.activeElement)){e.preventDefault();a.focus();return;}
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}};
+ const upd=()=>{const o=isOpen();el.inert=!o;if(o&&!was){back=document.activeElement;document.addEventListener('keydown',key,true);
+   setTimeout(()=>{const f=[...el.querySelectorAll(F)].filter(vis);(f[0]||el).focus({preventScroll:true});},60);}
+  if(!o&&was){document.removeEventListener('keydown',key,true);if(back&&document.contains(back))back.focus({preventScroll:true});}
+  was=o;};
+ new MutationObserver(upd).observe(el,{attributes:true,attributeFilter:['class','hidden']});upd();};
+const nav=document.getElementById('nav');watch(nav,()=>nav.classList.contains('open'),()=>document.getElementById('menuBtn').click());
+const dr=document.getElementById('drawer');watch(dr,()=>dr.classList.contains('open'),()=>document.getElementById('close').click());
+const lb=document.querySelector('.zlb');if(lb){lb.tabIndex=-1;watch(lb,()=>lb.classList.contains('on'),()=>lb.click());}
+})();</script>
+<script>(()=>{ // N4: Italian names for buttons, video controls and photo descriptions
+const en={'−':'Decrease quantity','+':'Increase quantity'};
+document.querySelectorAll('[aria-label="−"],[aria-label="+"]').forEach(e=>e.setAttribute('aria-label',en[e.getAttribute('aria-label')]));
+if(window.BZL!=='it')return;
+const T={'Cart':'Carrello','Main':'Menu principale','The House':'La Casa','Drone film of Varigotti and the house among the olive trees':'Ripresa con drone di Varigotti e della casa tra gli ulivi',
+'The jar in the olive trunk':'Il vasetto nel tronco d’olivo','The Hand Cream jar inside an olive trunk':'Il vasetto di Crema mani dentro un tronco d’olivo',
+'The jar on the stone wall':'Il vasetto sul muro di pietra','The Hand Cream jar on a stone wall with an olive branch':'Il vasetto di Crema mani su un muro di pietra con un ramo d’olivo',
+'The stone stairs':'La scala in pietra','Stone stairs at the house':'La scala in pietra della casa',
+'The jar on the stone table on the terrace':'Il vasetto sul tavolo di pietra in terrazza','The Hand Cream jar on a stone on the terrace table, beside a book':'Il vasetto di Crema mani su una pietra del tavolo in terrazza, accanto a un libro',
+'Footer':'Piè di pagina','Email':'Email','Discover the Hand Cream':'Scopri la Crema mani','Sound on':'Attiva audio','Sound off':'Disattiva audio','Pause':'Pausa','Play':'Riproduci','Sections':'Sezioni',
+'Hand Cream':'Crema mani','Bozzolasco Hand Cream':'Crema mani Bozzolasco','Decrease quantity':'Diminuisci quantità','Increase quantity':'Aumenta quantità',
+'The ritual, video':'Il rituale, video','Hands applying the hand cream':'Mani che applicano la crema','Seek':'Avanzamento del video','Full screen':'Schermo intero',
+'Zefferino as a young man, drawn in dots, turning toward the cursor':'Zefferino da giovane, disegnato a punti, che si volta verso il cursore',
+'Zefferino in a suit and tie':'Zefferino in giacca e cravatta','Two men talking under the olive trees':'Due uomini che parlano sotto gli ulivi',
+'Zefferino building the wall, seen from behind':'Zefferino che costruisce il muro, visto di spalle','Close':'Chiudi','Email address':'Indirizzo email'};
+const run=()=>{document.querySelectorAll('[aria-label],img[alt]').forEach(e=>{['aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&T[v])e.setAttribute(a,T[v]);});
+ const al=e.getAttribute('aria-label');if(al&&al.startsWith('Enlarge: ')){const r=al.slice(9);e.setAttribute('aria-label','Ingrandisci: '+(T[r]||r));}});
+ const nc=document.querySelector('#navClose span');if(nc)nc.textContent='Chiudi';};
+run();setTimeout(run,800);})();</script>
