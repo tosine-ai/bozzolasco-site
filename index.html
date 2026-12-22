@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 19:56 UTC">
+<meta name="build" content="2026-12-22 20:07 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
 
@@ -668,6 +668,10 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
 .drawer .tot .note{opacity:.6;font-size:12px}
 .drawer .ck{margin-top:16px;width:100%;height:46px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:13px;cursor:pointer}
 .drawer .ck[disabled]{opacity:.45;cursor:not-allowed}
+/* Z2: the opening always starts below the fixed header */
+@media (max-width:1023px),(max-height:699px){html.zefpage #zef .split.first{padding-top:calc(var(--hh,65px) + 36px)!important}}
+@media (max-width:760px) and (min-height:600px){html.zefpage #zef .split.first{padding-top:calc(var(--hh,65px) + 8px)!important}}
+html.zefpage #zef{scroll-margin-top:0}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -1462,3 +1466,4 @@ nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,an
 <script>(function(){const b=document.getElementById('zMore');if(!b)return;if(location.hash==='#it')b.textContent=b.dataset.it;b.addEventListener('click',e=>{e.preventDefault();window.openZef&&openZef();});})();</script>
 <script>(function(){const root=document.documentElement;const leave=()=>{if(root.classList.contains('zefpage')){root.classList.remove('zefpage');try{sessionStorage.setItem('bz_view','product')}catch(e){}document.querySelectorAll('#nav ul a').forEach(x=>x.removeAttribute('aria-current'));const pr=document.querySelector('#nav [data-k="nProducts"]');if(pr)pr.setAttribute('aria-current','page');}};
 ['#nav [data-k="nProducts"]','#nav [data-k="nHouse"]','#hdr a.mark','#hvGo'].forEach(q=>document.querySelectorAll(q).forEach(el=>el.addEventListener('click',leave,true)));})();</script>
+<script>(()=>{const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);})();</script>
