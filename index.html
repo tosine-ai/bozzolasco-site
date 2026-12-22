@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:26 UTC">
+<meta name="build" content="2026-12-22 20:28 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
 
@@ -698,6 +698,11 @@ html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
 /* Zefferino: Jost throughout; only the riddle question keeps the typewriter face */
 html body #zef#zef#zef,html body #zef#zef#zef *:not(.zr-q):not(svg):not(svg *){font-family:"Jost","Century Gothic",system-ui,sans-serif!important}
 html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
+/* video buttons show only on the film, not on the still photos */
+.hv-ctrl{transition:opacity .35s ease}.hv-ctrl.off{opacity:0;pointer-events:none}
+/* the riddle "?" gets a larger tap area without looking bigger */
+#zef #riddle .q{position:relative;z-index:3}
+#zef #riddle .q::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -1088,7 +1093,7 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
       const d=v.duration||0, p=d?v.currentTime/d*100:0; fill.style.width=p+'%'; tr.setAttribute('aria-valuenow',Math.round(p)); tm.textContent=f(v.currentTime)+' / '+f(d); };
     ['play','pause','timeupdate','loadedmetadata','volumechange'].forEach(e=>v.addEventListener(e,ui));
     pb.onclick=()=>{ if(v.paused){userPaused=false;v.play().catch(()=>{});} else {userPaused=true;v.pause();} };
-    sb.onclick=()=>{ v.muted=!v.muted; if(!v.muted&&v.paused){userPaused=false;v.play().catch(()=>{});} };
+    sb.onclick=()=>{ v.muted=!v.muted; if(!v.muted&&v.paused&&!userPaused){v.play().catch(()=>{});} };
     fb.onclick=()=>{ const d=document; if(d.fullscreenElement){d.exitFullscreen().catch(()=>{});return;}
       if(sec.requestFullscreen) sec.requestFullscreen().catch(()=>{ if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
       else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
@@ -1136,8 +1141,8 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
   {const card=document.getElementById('hvGo');if(root.classList.contains('card-wait')){setTimeout(()=>{card.classList.add('card-intro');requestAnimationFrame(()=>root.classList.remove('card-wait'));setTimeout(()=>card.classList.remove('card-intro'),1800);},2600);}}
   const snd=document.getElementById('hvSnd'),pp=document.getElementById('hvPP');
   const ui=()=>{snd.classList.toggle('on',!v.muted);snd.setAttribute('aria-label',v.muted?t.sOn:t.sOff);pp.classList.toggle('paused',paused);pp.setAttribute('aria-label',paused?t.play:t.pause);};
-  const sync=()=>{if(root.classList.contains('house')&&onVid&&!paused&&ready)v.play().catch(()=>{});else v.pause();ui();};
-  snd.onclick=()=>{v.muted=!v.muted;if(!v.muted)paused=false;sync();};
+  const sync=()=>{if(root.classList.contains('house')&&onVid&&!paused&&ready)v.play().catch(()=>{});else v.pause();ui();const hc=document.querySelector('.hv-ctrl');if(hc){hc.classList.toggle('off',!onVid);hc.querySelectorAll('button').forEach(b=>b.tabIndex=onVid?0:-1);}};
+  snd.onclick=()=>{v.muted=!v.muted;sync();};
   pp.onclick=()=>{paused=!paused;sync();};
   // straight scroller: thumb length = one panel, moves smoothly with scroll
 
@@ -1500,3 +1505,7 @@ nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,an
 <script>(function(){const root=document.documentElement;const leave=()=>{if(root.classList.contains('zefpage')){root.classList.remove('zefpage');try{sessionStorage.setItem('bz_view','product')}catch(e){}document.querySelectorAll('#nav ul a').forEach(x=>x.removeAttribute('aria-current'));const pr=document.querySelector('#nav [data-k="nProducts"]');if(pr)pr.setAttribute('aria-current','page');}};
 ['#nav [data-k="nProducts"]','#nav [data-k="nHouse"]','#hdr a.mark','#hvGo'].forEach(q=>document.querySelectorAll(q).forEach(el=>el.addEventListener('click',leave,true)));})();</script>
 <script>(()=>{const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);})();</script>
+<script>(()=>{const a=document.getElementById('zrA'),n=document.getElementById('zrNext'),b=document.getElementById('zrRev');if(!a||!n||!b)return;
+b.setAttribute('aria-controls','zrA');a.setAttribute('aria-live','polite');
+const sync=()=>{const on=a.classList.contains('on'),nx=n.classList.contains('on');a.setAttribute('aria-hidden',on?'false':'true');n.setAttribute('aria-hidden',nx?'false':'true');n.tabIndex=nx?0:-1;b.setAttribute('aria-expanded',on?'true':'false');};
+[a,n].forEach(e=>new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['class']}));sync();})();</script>
