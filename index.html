@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:38 UTC">
+<meta name="build" content="2026-12-22 20:40 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -714,6 +714,8 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
 /* N3: the menu scrolls on short screens so IT / EN are always reachable */
 #nav{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:500px){#nav ul{margin-top:28px!important;margin-bottom:18px!important;gap:12px!important}#nav ul a{font-size:18px}}
+/* La Casa photos on tall phone screens: keep the whole jar in frame */
+@media (max-aspect-ratio:3/4){#hp2 img{object-position:64% 45%!important}#hp3 img{object-position:31% 55%!important}}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -1107,6 +1109,7 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
     sb.onclick=()=>{ v.muted=!v.muted; if(!v.muted&&v.paused&&!userPaused){v.play().catch(()=>{});} };
     fb.onclick=()=>{ const d=document; if(d.fullscreenElement){d.exitFullscreen().catch(()=>{});return;}
       if(sec.requestFullscreen) sec.requestFullscreen().catch(()=>{ if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      else if(sec.webkitRequestFullscreen) sec.webkitRequestFullscreen();
       else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
     const seek=x=>{ const r=tr.getBoundingClientRect(); if(v.duration) v.currentTime=Math.min(1,Math.max(0,(x-r.left)/r.width))*v.duration; };
     let drag=false; tr.addEventListener('pointerdown',e=>{drag=true;tr.setPointerCapture(e.pointerId);seek(e.clientX)});
