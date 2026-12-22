@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 07:42 UTC">
+<meta name="build" content="2026-12-22 19:56 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
 
@@ -654,6 +654,20 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
  html #zef .split.stories{padding-bottom:48px!important}
  html #zef .split.solo{padding-top:72px!important}
 }
+/* M3: on short screens the hero fits the screen, so the name sits above the buy bar */
+@media (max-height:600px){.single{min-height:0}}
+/* M4: options panel never runs under the header or off the side */
+.opts{max-width:calc(100vw - 32px);max-height:calc(100svh - 65px - 96px - env(safe-area-inset-bottom,0px));overflow:auto;box-sizing:border-box}
+.opts .row{min-width:0;gap:12px}.opts .row>*{min-width:0}.opts .sel,.opts select{max-width:100%}
+.opts .one{font-family:var(--mono);font-size:13px}
+/* M5: cart amounts and checkout */
+.drawer .lp{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;margin-top:6px;opacity:.75}
+.drawer .tot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:grid;gap:8px;font-family:var(--mono);font-size:13px}
+.drawer .tot div{display:flex;justify-content:space-between}
+.drawer .tot .sum{font-size:15px}
+.drawer .tot .note{opacity:.6;font-size:12px}
+.drawer .ck{margin-top:16px;width:100%;height:46px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:13px;cursor:pointer}
+.drawer .ck[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -711,7 +725,7 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
 
   <div class="dock" id="dock">
     <div class="opts" id="opts" hidden>
-      <div class="row"><label for="sizeSel" data-k="size"></label><span class="sel"><select id="sizeSel"><option value="50">50 ml — 1.69 fl. oz.</option></select></span></div>
+      <div class="row"><span data-k="size"></span><span class="one" id="sizeSel">50 ml — 1.69 fl. oz.</span></div>
       <div class="row"><span data-k="price"></span><span class="price" data-k="priceVal"></span></div>
       <div class="row"><span data-k="qty"></span>
         <div class="qty"><button type="button" id="minus" aria-label="−">−</button><output id="q">1</output><button type="button" id="plus" aria-label="+">+</button></div>
@@ -867,7 +881,7 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
       formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract','Completes the blend of botanical extracts.'],['Vitamin E','Known for its antioxidant properties.']],
       r1:'Take a small amount of cream.', r2:'Gently massage it into your hands.', r3:'Work from your wrists to your fingertips, paying special attention to your cuticles.', r4:'Reapply as needed.', rTitle:'The ritual', rText:'Gently massage a small amount of cream into your hands, working from your wrists to your fingertips. Pay special attention to your cuticles. Reapply as needed.',
       iTitle:'Ingredients', sTitle:'Shipping and returns', sText:'View delivery options and our returns policy.',
-      empty:'Your cart is empty.', remove:'Remove', lineName:'Hand Cream', title:'Hand Cream', foot:'Hand Cream, 50 ml', added:'Added to your cart', proto:'Prototype: checkout will be connected once the shop system is chosen.',
+      empty:'Your cart is empty.', remove:'Remove', lineName:'Hand Cream', title:'Hand Cream', foot:'Hand Cream, 50 ml', added:'Added to your cart', proto:'Prototype: checkout will be connected once the shop system is chosen.', unit:'per unit', subtotal:'Subtotal', shipNote:'Shipping calculated at checkout.', checkout:'Checkout', addN:'Add', 
       ask:'Visualizzare questa pagina in italiano?', go:'Passa all’italiano', stay:'Stay in English'
     },
     it: {
@@ -880,7 +894,7 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
       formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto','Completa la componente botanica della formula.'],['Vitamina E','Dalle proprietà antiossidanti.']],
       r1:'Prelevare una piccola quantità di crema.', r2:'Massaggiare delicatamente le mani.', r3:'Dal polso fino alla punta delle dita, soffermandosi sulle cuticole.', r4:'Ripetere il gesto secondo necessità.', rTitle:'Il rituale', rText:'Prelevare una piccola quantità di crema e massaggiare delicatamente le mani, dal polso fino alla punta delle dita, soffermandosi sulle cuticole. Ripetere il gesto secondo necessità.',
       iTitle:'Ingredienti', sTitle:'Spedizioni e resi', sText:'Consulta le modalità di consegna e le condizioni di reso.',
-      empty:'Il carrello è vuoto.', remove:'Rimuovi', lineName:'Crema mani', title:'Crema mani', foot:'Crema mani, 50 ml', added:'Aggiunto al carrello', proto:'Prototipo: il pagamento sarà collegato dopo la scelta del sistema di vendita.',
+      empty:'Il carrello è vuoto.', remove:'Rimuovi', lineName:'Crema mani', title:'Crema mani', foot:'Crema mani, 50 ml', added:'Aggiunto al carrello', proto:'Prototipo: il pagamento sarà collegato dopo la scelta del sistema di vendita.', unit:'cad.', subtotal:'Subtotale', shipNote:'Spedizione calcolata al checkout.', checkout:'Procedi al pagamento', addN:'Aggiungi', 
       ask:'View this page in English?', go:'Switch to English', stay:'Resta in italiano'
     }
   };
@@ -941,7 +955,11 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
   // quantity and cart survive a language switch and a return visit
   let q = Math.max(1, +store.get('bz_qty') || 1), cart = Math.max(0, +store.get('bz_cart') || 0);
   const qEl = document.getElementById('q'), cEl = document.getElementById('count');
-  const draw = () => { qEl.textContent = q; cEl.textContent = cart; store.set('bz_qty', q); store.set('bz_cart', cart); };
+  const PRICE = 38, eur = n => LANG==='it' ? n+' €' : '€'+n;
+  const addLbl = document.querySelector('#add [data-k="add"]');
+  const draw = () => { qEl.textContent = q; cEl.textContent = cart; store.set('bz_qty', q); store.set('bz_cart', cart);
+    if (addLbl) addLbl.textContent = q > 1 ? `${t.addN} ${q} · ${eur(q*PRICE)}` : `${innerWidth<400?t.addN:t.add} · ${eur(PRICE)}`; };
+  addEventListener('resize', () => draw());
   document.getElementById('minus').onclick = () => { q = Math.max(1, q - 1); draw(); };
   document.getElementById('plus').onclick = () => { q = Math.min(20, q + 1); draw(); };
   const drawer = document.getElementById('drawer'), shade = document.getElementById('shade');
@@ -953,7 +971,10 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
       <div class="lt"><b>${t.lineName}</b><span class="mono">50 ml</span></div>
       ${lastMsg ? `<small class="msg">${lastMsg}</small>` : ''}
       <div class="lc"><div class="qty sm"><button type="button" data-c="-" aria-label="−">−</button><output>${cart}</output><button type="button" data-c="+" aria-label="+">+</button></div>
-      <button type="button" class="rm" data-c="x">${t.remove}</button></div></div></div>`;
+      <button type="button" class="rm" data-c="x">${t.remove}</button></div>
+      <div class="lp"><span>${eur(PRICE)} ${t.unit}</span><span>${eur(cart*PRICE)}</span></div></div></div>
+      <div class="tot"><div class="sum"><span>${t.subtotal}</span><span>${eur(cart*PRICE)}</span></div><div class="note">${t.shipNote}</div></div>
+      <button type="button" class="ck" disabled>${t.checkout}</button>`;
   };
   document.getElementById('lines').addEventListener('click', e => {
     const c = e.target.closest('[data-c]'); if (!c) return;
@@ -990,7 +1011,7 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
   const blurIn = () => { document.body.classList.add('mb'); blurTo([[9, 9, 500]]); };
   const blurOut = () => blurTo([[0, 0, 380]], () => document.body.classList.remove('mb'));
   const closeCart = () => { drawer.classList.remove('open'); shade.classList.remove('on'); blurOut(); };
-  document.getElementById('add').onclick = () => { cart += q; draw(); openCart(t.added); };
+  document.getElementById('add').onclick = () => { cart += q; q = 1; draw(); openCart(t.added); };
   document.getElementById('cartBtn').onclick = () => openCart('');
   (()=>{const d=document.getElementById('dock'),dark=[document.getElementById('ritv'),document.querySelector('footer')].filter(Boolean);
     const chk=()=>{const r=d.querySelector('.dockbar').getBoundingClientRect(),y=(r.top+r.bottom)/2;
@@ -1002,7 +1023,11 @@ html #zef h1,html #zef h2,html #zef .year .words h2{font-family:"Jost","Century 
     b.onclick=e=>{e.stopPropagation();set(o.hidden)};
     document.addEventListener('click',e=>{if(!o.hidden&&!o.contains(e.target))set(false)});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-    o.querySelector('.ship').addEventListener('click',()=>set(false));
+    o.querySelector('.ship').addEventListener('click',e=>{e.preventDefault();set(false);
+      const d=document.getElementById('shipping');d.open=true;const sm=d.querySelector('summary');
+      const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
+      scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      sm.setAttribute('tabindex','-1');setTimeout(()=>sm.focus({preventScroll:true}),400);});
   })();
   document.getElementById('close').onclick = closeCart; shade.onclick = closeCart;
   draw();
@@ -1237,6 +1262,7 @@ let loaded=0;const go=()=>{if(++loaded===2){gl.uniform1i(U('img'),0);gl.uniform1
 tex(0,'p/zef/portrait.jpg',go);tex(1,'p/zef/portrait_depth.png',go);
 const rq={mode:false,nod:0,hover:false,z:0};addEventListener('zefRiddle',e=>{if(e.detail==='hover')rq.hover=true;if(e.detail==='unhover')rq.hover=false;if(e.detail==='open')rq.mode=true;if(e.detail==='close')rq.mode=false;if(e.detail==='answer'){rq.mode=true;rq.nod=performance.now();}});
 let rv=0,ovr=null,lastPh=false,lt=0,lz=0,it0=-1,zcx=.513,zcy=.375,zt=1,zz=1,ex=0,ey=0,tex_=0,tey=0,tx=0,ty=0,mx=0,my=0,cx=-1e5,cy=-1e5,last=0,touch=false;
+ztb.onclick=function(){ovr=rv>.5?0:1;setLbl(ovr===1);};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth*.45)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.35))/(innerHeight*.5)));const dpr=cv.width/r.width;cx=(e.clientX-r.left)*dpr;cy=(e.clientY-r.top)*dpr;last=performance.now();touch=e.pointerType==='touch';},{passive:true});
 document.addEventListener('pointerleave',()=>{cx=cy=-1e5;});
