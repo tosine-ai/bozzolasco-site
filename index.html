@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:12 UTC">
+<meta name="build" content="2026-12-22 20:17 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("house")}catch(e){document.documentElement.classList.add("house")}</script>
 
@@ -688,6 +688,13 @@ html.zefpage #zef{scroll-margin-top:0}
 /* C3: the footer's wordmark clears the fixed header when snapped to */
 .hfoot{scroll-margin-top:0}
 html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
+/* C4: footer items without a page yet read as plain text */
+.hfoot .hf-t{display:block;opacity:.55;cursor:default}
+/* Z3: Chapter II announced, not yet a link */
+#zef .fch.soon{cursor:default}
+#zef .fch.soon .fch-t{border-bottom-color:transparent}
+#zef .fch.soon .fch-t::after{content:none}
+#zef .fch-s{font-family:var(--mono);font-size:15px;color:var(--soft)}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -706,9 +713,9 @@ html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
         <form class="hf-form" id="hfForm" novalidate><input type="email" id="hfEmail" aria-label="Email" placeholder="Email address" autocomplete="email"><button type="submit" data-hf="sub">Sign up</button></form>
         <p class="hf-msg" id="hfMsg" role="status"></p>
       </div>
-      <div class="hf-col"><p class="hf-h" data-hf="h1">Customer care</p><a href="#" data-hf="c1">Contact</a><a href="#" data-hf="c2">Shipping</a><a href="#" data-hf="c3">Returns</a><a href="#" data-hf="c4">FAQ</a></div>
-      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#" data-hf="b1" id="hfHouse">The House</a><a href="#" data-hf="b2" id="hfHand">Hand Cream</a><a href="#" data-hf="b3">Face Cream, coming soon</a><a href="#" data-hf="b4">Story</a></div>
-      <div class="hf-col"><p class="hf-h" data-hf="h3">Legal</p><a href="#" data-hf="l1">Terms and conditions</a><a href="#" data-hf="l2">Privacy policy</a><a href="#" data-hf="l3">Cookie policy</a><a href="#" data-hf="l4">Legal notice</a></div>
+      <div class="hf-col"><p class="hf-h" data-hf="h1">Customer care</p><span class="hf-t" data-hf="c1">Contact</span><a href="#" data-hf="c2" id="hfShip">Shipping</a><a href="#" data-hf="c3" id="hfRet">Returns</a><span class="hf-t" data-hf="c4">FAQ</span></div>
+      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#" data-hf="b1" id="hfHouse">The House</a><a href="#" data-hf="b2" id="hfHand">Hand Cream</a><span class="hf-t" data-hf="b3">Face Cream, coming soon</span><a href="#" data-hf="b4" id="hfStory">Story</a></div>
+      <div class="hf-col"><p class="hf-h" data-hf="h3">Legal</p><span class="hf-t" data-hf="l1">Terms and conditions</span><span class="hf-t" data-hf="l2">Privacy policy</span><span class="hf-t" data-hf="l3">Cookie policy</span><span class="hf-t" data-hf="l4">Legal notice</span></div>
     </div>
     <div class="hf-bar"><span>Varigotti, Liguria</span><span>Instagram</span><span>© 2026 Bozzolasco</span></div>
   </footer>
@@ -869,7 +876,7 @@ html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
 
 <div class="fend">
   <p data-it="È così che, sulle alture di Varigotti, è nata la casa.">And that is how, in the hills above Varigotti, the house came to be.</p>
-  <a class="fch" href="#" id="fNext"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span></a>
+  <div class="fch soon" id="fNext" aria-disabled="true"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span><span class="fch-s" data-it="In arrivo">Coming soon</span></div>
 </div>
 </section>
 </main>
@@ -1043,6 +1050,10 @@ html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
     b.onclick=e=>{e.stopPropagation();set(o.hidden)};
     document.addEventListener('click',e=>{if(!o.hidden&&!o.contains(e.target))set(false)});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+    window.openShip=()=>{const d=document.getElementById('shipping');if(!d)return;d.open=true;const sm=d.querySelector('summary');
+      const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
+      scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      sm.setAttribute('tabindex','-1');setTimeout(()=>sm.focus({preventScroll:true}),400);};
     o.querySelector('.ship').addEventListener('click',e=>{e.preventDefault();set(false);
       const d=document.getElementById('shipping');d.open=true;const sm=d.querySelector('summary');
       const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
@@ -1146,6 +1157,9 @@ html.house .hfoot{padding-top:calc(var(--hh,65px) + 24px)!important}
     ft.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
     document.getElementById('hfHouse').addEventListener('click',()=>goTo(0));
     document.getElementById('hfHand').addEventListener('click',()=>document.getElementById('hvGo').click());
+    const toShip=e=>{e.preventDefault();document.getElementById('hvGo').click();setTimeout(()=>window.openShip&&window.openShip(),1500);};
+    document.getElementById('hfShip').addEventListener('click',toShip);document.getElementById('hfRet').addEventListener('click',toShip);
+    document.getElementById('hfStory').addEventListener('click',e=>{e.preventDefault();window.openZef&&window.openZef();});
   }
   const rail=document.getElementById('hvRail');
   const dots=panels.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(it?'Sezione ':'Section ')+(i+1));b.onclick=()=>goTo(i);rail.appendChild(b);return b;});
