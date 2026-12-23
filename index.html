@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-22 20:40 UTC">
+<meta name="build" content="2026-12-23 20:42 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -710,7 +710,11 @@ html body #zef#zef#zef .zr-q{font-family:var(--mono)!important}
 .hv-ctrl{transition:opacity .35s ease}.hv-ctrl.off{opacity:0;pointer-events:none}
 /* the riddle "?" gets a larger tap area without looking bigger */
 #zef #riddle .q{position:relative;z-index:3}
-#zef #riddle .q::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+#zef #riddle .q::before{content:none}
+html #zef #riddle .q{width:44px!important;height:44px!important;margin:-14px -14px -14px calc(.3em - 14px)!important;border:0!important;border-radius:0!important;vertical-align:middle!important;
+ background:radial-gradient(circle,transparent 7.5px,currentColor 7.6px,currentColor 8.4px,transparent 8.5px)!important}
+html #zef #riddle .q:hover,html #zef #riddle .q:focus-visible{background:radial-gradient(circle,var(--ink) 8.4px,transparent 8.5px)!important;color:var(--paper)!important}
+html #zef #zr .zr-q:focus{outline:none}
 /* N3: the menu scrolls on short screens so IT / EN are always reachable */
 #nav{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:500px){#nav ul{margin-top:28px!important;margin-bottom:18px!important;gap:12px!important}#nav ul a{font-size:18px}}
@@ -1518,7 +1522,7 @@ function tick(n){const dt=Math.min(.05,(n-(last||n))/1000);last=n;if(!still)ang+
 function start(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
 setRiddle(cur);
 btn.addEventListener('click',()=>{btn.disabled=true;wt=.999;ptarget=1;start();setTimeout(()=>{ans.classList.add('on');nextB.classList.add('on');dispatchEvent(new CustomEvent('zefRiddle',{detail:'answer'}));},still?0:1400);});
-nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,ans].forEach(e=>e.classList.add('zr-swap','out'));setTimeout(()=>{pos=(pos+1)%RID.length;save();setRiddle(RID[order[pos]]);[box,ans].forEach(e=>e.classList.remove('out'));dispatchEvent(new CustomEvent('zefRiddle',{detail:'open'}));start();},450);});
+nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,ans].forEach(e=>e.classList.add('zr-swap','out'));setTimeout(()=>{pos=(pos+1)%RID.length;save();setRiddle(RID[order[pos]]);[box,ans].forEach(e=>e.classList.remove('out'));dispatchEvent(new CustomEvent('zefRiddle',{detail:'open'}));start();const zq=P.querySelector('.zr-q');if(zq){zq.tabIndex=-1;zq.focus({preventScroll:true});}},450);});
 })();
 </script>
 <script>(function(){const b=document.getElementById('zMore');if(!b)return;if(window.BZL==='it')b.textContent=b.dataset.it;b.addEventListener('click',e=>{e.preventDefault();window.openZef&&openZef();});})();</script>
