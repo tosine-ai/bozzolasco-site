@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-23 20:50 UTC">
+<meta name="build" content="2026-12-23 21:32 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -720,6 +720,15 @@ html #zef #zr .zr-q:focus{outline:none}
 @media (max-height:500px){#nav ul{margin-top:28px!important;margin-bottom:18px!important;gap:12px!important}#nav ul a{font-size:18px}}
 /* La Casa photos on tall phone screens: keep the whole jar in frame */
 @media (max-aspect-ratio:3/4){#hp2 img{object-position:64% 45%!important}#hp3 img{object-position:31% 55%!important}}
+/* R1: cart never taller than the screen; contents scroll, Close stays visible */
+.drawer{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.drawer h4{position:sticky;top:-22px;background:var(--paper);margin:-22px -22px 14px!important;padding:22px 22px 10px;z-index:1}
+@media (max-height:500px){.drawer{padding-top:16px}.drawer h4{top:-16px;margin-top:-16px!important;padding-top:16px}}
+/* R2: the tall footer is one snap area that can be scrolled through */
+.hfoot{scroll-snap-align:start;scroll-snap-stop:normal}
+/* R4: narrow phones — email field and button stack */
+@media (max-width:360px){.hf-form{flex-wrap:wrap}.hf-form input{flex:1 1 100%}.hf-form button{flex:1 1 100%}}
+html.house.nosnap{scroll-snap-type:none!important}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -1080,12 +1089,12 @@ html #zef #zr .zr-q:focus{outline:none}
     window.openShip=()=>{const d=document.getElementById('shipping');if(!d)return;d.open=true;const sm=d.querySelector('summary');
       const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
       scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      sm.setAttribute('tabindex','-1');setTimeout(()=>sm.focus({preventScroll:true}),400);};
+      setTimeout(()=>sm.focus({preventScroll:true}),400);};
     o.querySelector('.ship').addEventListener('click',e=>{e.preventDefault();set(false);
       const d=document.getElementById('shipping');d.open=true;const sm=d.querySelector('summary');
       const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
       scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      sm.setAttribute('tabindex','-1');setTimeout(()=>sm.focus({preventScroll:true}),400);});
+      setTimeout(()=>sm.focus({preventScroll:true}),400);});
   })();
   document.getElementById('close').onclick = closeCart; shade.onclick = closeCart;
   draw();
@@ -1174,8 +1183,11 @@ html #zef #zr .zr-q:focus{outline:none}
     anim=true;idx=i;root.style.scrollSnapType='none';const t0=performance.now(),D=1000;
     const step=n=>{const k=Math.min(1,(n-t0)/D);scrollTo(0,from+(to-from)*ease(k));if(k<1)requestAnimationFrame(step);else{root.style.scrollSnapType='';setTimeout(()=>anim=false,120);}};requestAnimationFrame(step);};
   const cur=()=>{const max=root.scrollHeight-innerHeight;if(max>innerHeight&&scrollY>=max-4)return panels.length-1;let b=0;panels.forEach((p,i)=>{if(Math.abs(p.offsetTop-scrollY)<Math.abs(panels[b].offsetTop-scrollY))b=i;});return b;};
-  addEventListener('wheel',e=>{if(!root.classList.contains('house')||document.getElementById('nav').classList.contains('open'))return;e.preventDefault();if(anim||Math.abs(e.deltaY)<4)return;goTo(cur()+(e.deltaY>0?1:-1));},{passive:false});
-  addEventListener('keydown',e=>{if(!root.classList.contains('house')||e.target.closest('input,textarea,select'))return;const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(!k)return;e.preventDefault();if(!anim)goTo(cur()+k);});
+  const ftEl=document.getElementById('hfoot');const freeFoot=()=>{const on=root.classList.contains('house')&&ftEl&&ftEl.offsetHeight>innerHeight+4&&scrollY>=ftEl.offsetTop-4;root.classList.toggle('nosnap',!!on);};
+  addEventListener('scroll',freeFoot,{passive:true});addEventListener('resize',freeFoot);
+  const inFoot=d=>{const ft=document.getElementById('hfoot');if(!ft||ft.offsetHeight<=innerHeight+4)return false;const top=ft.offsetTop,bot=top+ft.offsetHeight-innerHeight;if(scrollY<top-4)return false;return d>0?scrollY<bot-2:scrollY>top+2;};
+  addEventListener('wheel',e=>{if(!root.classList.contains('house')||document.getElementById('nav').classList.contains('open'))return;if(inFoot(e.deltaY>0?1:-1))return;e.preventDefault();if(e.deltaY>0&&ftEl&&scrollY>=ftEl.offsetTop-4)return;if(anim||Math.abs(e.deltaY)<4)return;goTo(cur()+(e.deltaY>0?1:-1));},{passive:false});
+  addEventListener('keydown',e=>{if(!root.classList.contains('house')||e.target.closest('input,textarea,select'))return;const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(!k)return;if(e.key===' '&&e.target.closest('button,a'))return;if(inFoot(k))return;e.preventDefault();if(k>0&&ftEl&&scrollY>=ftEl.offsetTop-4)return;if(!anim)goTo(cur()+k);});
 
   { const ft=document.getElementById('hfoot');
     new IntersectionObserver(es=>es.forEach(e=>{root.classList.toggle('at-foot',e.intersectionRatio>.3);dispatchEvent(new Event('scroll'));}),{threshold:[0,.3,.6]}).observe(ft);
