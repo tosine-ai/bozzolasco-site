@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-23 20:42 UTC">
+<meta name="build" content="2026-12-23 20:49 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -1034,7 +1034,9 @@ html #zef #zr .zr-q:focus{outline:none}
     if (c.dataset.c === '+') cart = Math.min(20, cart + 1);
     if (c.dataset.c === '-') cart = Math.max(0, cart - 1);
     if (c.dataset.c === 'x') cart = 0;
-    draw(); renderCart();
+    const k = c.dataset.c; draw(); renderCart();
+    const L = document.getElementById('lines'); const again = cart > 0 && L.querySelector(`[data-c="${k}"]`);
+    (again || document.getElementById('close')).focus({preventScroll:true});
   });
   const openCart = (msg) => {
     lastMsg = msg; renderCart();
