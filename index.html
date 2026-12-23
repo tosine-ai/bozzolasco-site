@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-23 20:49 UTC">
+<meta name="build" content="2026-12-23 20:50 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -268,7 +268,7 @@ main .ymal h2{margin:0 0 40px;text-align:left;font-family:var(--futura);font-wei
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("card-wait")}catch(e){document.documentElement.classList.add("card-wait")}</script>
 <header id="hdr" class="over-img">
   <div class="bar wrap">
-    <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button></div>
+    <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button></div>
     <a class="mark" href="/">Bozzolasco</a>
     <div class="tools">
       <div class="lang" data-langswitch></div>
@@ -1568,6 +1568,6 @@ const T={'Cart':'Carrello','Main':'Menu principale','The House':'La Casa','Drone
 'Zefferino in a suit and tie':'Zefferino in giacca e cravatta','Two men talking under the olive trees':'Due uomini che parlano sotto gli ulivi',
 'Zefferino building the wall, seen from behind':'Zefferino che costruisce il muro, visto di spalle','Close':'Chiudi','Email address':'Indirizzo email'};
 const run=()=>{document.querySelectorAll('[aria-label],img[alt]').forEach(e=>{['aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&T[v])e.setAttribute(a,T[v]);});
- const al=e.getAttribute('aria-label');if(al&&al.startsWith('Enlarge: ')){const r=al.slice(9);e.setAttribute('aria-label','Ingrandisci: '+(T[r]||r));}});
+ const al=e.getAttribute('aria-label');const pre=al&&(al.startsWith('Enlarge: ')?9:al.startsWith('Ingrandisci: ')?13:0);if(pre){const r=al.slice(pre);e.setAttribute('aria-label','Ingrandisci: '+(T[r]||r));}});
  const nc=document.querySelector('#navClose span');if(nc)nc.textContent='Chiudi';};
 run();setTimeout(run,800);})();</script>
