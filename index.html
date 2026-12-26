@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-23 21:32 UTC">
+<meta name="build" content="2026-12-26 22:08 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
 if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
@@ -729,6 +729,34 @@ html #zef #zr .zr-q:focus{outline:none}
 /* R4: narrow phones — email field and button stack */
 @media (max-width:360px){.hf-form{flex-wrap:wrap}.hf-form input{flex:1 1 100%}.hf-form button{flex:1 1 100%}}
 html.house.nosnap{scroll-snap-type:none!important}
+/* brief 24 Dec: no grey panel behind the opening portrait */
+html #zef .split.first .pic{background-color:transparent!important;background:none!important}
+/* brief 24 Dec: new La Casa photographs and crops */
+#house #hp3 img{object-position:50% 50%}
+#house #hp4 img{object-position:50% 55%}
+#house #hp6 img{object-position:32% 0%}
+@media (orientation:portrait){
+ #house #hp3 img{object-position:90% 50%}
+ #house #hp4 img{object-position:50% 50%}
+ #house #hp6 img{object-position:52% 62%}
+}
+/* Zefferino: the porch mosaic, full frame, before Chapter II */
+#zef .fend .fmosaic{margin:48px auto 8px;max-width:min(960px,100%);width:100%;background:none}
+#zef .fend .fmosaic .frame{aspect-ratio:3/2;overflow:hidden}
+#zef .fend .fmosaic img{width:100%;height:100%;object-fit:contain;display:block}
+#zef .fend .fmosaic .cap{text-align:left}
+/* product page: Zefferino teaser = picture + "Read his story" only */
+html:not(.zefpage) #zef .split.first{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:28px;min-height:0!important;height:auto!important;padding-block:88px!important}
+html:not(.zefpage) #zef .split.first .words{order:2;padding:0!important;min-height:0!important;height:auto!important;display:block!important;text-align:center}
+html:not(.zefpage) #zef .split.first .words>*:not(#zMore){display:none!important}
+html:not(.zefpage) #zef .split.first #zMore{margin:0!important;position:static!important}
+html:not(.zefpage) #zef .split.first .pic{order:1;width:min(440px,78vw);max-width:100%;margin:0!important;height:auto!important}
+html:not(.zefpage) #zef .split.first .pic .cap{display:none!important}
+html:not(.zefpage) body #zef#zef .split.first .words>h1{display:block!important;font-size:32px!important;margin:0 0 22px!important}
+@media (max-width:600px){html:not(.zefpage) body #zef#zef .split.first .words>h1{font-size:26px!important}}
+@media (orientation:portrait){.ritv video{object-position:45% 50%}}
+html.zefpage #zef .zicon{display:none!important}
+html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!important;margin:0 0 6px!important;font-size:13px;letter-spacing:.04em;color:var(--soft)}
 </style>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
@@ -736,9 +764,9 @@ html.house.nosnap{scroll-snap-type:none!important}
     <div class="over wrap"><h1 id="hvTitle">The House</h1><p class="olead" id="hvLead">Varigotti, Liguria. Where the olive oil and the Hand Cream begin.</p></div>
   </section>
   <section class="panel" id="hp2" aria-label="The jar in the olive trunk"><img src="p/img/house_19.jpg" alt="The Hand Cream jar inside an olive trunk" loading="lazy" style="object-position:55% 45%"></section>
-  <section class="panel" id="hp3" aria-label="The jar on the stone wall"><img src="p/img/house_27.jpg" alt="The Hand Cream jar on a stone wall with an olive branch" loading="lazy" style="object-position:40% 55%"></section>
-  <section class="panel" id="hp4" aria-label="The stone stairs"><img src="p/img/house_17.jpg" alt="Stone stairs at the house" loading="lazy" style="object-position:55% 50%"></section>
-  <section class="panel" id="hp6" aria-label="The jar on the stone table on the terrace"><img src="p/img/house_18.jpg" alt="The Hand Cream jar on a stone on the terrace table, beside a book" loading="lazy" style="object-position:32% 0%"></section>
+  <section class="panel" id="hp3" aria-label="The porch in the olive grove"><picture><source media="(orientation: portrait)" srcset="p/img2/casa3_m.jpg"><img src="p/img2/casa3_d.jpg" alt="The stone porch with two arches among the olive trees" loading="lazy"></picture></section>
+  <section class="panel" id="hp4" aria-label="Two chairs above the sea"><picture><source media="(orientation: portrait)" srcset="p/img2/casa4_m.jpg"><img src="p/img2/casa4_d.jpg" alt="Two white chairs and a small table facing the sea, above the citrus trees" loading="lazy"></picture></section>
+  <section class="panel" id="hp6" aria-label="The jar and the book"><picture><source media="(orientation: portrait)" srcset="p/img2/casa5_m.jpg"><img src="p/img/house_18.jpg" alt="The Hand Cream jar, its black box and the Mani Tempo Materia booklet" loading="lazy"></picture></section>
   <footer class="hfoot" id="hfoot" aria-label="Footer">
     <div class="hf-in">
       <div class="hf-brand">
@@ -806,12 +834,12 @@ html.house.nosnap{scroll-snap-type:none!important}
   </section>
 
   <section class="ritv" id="ritv" aria-label="The ritual, video">
-    <video id="rvid" src="p/vid/ritual.mp4" poster="p/vid/ritual_poster.jpg" muted loop playsinline preload="metadata" aria-label="Hands applying the hand cream"></video>
+    <video id="rvid" src="p/vid/hands.mp4" poster="p/vid/hands_poster.jpg" muted loop playsinline preload="metadata" aria-label="Hands applying the hand cream"></video>
     <div class="rv-bar">
       <button type="button" id="rvPlay" class="rv-i" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-play" d="M6 4l10 6-10 6z"/><g class="ic-pause"><rect x="5" y="4" width="3" height="12"/><rect x="12" y="4" width="3" height="12"/></g></svg></button>
       <div class="rv-track" id="rvTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rv-fill" id="rvFill"></span></div>
       <span class="rv-time" id="rvTime">00:00 / 00:00</span>
-      <button type="button" id="rvSound" class="rv-i" aria-label="Sound on"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h3l4-3v10l-4-3H3z" stroke-linejoin="round"/><g class="ic-on"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15 5.5a6 6 0 0 1 0 9"/></g><g class="ic-off"><path d="M13.5 8l4 4M17.5 8l-4 4"/></g></svg></button>
+      <button type="button" id="rvSound" hidden class="rv-i" aria-label="Sound on"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h3l4-3v10l-4-3H3z" stroke-linejoin="round"/><g class="ic-on"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15 5.5a6 6 0 0 1 0 9"/></g><g class="ic-off"><path d="M13.5 8l4 4M17.5 8l-4 4"/></g></svg></button>
       <button type="button" id="rvFull" class="rv-i" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
     </div>
   </section>
@@ -826,7 +854,7 @@ html.house.nosnap{scroll-snap-type:none!important}
 <div class="split first">
   <div class="words">
     <p class="eyebrow" data-it="Archivio di famiglia">Family archive</p>
-    <h1>Zefferino Bozzolasco</h1>
+    <p class="zicon" data-it="L’icona">The icon</p> <h1>Zefferino Bozzolasco</h1>
     <p class="motto" data-it="Un uomo dalle mille domande.">A man of a thousand questions.</p>
     <p class="lead" id="riddle" data-text="Had you met Zefferino Bozzolasco for the first time, he would most likely have put a riddle to you." data-it-text="Se aveste incontrato Zefferino Bozzolasco per la prima volta, con ogni probabilità vi avrebbe posto un indovinello.">Had you met Zefferino Bozzolasco for the first time, he would most likely have put a riddle to you.</p>
     <p class="soft" id="riddle2" data-it="Essere dei perfetti sconosciuti, a quanto pare, era un ottimo presupposto.">Being perfect strangers, it seems, was an excellent start.</p>
@@ -910,6 +938,7 @@ html.house.nosnap{scroll-snap-type:none!important}
 
 <div class="fend">
   <p data-it="È così che, sulle alture di Varigotti, è nata la casa.">And that is how, in the hills above Varigotti, the house came to be.</p>
+  <figure class="pic full fmosaic"><div class="frame"><img src="p/img2/zef_mosaic.jpg" alt="The porch door with a teal curtain, beside the spiral and DNA mosaic on the wall" loading="lazy" width="2000" height="1333"></div><figcaption class="cap"><span data-it="Varigotti. Il mosaico del portico.">Varigotti. The mosaic on the porch.</span><span class="zoom" data-it="Ingrandisci">Enlarge</span></figcaption></figure>
   <div class="fch soon" id="fNext" aria-disabled="true"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span><span class="fch-s" data-it="In arrivo">Coming soon</span></div>
 </div>
 </section>
@@ -1578,7 +1607,7 @@ const T={'Cart':'Carrello','Main':'Menu principale','The House':'La Casa','Drone
 'The ritual, video':'Il rituale, video','Hands applying the hand cream':'Mani che applicano la crema','Seek':'Avanzamento del video','Full screen':'Schermo intero',
 'Zefferino as a young man, drawn in dots, turning toward the cursor':'Zefferino da giovane, disegnato a punti, che si volta verso il cursore',
 'Zefferino in a suit and tie':'Zefferino in giacca e cravatta','Two men talking under the olive trees':'Due uomini che parlano sotto gli ulivi',
-'Zefferino building the wall, seen from behind':'Zefferino che costruisce il muro, visto di spalle','Close':'Chiudi','Email address':'Indirizzo email'};
+'Zefferino building the wall, seen from behind':'Zefferino che costruisce il muro, visto di spalle','The porch in the olive grove':'Il portico tra gli ulivi','The stone porch with two arches among the olive trees':'Il portico in pietra con due archi tra gli ulivi','Two chairs above the sea':'Due sedie sopra il mare','Two white chairs and a small table facing the sea, above the citrus trees':'Due sedie bianche e un tavolino rivolti al mare, sopra gli agrumi','The jar and the book':'Il vasetto e il libro','The Hand Cream jar, its black box and the Mani Tempo Materia booklet':'Il vasetto di Crema mani, la scatola nera e il libretto Mani Tempo Materia','The porch door with a teal curtain, beside the spiral and DNA mosaic on the wall':'La porta del portico con la tenda verde acqua, accanto al mosaico con la spirale e il DNA','Close':'Chiudi','Email address':'Indirizzo email'};
 const run=()=>{document.querySelectorAll('[aria-label],img[alt]').forEach(e=>{['aria-label','alt'].forEach(a=>{const v=e.getAttribute(a);if(v&&T[v])e.setAttribute(a,T[v]);});
  const al=e.getAttribute('aria-label');const pre=al&&(al.startsWith('Enlarge: ')?9:al.startsWith('Ingrandisci: ')?13:0);if(pre){const r=al.slice(pre);e.setAttribute('aria-label','Ingrandisci: '+(T[r]||r));}});
  const nc=document.querySelector('#navClose span');if(nc)nc.textContent='Chiudi';};
