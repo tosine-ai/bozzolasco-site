@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-26 22:08 UTC">
+<meta name="build" content="2026-12-27 08:19 UTC">
 <meta name="robots" content="noindex, nofollow">
-<script>(function(){var h=location.hash,m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(h),L=m?m[1]:'en',V=null;
-if(m){V=m[2]?(m[2]==='zefferino'?'zef':'product'):'house';}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
-window.BZL=L;window.BZV=V;window.__bzPop=0;
-window.bzHash=function(v,l){l=l||window.BZL;return '#'+l+(v==='product'?(l==='it'?'-crema-mani':'-hand-cream'):v==='zef'?'-zefferino':'');};
-window.bzTitle=function(v){var it=window.BZL==='it';document.title=v==='product'?(it?'Crema mani · Bozzolasco':'Hand Cream · Bozzolasco'):v==='zef'?'Zefferino · Bozzolasco':(it?'La Casa · Bozzolasco':'The House · Bozzolasco');};
-window.bzNav=function(v){window.BZV=v;window.bzTitle(v);var h=window.bzHash(v);try{if(window.__bzPop){return;}if(!window.__bzInit){window.__bzInit=1;history.replaceState({v:v},'',h);return;}
-if(location.hash!==h){var st=history.state||{};try{history.replaceState(Object.assign({},st,{y:scrollY}),'',location.hash)}catch(e){}history.pushState({v:v},'',h);}}catch(e){}
+<script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact))?$/,m=RX.exec(location.hash),sv=null,V=null;
+try{sv=localStorage.getItem('bz_lang')}catch(e){}
+var L=m?m[1]:(sv==='it'||sv==='en'?sv:'en');
+var VIEW=function(x){return !x?'house':x==='zefferino'?'zef':(x==='contatti'||x==='contact')?'contact':'product';};
+if(m){V=VIEW(m[2]);}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
+if(V!=='product'&&V!=='zef'&&V!=='contact')V='house';
+window.BZL=L;window.BZV=V;window.__bzPop=0;window.bzRX=RX;window.bzView=VIEW;
+window.bzHash=function(v,l){l=l||window.BZL;return '#'+l+(v==='product'?(l==='it'?'-crema-mani':'-hand-cream'):v==='zef'?'-zefferino':v==='contact'?(l==='it'?'-contatti':'-contact'):'');};
+window.bzTitle=function(v){var it=window.BZL==='it';document.title=v==='product'?(it?'Crema mani · Bozzolasco':'Hand Cream · Bozzolasco'):v==='zef'?'Zefferino · Bozzolasco':v==='contact'?(it?'Contatti · Bozzolasco':'Contact · Bozzolasco'):(it?'La Casa · Bozzolasco':'The House · Bozzolasco');};
+window.bzNav=function(v){window.BZV=v;window.bzTitle(v);var h=window.bzHash(v);try{if(!window.__bzPop){if(!window.__bzInit){window.__bzInit=1;history.replaceState({v:v},'',h);}
+else if(location.hash!==h){var st=history.state||{};try{history.replaceState(Object.assign({},st,{y:scrollY}),'',location.hash)}catch(e){}history.pushState({v:v},'',h);}}}catch(e){}
 document.querySelectorAll('[data-langswitch] a[data-l]').forEach(function(a){a.setAttribute('href',window.bzHash(v,a.dataset.l));});};
 if(V!=='product')document.documentElement.classList.add('house');})();</script>
 
@@ -269,7 +273,7 @@ main .ymal h2{margin:0 0 40px;text-align:left;font-family:var(--futura);font-wei
 <header id="hdr" class="over-img">
   <div class="bar wrap">
     <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button></div>
-    <a class="mark" href="/">Bozzolasco</a>
+    <a class="mark" href="#en" data-go="house">Bozzolasco</a>
     <div class="tools">
       <div class="lang" data-langswitch></div>
       <button class="cart" id="cartBtn" type="button" aria-label="Cart"><span class="ctext"><span data-k="cart"></span> (</span><svg class="cicon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5h11l-.8 9h-9.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="count">0</span><span class="ctext">)</span></button>
@@ -279,11 +283,10 @@ main .ymal h2{margin:0 0 40px;text-align:left;font-family:var(--futura);font-wei
   <nav id="nav" aria-label="Main">
     <button class="navclose" id="navClose" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4"/></svg><span>Close</span></button>
     <ul>
-      <li><a href="#" data-k="nHouse"></a></li>
-      <li><a href="#" data-k="nProducts">Products</a></li>
-      <li><a href="#" data-k="nZef">Zefferino</a></li>
-      <li><a href="#" data-k="nStory"></a></li>
-      <li><a href="#" data-k="nContact"></a></li>
+      <li><a href="#en" data-k="nHouse" data-go="house">The House</a></li>
+      <li><a href="#en-hand-cream" data-k="nHand" data-go="product">Hand Cream</a></li>
+      <li><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a></li>
+      <li><a href="#en-contact" data-k="nContact" data-go="contact">Contact</a></li>
     </ul>
     <div class="lang" data-langswitch></div>
   </nav>
@@ -719,7 +722,7 @@ html #zef #zr .zr-q:focus{outline:none}
 #nav{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:500px){#nav ul{margin-top:28px!important;margin-bottom:18px!important;gap:12px!important}#nav ul a{font-size:18px}}
 /* La Casa photos on tall phone screens: keep the whole jar in frame */
-@media (max-aspect-ratio:3/4){#hp2 img{object-position:64% 45%!important}#hp3 img{object-position:31% 55%!important}}
+@media (max-aspect-ratio:3/4){#hp2 img{object-position:64% 45%!important}}
 /* R1: cart never taller than the screen; contents scroll, Close stays visible */
 .drawer{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 .drawer h4{position:sticky;top:-22px;background:var(--paper);margin:-22px -22px 14px!important;padding:22px 22px 10px;z-index:1}
@@ -736,7 +739,7 @@ html #zef .split.first .pic{background-color:transparent!important;background:no
 #house #hp4 img{object-position:50% 55%}
 #house #hp6 img{object-position:32% 0%}
 @media (orientation:portrait){
- #house #hp3 img{object-position:90% 50%}
+ #house #hp3 img{object-position:100% 55%}
  #house #hp4 img{object-position:50% 50%}
  #house #hp6 img{object-position:52% 62%}
 }
@@ -751,13 +754,177 @@ html:not(.zefpage) #zef .split.first .words{order:2;padding:0!important;min-heig
 html:not(.zefpage) #zef .split.first .words>*:not(#zMore){display:none!important}
 html:not(.zefpage) #zef .split.first #zMore{margin:0!important;position:static!important}
 html:not(.zefpage) #zef .split.first .pic{order:1;width:min(440px,78vw);max-width:100%;margin:0!important;height:auto!important}
-html:not(.zefpage) #zef .split.first .pic .cap{display:none!important}
 html:not(.zefpage) body #zef#zef .split.first .words>h1{display:block!important;font-size:32px!important;margin:0 0 22px!important}
 @media (max-width:600px){html:not(.zefpage) body #zef#zef .split.first .words>h1{font-size:26px!important}}
 @media (orientation:portrait){.ritv video{object-position:45% 50%}}
-html.zefpage #zef .zicon{display:none!important}
-html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!important;margin:0 0 6px!important;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+
+/* ===== revision 26 Dec ===== */
+/* 01 one set of destinations: Contact has its own page in each language */
+html:not(.contactpage) #contact{display:none!important}
+html.contactpage main>:not(#contact){display:none!important}
+#contact{background:var(--paper);color:var(--ink);font-family:"Jost","Century Gothic",system-ui,sans-serif}
+#contact .cpage-in{max-width:1228px;margin:0 auto;padding:calc(var(--hh,76px) + 96px) max(24px,env(safe-area-inset-right,0px)) 140px max(24px,env(safe-area-inset-left,0px));min-height:calc(100svh - 150px)}
+#contact h1{margin:0;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:.01em}
+#contact .c-lead{margin:22px 0 0;max-width:40em;font-weight:300;font-size:17px;line-height:1.65}
+#contact .c-note{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:40em;font-size:15px;line-height:1.6;color:var(--soft)}
+@media (max-width:760px){#contact h1{font-size:32px}#contact .cpage-in{padding-top:calc(var(--hh,65px) + 48px);padding-bottom:96px}}
+/* footer links */
+footer .in a.ffoot{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer .in a.ffoot:hover{color:#f4f3ef}
+/* 02 the portrait: nothing but the dots is ever painted around him */
+#zef .zf,#zef .zf canvas,#zef .zf img,html #zef .split.first .pic,html #zef .split.first .pic .frame{background:transparent!important;background-color:transparent!important}
+#zef .zf.glwait:not(.photo) img{opacity:0!important}
+/* product page preview: picture, Show photo, Family archive, his name, Read his story */
+html:not(.zefpage) #zef .split.first .pic .cap{display:flex!important;justify-content:center;padding:14px 0 0!important}
+html:not(.zefpage) #zef .split.first .pic .cap>span:empty{display:none}
+html:not(.zefpage) body #zef#zef .split.first .words>.eyebrow{display:block!important;order:0;margin:0 0 6px!important;padding:0!important;font-size:13px!important;line-height:1.5!important;letter-spacing:.04em!important;color:var(--soft)}
+@media (min-width:1024px) and (min-height:700px){html.zefpage #zef .split.first{padding-top:calc(var(--hh,77px) - 44px)!important}}
+/* 03 La Casa: the card is one product link — an arrow and a label, no bag */
+.hv-card .cb{padding-right:16px}
+.hv-card .cm{text-transform:none;letter-spacing:.04em}
+.hv-card .cgo{margin:10px 0 0;display:flex;align-items:center;gap:8px;font-family:"Jost",var(--futura);font-size:13px;letter-spacing:.02em;line-height:1.3}
+.hv-card .cgo>span:first-child{border-bottom:1px solid currentColor;padding-bottom:1px}
+.hv-card .carr,.hv-strip .carr{font-family:"Jost",system-ui,sans-serif;font-size:16px;line-height:1;transition:transform .25s ease}
+.hv-card:hover .carr,.hv-strip:hover .carr{transform:translateX(4px)}
+@media (max-width:900px){.hv-card .cb{padding-right:14px}.hv-card .cgo{margin-top:8px;font-size:12.5px}}
+/* small screens: from scene 2 the card folds into one line with name, size and price */
+.hv-strip{position:fixed;z-index:14;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));height:48px;padding:0 20px 0 22px;display:none;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;background:rgba(18,18,17,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f4f3ef;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.02em;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .45s cubic-bezier(.16,.84,.24,1),visibility .35s}
+.hv-strip:hover{background:rgba(0,0,0,.94)}
+@media (max-width:900px),(orientation:landscape) and (max-height:500px){
+ .hv-strip{display:flex}
+ html.card-min .hv-strip{opacity:1;visibility:visible;transform:none}
+ .hv-card{transition:opacity .3s ease,transform .45s cubic-bezier(.16,.84,.24,1),visibility .3s,background .3s}
+ html.card-min:not(.card-wait) .hv-card{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+}
+@media (min-width:600px) and (max-width:900px){.hv-strip{left:auto;width:min(440px,calc(100vw - 32px))}}
+@media (orientation:landscape) and (max-height:500px){.hv-strip{left:auto!important;right:calc(52px + env(safe-area-inset-right,0px))!important;width:min(340px,calc(100vw - 180px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+/* card and strip leave as soon as the footer arrives, so they never sit on it */
+html.foot-in .hv-card,html.foot-in .hv-strip{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* scene dots: same small dots, tap areas a finger can hit, readable on light frames */
+.hv-rail{gap:0;right:max(16px,env(safe-area-inset-right,0px))}
+.hv-rail button{width:36px;height:22px}
+.hv-rail button.on{height:74px}
+.hv-rail button::before{box-shadow:0 0 0 1px rgba(10,14,15,.2)}
+@media (max-width:900px){
+ .hv-rail{right:env(safe-area-inset-right,0px)}
+ .hv-rail button{width:44px;height:44px}
+ .hv-rail button.on{height:58px}
+ .hv-rail button.on::before{height:48px}
+}
+@media (orientation:landscape) and (max-height:500px){.hv-rail{right:env(safe-area-inset-right,0px)!important;gap:0!important}.hv-rail button{width:44px;height:22px!important}.hv-rail button.on{height:38px!important}}
+/* scene 01: a soft dark patch behind the words on bright frames (the letters themselves carry no shadow) */
+#house #hp1 .over{padding-top:96px;background:radial-gradient(ellipse min(47vw,460px) 150px at 50% 146px,rgba(10,14,15,.46) 0%,rgba(10,14,15,.3) 38%,rgba(10,14,15,.1) 72%,rgba(10,14,15,0) 100%)}
+@media (max-width:900px){#house #hp1 .over{background:radial-gradient(ellipse 62vw 170px at 50% 160px,rgba(10,14,15,.46) 0%,rgba(10,14,15,.3) 40%,rgba(10,14,15,.1) 74%,rgba(10,14,15,0) 100%)}}
+/* the header and the film buttons stay readable over sky and pale roofs */
+html.house:not(.at-foot):not(.opening) #hdr.over-img:not(:hover):not(:focus-within){background:linear-gradient(to bottom,rgba(10,14,15,.5) 0%,rgba(10,14,15,.26) 55%,rgba(10,14,15,0) 100%) no-repeat;background-origin:border-box}
+.hv-ib{border-radius:50%;background:rgba(10,14,15,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:900px){.hv-ib{width:44px;height:44px}.hv-ctrl{left:max(12px,env(safe-area-inset-left,0px));gap:8px;bottom:calc(146px + env(safe-area-inset-bottom,0px))}}
+/* phone header and menu: tap areas of 44px, nothing looks bigger */
+@media (max-width:900px){
+ .menuBtn{min-width:44px;min-height:44px;margin-left:-13px;padding:0 13px;justify-content:center}
+ .cart{min-width:44px;min-height:44px;padding:0 8px;margin-right:-8px;justify-content:center}
+}
+#nav ul{gap:0!important}
+#nav ul a{min-height:44px;padding:9px 0}
+#nav .navclose{min-height:44px}
+#nav .lang a{padding:14px 8px;margin:-14px -4px}
+@media (max-height:500px){#nav ul a{min-height:40px;padding:5px 0}}
+/* 04 the riddle: a short underlined button under the introduction, and a way to close it */
+#zef .zr-open{align-self:flex-start;margin:8px 0 0;padding:10px 0;min-height:44px;background:none;border:0;color:var(--ink);font-size:15px;line-height:1.5;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:opacity 1.2s ease}
+#zef .zr-open:hover{opacity:.65}
+html #zef #riddle.typing ~ #riddle2:not(.on) ~ .zr-open{opacity:0;pointer-events:none}
+#zef .zr-in{position:relative}
+html #zef .words p.zr-ask{padding-right:5.5em}
+#zef .zr-close{position:absolute;top:18px;right:0;min-height:44px;padding:10px 0;background:none;border:0;color:var(--soft);font-size:15px;line-height:1.5;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#zef .zr-close:hover{color:var(--ink)}
+#zef .zr-open:focus-visible,#zef .zr-close:focus-visible,#zef .zr-rev:focus-visible,#zef .zr-next:focus-visible,#zef .zt:focus-visible,#zef .zlink:focus-visible,#zef .zmore:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (max-width:760px){#zef .split.first .zr-open{order:6;margin:4px 24px 0}}
+/* 04 from the house to the cream: one paragraph and one link, between the mosaic and Chapter II */
+#zef .fend .fcream{margin:48px auto 0}
+#zef .fend .fcream p{max-width:34em}
+#zef .zlink{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:0 0 3px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none;border-bottom:1px solid currentColor}
+#zef .zlink::after{content:"→";transition:transform .25s ease}
+#zef .zlink:hover{opacity:.7}
+#zef .zlink:hover::after{transform:translateX(4px)}
+/* 05 Hand Cream page: size, price and button in one bar; the name joins once the title has scrolled away */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dockbar{align-items:stretch;gap:0;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.22);transition:background .25s,color .25s}
+.dk-offer{display:flex;align-items:center;padding:0 14px 0 20px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.dk-n{display:inline-block;max-width:14em;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.22,.61,.36,1),opacity .35s ease}
+.dk-n::after{content:"\00a0·\00a0"}
+.dock.at-top .dk-n{max-width:0;opacity:0}
+.dockbar .pillbtn{height:44px;box-shadow:none}
+.dockbar .pillbtn:hover{transform:none;background:#000}
+.pillbtn .lb-short{display:none}
+.dock.light .dockbar{background:#121211;color:#f4f3ef}
+.dock.light .dockbar .pillbtn:hover{background:#fff}
+.dockbar .pillbtn:focus-visible{outline:2px solid #f4f3ef;outline-offset:2px;box-shadow:0 0 0 5px #121211}
+@media (max-width:600px){
+ .dk-offer{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 12px 0 18px;font-size:12px;line-height:1.3}
+ .dk-n{max-width:none;max-height:1.3em;transition:max-height .4s ease,opacity .35s ease}
+ .dk-n::after{content:none}
+ .dock.at-top .dk-n{max-width:none;max-height:0}
+ .dockbar .pillbtn{height:48px;padding:0 18px}
+ .pillbtn .th{display:none}
+}
+@media (max-width:350px){.pillbtn .lb-full{display:none}.pillbtn .lb-short{display:inline}}
+/* the hero holds the name; the bar under it holds size, price and the button */
+.over{padding-bottom:96px}
+@media (max-width:900px){.over{padding-bottom:92px}}
+/* the film: on upright screens a square frame keeps the hands and the cream in view */
+@media (orientation:portrait){.ritv{height:auto;aspect-ratio:1/1}.ritv video{object-position:38% 50%}}
+.ritv:fullscreen video{object-fit:contain}
+.ritv:-webkit-full-screen video{object-fit:contain}
+@media (max-width:900px){.rv-i{width:44px;height:44px;padding:12px}.rv-bar{gap:6px;padding-left:6px;padding-right:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.rv-time{margin:0 6px}}
+/* the formula: lighter boxes, more air */
+#formula .labels{gap:24px}
+#formula .label{border-color:var(--line);padding:24px 24px 26px}
+#formula .label b{margin-bottom:8px}
+#formula .label b:last-child{margin-bottom:0}
+@media (max-width:900px){#formula .labels{gap:16px}#formula .label{padding:20px 20px 22px}}
+.lede{padding-top:96px;padding-bottom:96px}
+@media (max-width:900px){.lede{padding-top:64px;padding-bottom:64px}}
+@media (orientation:landscape){.ritv{height:calc(100svh - var(--hh,76px))}}
+/* language suggestion: readable on phones (it used to wrap into a round blob), and never on top of the open menu */
+@media (max-width:600px){
+ .suggest{left:16px;right:16px;transform:none;max-width:none;border-radius:18px;padding:12px 44px 12px 16px;gap:4px 18px;justify-content:flex-start;line-height:1.5}
+ .suggest>span{flex:1 1 100%}
+ .suggest a,.suggest button:not(.x){padding:8px 0}
+ .suggest .x{position:absolute;top:4px;right:6px;width:40px;height:40px}
+}
+html:has(#nav.open) .suggest{opacity:0;pointer-events:none}
+/* keyboard focus is always visible: light ring with a dark edge over photographs */
+.hv-fixed :focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px rgba(10,14,15,.6)}
+#hdr a:focus-visible,#hdr button:focus-visible,#nav a:focus-visible,#nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+summary:focus-visible,.hfoot a:focus-visible,.hf-form input:focus-visible,.hf-form button:focus-visible,footer .ffoot:focus-visible,.drawer button:focus-visible,#contact a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.rv-i:focus-visible,.rv-track:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* at the footer the film buttons and scene dots are not only invisible but out of reach */
+html.at-foot .hv-fixed{visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.hv-fixed{transition:opacity .35s,visibility 0s}
+/* the riddle's question mark shows a ring when it has keyboard focus */
+html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outline-offset:-9px;border-radius:50%!important}
+@media (orientation:landscape) and (max-height:500px){.hv-card .ce{display:none}.hv-card .cn{margin-top:0}.hv-card .cgo{margin-top:6px}.hv-card .cb{padding-right:14px!important}}
+@media (hover:none){html.house:not(.at-foot):not(.opening) #hdr.over-img{background:linear-gradient(to bottom,rgba(10,14,15,.5) 0%,rgba(10,14,15,.26) 55%,rgba(10,14,15,0) 100%) no-repeat;background-origin:border-box}}
+@media (max-width:760px){
+ html.zefpage #zef .split.first .eyebrow{padding-top:20px}
+ html.zefpage #zef .split.first .pic{margin-top:6px!important}
+ html.zefpage #zef .split.first .pic .frame{padding:8px 24px!important}
+ html.zefpage #zef .zf{width:min(100%,calc(46svh * .693))!important}
+}
 </style>
+<div class="hv-fixed">
+  <a class="hv-card" href="#en-hand-cream" id="hvGo" aria-label="Discover the Hand Cream">
+    <div class="ci"><img src="p/img/jar_bowl_sea.jpg" alt="" style="object-position:50% 55%"></div>
+    <div class="cb"><p class="ce" id="hvCe">Hand care</p><p class="cn" id="hvGoT">Hand Cream</p><p class="cm"><span id="hvSize">50 ml</span> · <span id="hvPrice">€38</span></p>
+      <p class="cgo"><span id="hvCta">Discover the Hand Cream</span><span class="carr" aria-hidden="true">→</span></p></div>
+  </a>
+  <a class="hv-strip" href="#en-hand-cream" id="hvStrip"><span class="st" id="hvStripT">Hand Cream · 50 ml · €38</span><span class="carr" aria-hidden="true">→</span></a>
+  <div class="hv-ctrl">
+    <button class="hv-ib" id="hvSnd" type="button" aria-label="Sound on"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9h3.5L12 5.5v11L7.5 13H4z" stroke-linejoin="round"/><g class="on"><path d="M15 8.5a3.6 3.6 0 0 1 0 5"/><path d="M17.2 6.3a6.6 6.6 0 0 1 0 9.4"/></g><g class="off"><path d="M15.5 9l4 4M19.5 9l-4 4"/></g></svg></button>
+    <button class="hv-ib" id="hvPP" type="button" aria-label="Pause"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><g class="pause"><rect x="6" y="5" width="2.6" height="12"/><rect x="13.4" y="5" width="2.6" height="12"/></g><path class="play" d="M7 5l10 6-10 6z"/></svg></button>
+  </div>
+  <div class="hv-rail" id="hvRail" role="navigation" aria-label="Scenes"></div>
+</div>
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
     <video id="hvVid" poster="p/vid/house33.jpg" muted loop playsinline preload="auto" aria-label="Drone film of Varigotti and the house among the olive trees"></video>
@@ -775,34 +942,19 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
         <form class="hf-form" id="hfForm" novalidate><input type="email" id="hfEmail" aria-label="Email" placeholder="Email address" autocomplete="email"><button type="submit" data-hf="sub">Sign up</button></form>
         <p class="hf-msg" id="hfMsg" role="status"></p>
       </div>
-      <div class="hf-col"><p class="hf-h" data-hf="h1">Customer care</p><span class="hf-t" data-hf="c1">Contact</span><a href="#" data-hf="c2" id="hfShip">Shipping</a><a href="#" data-hf="c3" id="hfRet">Returns</a><span class="hf-t" data-hf="c4">FAQ</span></div>
-      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#" data-hf="b1" id="hfHouse">The House</a><a href="#" data-hf="b2" id="hfHand">Hand Cream</a><span class="hf-t" data-hf="b3">Face Cream, coming soon</span><a href="#" data-hf="b4" id="hfStory">Story</a></div>
-      <div class="hf-col"><p class="hf-h" data-hf="h3">Legal</p><span class="hf-t" data-hf="l1">Terms and conditions</span><span class="hf-t" data-hf="l2">Privacy policy</span><span class="hf-t" data-hf="l3">Cookie policy</span><span class="hf-t" data-hf="l4">Legal notice</span></div>
+      <div class="hf-col"><p class="hf-h" data-hf="h1">Customer care</p><a href="#en-contact" data-hf="c1" id="hfContact" data-go="contact">Contact</a><a href="#en-hand-cream" data-hf="c2" id="hfShip" data-go="product" data-ship>Shipping</a><a href="#en-hand-cream" data-hf="c3" id="hfRet" data-go="product" data-ship>Returns</a><span class="hf-t" data-hf="c4" hidden data-pending>FAQ</span></div>
+      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#en" data-hf="b1" id="hfHouse" data-go="house">The House</a><a href="#en-hand-cream" data-hf="b2" id="hfHand" data-go="product">Hand Cream</a><span class="hf-t" data-hf="b3">Face Cream, coming soon</span><a href="#en-zefferino" data-hf="b4" id="hfStory" data-go="zef">Story</a></div>
+      <div class="hf-col" hidden data-pending><p class="hf-h" data-hf="h3">Legal</p><span class="hf-t" data-hf="l1">Terms and conditions</span><span class="hf-t" data-hf="l2">Privacy policy</span><span class="hf-t" data-hf="l3">Cookie policy</span><span class="hf-t" data-hf="l4">Legal notice</span></div>
     </div>
-    <div class="hf-bar"><span>Varigotti, Liguria</span><span>Instagram</span><span>© 2026 Bozzolasco</span></div>
+    <div class="hf-bar"><span>Varigotti, Liguria</span><span hidden data-pending>Instagram</span><span>© 2026 Bozzolasco</span></div>
   </footer>
 </div>
-<div class="hv-fixed">
-  <a class="hv-card" href="#" id="hvGo" aria-label="Discover the Hand Cream">
-    <div class="ci"><img src="p/img/jar_bowl_sea.jpg" alt="" style="object-position:50% 55%"></div>
-    <div class="cb"><p class="ce" id="hvCe">Hand care</p><p class="cn" id="hvGoT">Hand Cream</p><p class="cm"><span id="hvPrice">€38</span><br><span id="hvSize">Size 50 ml</span></p>
-      <span class="cg" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#1c1c1a" stroke-width="1.2"><path d="M3 5h8l-.7 7H3.7z"/><path d="M5 5V3.6a2 2 0 0 1 4 0V5"/></svg></span></div>
-  </a>
-  <div class="hv-ctrl">
-    <button class="hv-ib" id="hvSnd" type="button" aria-label="Sound on"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9h3.5L12 5.5v11L7.5 13H4z" stroke-linejoin="round"/><g class="on"><path d="M15 8.5a3.6 3.6 0 0 1 0 5"/><path d="M17.2 6.3a6.6 6.6 0 0 1 0 9.4"/></g><g class="off"><path d="M15.5 9l4 4M19.5 9l-4 4"/></g></svg></button>
-    <button class="hv-ib" id="hvPP" type="button" aria-label="Pause"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><g class="pause"><rect x="6" y="5" width="2.6" height="12"/><rect x="13.4" y="5" width="2.6" height="12"/></g><path class="play" d="M7 5l10 6-10 6z"/></svg></button>
-  </div>
-  <div class="hv-rail" id="hvRail" aria-label="Sections"></div>
-</div>
-
-
 <main>
   <section class="board" aria-label="Hand Cream">
     <div class="single">
       <img src="p/img/jar_bowl_sea.jpg" alt="Bozzolasco Hand Cream" loading="eager">
       <div class="over wrap">
         <h1 data-k="title">Hand Cream</h1>
-        <p class="olead" data-k="lead"></p>
         
       </div>
     </div>
@@ -812,26 +964,13 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
     <p class="body" data-k="body"></p>
   </section>
 
-  <div class="dock" id="dock">
-    <div class="opts" id="opts" hidden>
-      <div class="row"><span data-k="size"></span><span class="one" id="sizeSel">50 ml — 1.69 fl. oz.</span></div>
-      <div class="row"><span data-k="price"></span><span class="price" data-k="priceVal"></span></div>
-      <div class="row"><span data-k="qty"></span>
-        <div class="qty"><button type="button" id="minus" aria-label="−">−</button><output id="q">1</output><button type="button" id="plus" aria-label="+">+</button></div>
-      </div>
-      <a class="ship" href="#shipping" data-k="shipLink"></a>
-    </div>
+  <div class="dock at-top" id="dock">
     <div class="dockbar">
-      <button class="pillbtn" id="add" type="button"><img class="th" src="p/img/thumb_cream.jpg" alt=""><span data-k="add"></span></button>
-      <button class="round" id="optBtn" type="button" aria-expanded="false" aria-controls="opts" data-k-aria="opts"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6h14M3 14h14"/><circle cx="7.5" cy="6" r="2" fill="#121211"/><circle cx="12.5" cy="14" r="2" fill="#121211"/></svg></button>
+      <span class="dk-offer"><span class="dk-n" data-k="title">Hand Cream</span><span class="dk-s" data-k="offer">50 ml · €38</span></span>
+      <button class="pillbtn" id="add" type="button"><img class="th" src="p/img/thumb_cream.jpg" alt=""><span class="lb-full" data-k="add">Add to cart</span><span class="lb-short" data-k="addShort" aria-hidden="true">Add</span></button>
     </div>
+    <span class="sr-only" id="dkLive" role="status" aria-live="polite"></span>
   </div>
-
-  <section class="sec wrap">
-    <h3 data-k="fTitle"></h3>
-    <p class="intro" data-k="fIntro"></p>
-    <div class="labels" id="labels"></div>
-  </section>
 
   <section class="ritv" id="ritv" aria-label="The ritual, video">
     <video id="rvid" src="p/vid/hands.mp4" poster="p/vid/hands_poster.jpg" muted loop playsinline preload="metadata" aria-label="Hands applying the hand cream"></video>
@@ -844,6 +983,12 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
     </div>
   </section>
 
+  <section class="sec wrap" id="formula">
+    <h3 data-k="fTitle"></h3>
+    <p class="intro" data-k="fIntro"></p>
+    <div class="labels" id="labels"></div>
+  </section>
+
   <section class="sec wrap det">
     <details><summary data-k="iTitle"></summary>
       <div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div>
@@ -854,21 +999,23 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
 <div class="split first">
   <div class="words">
     <p class="eyebrow" data-it="Archivio di famiglia">Family archive</p>
-    <p class="zicon" data-it="L’icona">The icon</p> <h1>Zefferino Bozzolasco</h1>
+     <h1>Zefferino Bozzolasco</h1>
     <p class="motto" data-it="Un uomo dalle mille domande.">A man of a thousand questions.</p>
     <p class="lead" id="riddle" data-text="Had you met Zefferino Bozzolasco for the first time, he would most likely have put a riddle to you." data-it-text="Se aveste incontrato Zefferino Bozzolasco per la prima volta, con ogni probabilità vi avrebbe posto un indovinello.">Had you met Zefferino Bozzolasco for the first time, he would most likely have put a riddle to you.</p>
     <p class="soft" id="riddle2" data-it="Essere dei perfetti sconosciuti, a quanto pare, era un ottimo presupposto.">Being perfect strangers, it seems, was an excellent start.</p>
-    <div class="zr" id="zr" aria-hidden="true"><div class="zr-in">
+    <button type="button" class="zr-open" id="zrOpen" aria-expanded="false" aria-controls="zr" data-it="Prova a risolvere l’indovinello">Try Zefferino’s riddle</button>
+      <div class="zr" id="zr" aria-hidden="true"><div class="zr-in">
       <p class="zr-ask" data-it="Posso farti un indovinello?">May I ask you a riddle?</p>
       <div class="zr-row"><svg class="zr-cube" id="zrCube" viewBox="0 0 150 150" aria-hidden="true"></svg>
         <p class="zr-q" data-it="Quanta acqua contiene un decimetro cubo?">How much water does one cubic decimetre hold?</p></div>
       <button type="button" class="zr-rev" id="zrRev" data-it="Scopri la risposta">Reveal the answer</button>
       <p class="zr-a" id="zrA" data-it="Un litro.">One litre.</p>
       <button type="button" class="zr-next" id="zrNext">Another riddle?</button>
+      <button type="button" class="zr-close" id="zrClose" data-it="Chiudi">Close</button>
     </div></div>
-    <a class="zmore" id="zMore" href="#" data-it="Leggi la sua storia">Read his story</a>
+    <a class="zmore" id="zMore" href="#en-zefferino" data-go="zef" data-it="Leggi la sua storia">Read his story</a>
   </div>
-  <figure class="pic"><div class="frame"><div class="zf" id="zf"><canvas id="zc" aria-label="Zefferino as a young man, drawn in dots, turning toward the cursor"></canvas><img id="zphoto" src="p/zef/portrait.jpg" alt=""></div></div><figcaption class="cap"><span></span><button class="zt" id="zt" type="button" data-en="Show photo" data-it="Mostra foto" data-en2="Show dots" data-it2="Mostra punti">Show photo</button></figcaption></figure>
+  <figure class="pic"><div class="frame"><div class="zf glwait" id="zf"><canvas id="zc" aria-label="Zefferino as a young man, drawn in dots, turning toward the cursor"></canvas><img id="zphoto" src="p/zef/portrait.jpg" alt=""></div></div><figcaption class="cap"><span></span><button class="zt" id="zt" type="button" data-en="Show photo" data-it="Mostra foto" data-en2="Show dots" data-it2="Mostra punti">Show photo</button></figcaption></figure>
 </div>
 
 <div class="year" data-tl="1933">
@@ -939,17 +1086,29 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
 <div class="fend">
   <p data-it="È così che, sulle alture di Varigotti, è nata la casa.">And that is how, in the hills above Varigotti, the house came to be.</p>
   <figure class="pic full fmosaic"><div class="frame"><img src="p/img2/zef_mosaic.jpg" alt="The porch door with a teal curtain, beside the spiral and DNA mosaic on the wall" loading="lazy" width="2000" height="1333"></div><figcaption class="cap"><span data-it="Varigotti. Il mosaico del portico.">Varigotti. The mosaic on the porch.</span><span class="zoom" data-it="Ingrandisci">Enlarge</span></figcaption></figure>
+  <div class="fcream">
+    <p data-it="Per prendersi cura delle mani con cui costruiva la casa di Varigotti, Zefferino usava l’olio d’oliva. Quel gesto quotidiano ha ispirato la nostra prima crema per le mani.">Zefferino used olive oil to care for the hands that built his home in Varigotti. That everyday ritual inspired our first hand cream.</p>
+    <a class="zlink" id="zToCream" href="#en-hand-cream" data-go="product" data-it="Scopri la Crema mani">Discover the Hand Cream</a>
+  </div>
   <div class="fch soon" id="fNext" aria-disabled="true"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span><span class="fch-s" data-it="In arrivo">Coming soon</span></div>
 </div>
 </section>
+
+  <section id="contact" aria-labelledby="cTitle">
+    <div class="cpage-in">
+      <h1 id="cTitle" data-c="title">Contact</h1>
+      <p class="c-lead" data-c="place">Bozzolasco. Varigotti, Liguria.</p>
+      <p class="c-note" data-c="note">Preview: the address for writing to us will be added here before the shop opens.</p>
+    </div>
+  </section>
 </main>
 
-<footer class="wrap"><div class="in"><b style="font-family:var(--futura);font-weight:700;letter-spacing:.18em;color:#f4f3ef">BOZZOLASCO</b><span>Varigotti, Liguria</span><span data-k="foot"></span></div></footer>
+<footer class="wrap"><div class="in"><b style="font-family:var(--futura);font-weight:700;letter-spacing:.18em;color:#f4f3ef">BOZZOLASCO</b><span>Varigotti, Liguria</span><a class="ffoot" href="#en-hand-cream" data-go="product" data-k="foot">Hand Cream, 50 ml</a></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbg" in="SourceGraphic" stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Cart">
-  <h4><span data-k="cart"></span><button type="button" id="close" aria-label="Close">×</button></h4>
+  <h4><span><span data-k="cart"></span> (<span id="count2">0</span>)</span><button type="button" id="close" aria-label="Close">×</button></h4>
   <div id="lines"></div>
   <p class="proto" data-k="proto"></p>
 </aside>
@@ -958,33 +1117,31 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
 
 <script>
 (() => {
-  const LANG = window.BZL==='it' ? 'it' : 'en'; document.documentElement.lang = LANG; addEventListener('hashchange', () => { const m=/^#(it|en)/.exec(location.hash); if((m?m[1]:'en')!==LANG) location.reload(); });           // 'it' or 'en', one per URL
+  const LANG = window.BZL==='it' ? 'it' : 'en'; document.documentElement.lang = LANG; addEventListener('hashchange', () => { const m=/^#(it|en)(?:-|$)/.exec(location.hash); if(m&&m[1]!==LANG) location.reload(); });           // 'it' or 'en', one per URL
   const URL_OF = {it: '#it', en: '#en'};
   const T = {
     en: {
-      nHouse:'The House', nProducts:'Products', nZef:'Zefferino', nStory:'Story', nContact:'Contact', cart:'Cart', menu:'Menu', home:'Home', crumbProduct:'Hand Cream',
+      nHouse:'The House', nHand:'Hand Cream', nZef:'Zefferino', nContact:'Contact', cart:'Cart', menu:'Menu', home:'Home', crumbProduct:'Hand Cream',
       fOlive:'Olive leaf', fMosaic:'Mosaic, La Selva', fBark:'Olive bark', fStone:'Stone', fTree:'Olive tree', fPebbles:'Pebbles', fJar:'In the olive tree', fJar2:'In the trunk',
-      lead:'The simplicity of an everyday ritual, reimagined through modern skincare.',
-      body:'Olive oil, at the heart of Zefferino’s hand care ritual, meets glycerin, urea, hyaluronic acid and botanical extracts in a formula created for the hands.',
-      size:'Size', price:'Price', priceVal:'€38', qty:'Quantity', add:'Add to cart', shipLink:'Shipping and returns',
+      body:'Zefferino cared for his hands with olive oil. In our Hand Cream, we pair it with glycerin, urea and hyaluronic acid.',
+      offer:'50 ml · €38', add:'Add to cart', addShort:'Add',
       fTitle:'The formula', fIntro:'A blend of hydrating ingredients, emollients and botanical extracts chosen for everyday hand care.',
-      formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract','Completes the blend of botanical extracts.'],['Vitamin E','Known for its antioxidant properties.']],
+      formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract',''],['Vitamin E','Known for its antioxidant properties.']],
       r1:'Take a small amount of cream.', r2:'Gently massage it into your hands.', r3:'Work from your wrists to your fingertips, paying special attention to your cuticles.', r4:'Reapply as needed.', rTitle:'The ritual', rText:'Gently massage a small amount of cream into your hands, working from your wrists to your fingertips. Pay special attention to your cuticles. Reapply as needed.',
-      iTitle:'Ingredients', sTitle:'Shipping and returns', sText:'View delivery options and our returns policy.',
-      empty:'Your cart is empty.', remove:'Remove', lineName:'Hand Cream', title:'Hand Cream', foot:'Hand Cream, 50 ml', added:'Added to your cart', proto:'Prototype: checkout will be connected once the shop system is chosen.', unit:'per unit', subtotal:'Subtotal', shipNote:'Shipping calculated at checkout.', checkout:'Checkout', addN:'Add', 
+      iTitle:'Ingredients', sTitle:'Shipping and returns', sText:'Preview: orders are not open yet, so nothing can be bought or delivered from this page. Delivery destinations, costs and times, the steps for returns and a support contact will be published here before sales open.',
+      empty:'Your cart is empty.', remove:'Remove', lineName:'Hand Cream', title:'Hand Cream', foot:'Hand Cream, 50 ml', added:'Added to your cart', proto:'Preview: orders are not open yet. You can try the cart; payment is switched off.', unit:'per unit', subtotal:'Subtotal', shipNote:'Shipping calculated at checkout.', checkout:'Checkout', addN:'Add', 
       ask:'Visualizzare questa pagina in italiano?', go:'Passa all’italiano', stay:'Stay in English'
     },
     it: {
-      nHouse:'La Casa', nProducts:'Prodotti', nZef:'Zefferino', nStory:'Storia', nContact:'Contatti', cart:'Carrello', menu:'Menu', home:'Home', crumbProduct:'Crema mani',
+      nHouse:'La Casa', nHand:'Crema mani', nZef:'Zefferino', nContact:'Contatti', cart:'Carrello', menu:'Menu', home:'Home', crumbProduct:'Crema mani',
       fOlive:'Foglia d’olivo', fMosaic:'Mosaico, La Selva', fBark:'Corteccia d’olivo', fStone:'Pietra', fTree:'Olivo', fPebbles:'Ciottoli', fJar:'Nell’olivo', fJar2:'Nel tronco',
-      lead:'La semplicità di un gesto quotidiano, reinterpretata attraverso la cosmetica contemporanea.',
-      body:'L’olio d’oliva, protagonista del rituale di cura di Zefferino, incontra glicerina, urea, acido ialuronico ed estratti botanici in una formula dedicata alla cura delle mani.',
-      size:'Formato', price:'Prezzo', priceVal:'38 €', qty:'Quantità', add:'Aggiungi al carrello', shipLink:'Spedizioni e resi',
+      body:'Per le sue mani Zefferino usava l’olio d’oliva. Nella nostra crema lo abbiniamo a glicerina, urea e acido ialuronico.',
+      offer:'50 ml · 38 €', add:'Aggiungi al carrello', addShort:'Aggiungi',
       fTitle:'La formula', fIntro:'Una combinazione di ingredienti idratanti, emollienti ed estratti botanici selezionati per la cura quotidiana delle mani.',
-      formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto','Completa la componente botanica della formula.'],['Vitamina E','Dalle proprietà antiossidanti.']],
+      formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto',''],['Vitamina E','Dalle proprietà antiossidanti.']],
       r1:'Prelevare una piccola quantità di crema.', r2:'Massaggiare delicatamente le mani.', r3:'Dal polso fino alla punta delle dita, soffermandosi sulle cuticole.', r4:'Ripetere il gesto secondo necessità.', rTitle:'Il rituale', rText:'Prelevare una piccola quantità di crema e massaggiare delicatamente le mani, dal polso fino alla punta delle dita, soffermandosi sulle cuticole. Ripetere il gesto secondo necessità.',
-      iTitle:'Ingredienti', sTitle:'Spedizioni e resi', sText:'Consulta le modalità di consegna e le condizioni di reso.',
-      empty:'Il carrello è vuoto.', remove:'Rimuovi', lineName:'Crema mani', title:'Crema mani', foot:'Crema mani, 50 ml', added:'Aggiunto al carrello', proto:'Prototipo: il pagamento sarà collegato dopo la scelta del sistema di vendita.', unit:'cad.', subtotal:'Subtotale', shipNote:'Spedizione calcolata al checkout.', checkout:'Procedi al pagamento', addN:'Aggiungi', 
+      iTitle:'Ingredienti', sTitle:'Spedizioni e resi', sText:'Anteprima: gli ordini non sono ancora aperti, quindi da questa pagina non è possibile acquistare né ricevere prodotti. Destinazioni, costi e tempi di consegna, la procedura di reso e un contatto di assistenza saranno pubblicati qui prima dell’apertura delle vendite.',
+      empty:'Il carrello è vuoto.', remove:'Rimuovi', lineName:'Crema mani', title:'Crema mani', foot:'Crema mani, 50 ml', added:'Aggiunto al carrello', proto:'Anteprima: gli ordini non sono ancora aperti. Puoi provare il carrello; il pagamento è disattivato.', unit:'cad.', subtotal:'Subtotale', shipNote:'Spedizione calcolata al checkout.', checkout:'Procedi al pagamento', addN:'Aggiungi', 
       ask:'View this page in English?', go:'Switch to English', stay:'Resta in italiano'
     }
   };
@@ -1037,21 +1194,18 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
     addEventListener('scroll',()=>move(),{passive:true}); addEventListener('resize',size);
     addEventListener('load',size); size();
   })();
-  document.getElementById('labels').innerHTML = t.formula.map(([a,b]) => `<div class="label"><b>${a}</b><span>${b}</span></div>`).join('');
+  document.getElementById('labels').innerHTML = t.formula.map(([a,b]) => `<div class="label"><b>${a}</b>${b ? `<span>${b}</span>` : ''}</div>`).join('');
   document.querySelectorAll('[data-langswitch]').forEach(el => {
     el.innerHTML = ['it','en'].map(l => `<a href="${window.bzHash(window.BZV||'house',l)}" data-l="${l}" class="${l===LANG?'on':''}" ${l===LANG?'aria-current="true"':''}>${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>');
   });
 
-  // quantity and cart survive a language switch and a return visit
-  let q = Math.max(1, +store.get('bz_qty') || 1), cart = Math.max(0, +store.get('bz_cart') || 0);
-  const qEl = document.getElementById('q'), cEl = document.getElementById('count');
+  // the cart survives a language switch and a return visit
+  let cart = Math.max(0, Math.min(20, +store.get('bz_cart') || 0));
+  const cEl = document.getElementById('count'), cEl2 = document.getElementById('count2'), cartBtn = document.getElementById('cartBtn');
   const PRICE = 38, eur = n => LANG==='it' ? n+' €' : '€'+n;
-  const addLbl = document.querySelector('#add [data-k="add"]');
-  const draw = () => { qEl.textContent = q; cEl.textContent = cart; store.set('bz_qty', q); store.set('bz_cart', cart);
-    if (addLbl) addLbl.textContent = q > 1 ? `${t.addN} ${q} · ${eur(q*PRICE)}` : `${innerWidth<400?t.addN:t.add} · ${eur(PRICE)}`; };
-  addEventListener('resize', () => draw());
-  document.getElementById('minus').onclick = () => { q = Math.max(1, q - 1); draw(); };
-  document.getElementById('plus').onclick = () => { q = Math.min(20, q + 1); draw(); };
+  const draw = () => { cEl.textContent = cart; if (cEl2) cEl2.textContent = cart; store.set('bz_cart', cart);
+    if (cartBtn) cartBtn.setAttribute('aria-label', t.cart + ': ' + cart); };
+  document.getElementById('add').setAttribute('aria-label', t.add + ' · ' + t.title + ' · ' + t.offer);
   const drawer = document.getElementById('drawer'), shade = document.getElementById('shade');
   let lastMsg = '';
   const renderCart = () => {
@@ -1103,28 +1257,18 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   const blurIn = () => { document.body.classList.add('mb'); blurTo([[9, 9, 500]]); };
   const blurOut = () => blurTo([[0, 0, 380]], () => document.body.classList.remove('mb'));
   const closeCart = () => { drawer.classList.remove('open'); shade.classList.remove('on'); blurOut(); };
-  document.getElementById('add').onclick = () => { cart += q; q = 1; draw(); openCart(t.added); };
+  // the button adds exactly one jar, then shows the cart with the new count and a short confirmation
+  document.getElementById('add').onclick = () => { cart = Math.min(20, cart + 1); draw(); openCart(t.added);
+    const lv = document.getElementById('dkLive'); if (lv) lv.textContent = t.added + '. ' + t.cart + ': ' + cart; };
   document.getElementById('cartBtn').onclick = () => openCart('');
-  (()=>{const d=document.getElementById('dock'),dark=[document.getElementById('ritv'),document.querySelector('footer')].filter(Boolean);
+  (()=>{const d=document.getElementById('dock'),dark=[document.getElementById('ritv'),document.querySelector('body > footer')].filter(Boolean);
     const chk=()=>{const r=d.querySelector('.dockbar').getBoundingClientRect(),y=(r.top+r.bottom)/2;
       d.classList.toggle('light',dark.some(el=>{const b=el.getBoundingClientRect();return b.top<y&&b.bottom>y}))};
     addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();})();
-  (()=>{const b=document.getElementById('optBtn'),o=document.getElementById('opts');
-    b.setAttribute('aria-label', LANG==='it'?'Opzioni':'Options');
-    const set=v=>{o.hidden=!v;b.setAttribute('aria-expanded',v)};
-    b.onclick=e=>{e.stopPropagation();set(o.hidden)};
-    document.addEventListener('click',e=>{if(!o.hidden&&!o.contains(e.target))set(false)});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-    window.openShip=()=>{const d=document.getElementById('shipping');if(!d)return;d.open=true;const sm=d.querySelector('summary');
+  window.openShip=()=>{const d=document.getElementById('shipping');if(!d)return;d.open=true;const sm=d.querySelector('summary');
       const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
       scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
       setTimeout(()=>sm.focus({preventScroll:true}),400);};
-    o.querySelector('.ship').addEventListener('click',e=>{e.preventDefault();set(false);
-      const d=document.getElementById('shipping');d.open=true;const sm=d.querySelector('summary');
-      const hh=(document.querySelector('header')||{offsetHeight:65}).offsetHeight;
-      scrollTo({top:d.getBoundingClientRect().top+scrollY-hh-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      setTimeout(()=>sm.focus({preventScroll:true}),400);});
-  })();
   document.getElementById('close').onclick = closeCart; shade.onclick = closeCart;
   draw();
 
@@ -1135,8 +1279,8 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
     const want = (navigator.language || '').slice(0,2).toLowerCase() === 'it' ? 'it' : 'en';
     if (want !== LANG) {
       const s = document.getElementById('suggest'); s.hidden = false;
-      s.innerHTML = `<span>${t.ask}</span><a href="${URL_OF[want]}" id="go">${t.go}</a><button type="button" id="stay">${t.stay}</button><button type="button" class="x" id="x" aria-label="Close">×</button>`;
-      document.getElementById('go').onclick = () => store.set('bz_lang', want);
+      s.innerHTML = `<span>${t.ask}</span><a href="${window.bzHash(window.BZV||'house',want)}" id="go">${t.go}</a><button type="button" id="stay">${t.stay}</button><button type="button" class="x" id="x" aria-label="Close">×</button>`;
+      document.getElementById('go').onclick = e => { store.set('bz_lang', want); e.preventDefault(); location.hash = window.bzHash(window.BZV||'house', want); };
       document.getElementById('stay').onclick = document.getElementById('x').onclick = () => { store.set('bz_lang', LANG); s.hidden = true; };
     }
   }
@@ -1163,10 +1307,15 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
     ui();
   })();
 
-  (()=>{ const d=document.getElementById('dock'), v=document.getElementById('ritv'); if(!d||!v||!('IntersectionObserver' in window)) return;
-    new IntersectionObserver(es=>es.forEach(e=>d.classList.toggle('away',e.intersectionRatio>.5)),{threshold:[0,.5,1]}).observe(v); })();
+  (()=>{ const d=document.getElementById('dock'), v=document.getElementById('ritv'), h1=document.querySelector('.single h1'); if(!d) return;
+    const chk=()=>{ const vh=innerHeight, band=vh-100;   // the bar lives in the lowest 100px of the screen
+      if(v){ const r=v.getBoundingClientRect(); d.classList.toggle('away', r.height>0 && r.top<vh-2 && r.bottom>band); }
+      if(h1){ const r=h1.getBoundingClientRect(); d.classList.toggle('at-top', r.height>0 && r.bottom>80); } };
+    addEventListener('scroll',chk,{passive:true}); addEventListener('resize',chk); chk(); })();
   const hdr = document.getElementById('hdr'), hero = document.querySelector('.single');
-  const onScroll = () => hdr.classList.toggle('over-img', scrollY < hero.offsetHeight - 80 && !document.getElementById('nav').classList.contains('open'));
+  const heroName = hero.querySelector('h1');
+  const onScroll = () => { const lim = heroName && heroName.offsetHeight ? Math.min(hero.offsetHeight - 80, heroName.getBoundingClientRect().top + scrollY - hdr.offsetHeight - 12) : hero.offsetHeight - 80;
+    hdr.classList.toggle('over-img', scrollY < lim && !document.getElementById('nav').classList.contains('open')); };
   addEventListener('scroll', onScroll, {passive:true});
   const btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
   const nb=document.getElementById('navBack');
@@ -1182,7 +1331,10 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   const it=window.BZL==='it';
   const t=it?{title:'La Casa',lead:'Varigotti, Liguria. Dove nascono l’olio d’oliva e la Crema mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
             :{title:'The House',lead:'Varigotti, Liguria. Where the olive oil and the Hand Cream begin.',go:'Discover the Hand Cream',sOn:'Sound on',sOff:'Sound off',pause:'Pause',play:'Play'};
-  document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvPrice').textContent='38 €';document.getElementById('hvSize').textContent='Formato 50 ml';document.getElementById('hvGo').setAttribute('aria-label','Scopri la Crema mani');}
+  document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvPrice').textContent='38 €';document.getElementById('hvCta').textContent='Scopri la crema';document.getElementById('hvStripT').textContent='Crema mani · 50 ml · 38 €';document.getElementById('hvRail').setAttribute('aria-label','Scene');}
+  // one accessible name per link: what it is, the size and the price
+  document.getElementById('hvGo').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml · 38 €':'Discover the Hand Cream · 50 ml · €38');
+  document.getElementById('hvStrip').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml · 38 €':'Discover the Hand Cream · 50 ml · €38');
   const root=document.documentElement,v=document.getElementById('hvVid'),panels=[...document.querySelectorAll('#house .panel, #house .hfoot')];
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused=still,onVid=true;
@@ -1221,26 +1373,25 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   { const ft=document.getElementById('hfoot');
     new IntersectionObserver(es=>es.forEach(e=>{root.classList.toggle('at-foot',e.intersectionRatio>.3);dispatchEvent(new Event('scroll'));}),{threshold:[0,.3,.6]}).observe(ft);
     const f=document.getElementById('hfForm'),m=document.getElementById('hfMsg'),em=document.getElementById('hfEmail');
-    f.addEventListener('submit',e=>{e.preventDefault();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());m.textContent=ok?(it?'Grazie. Ti scriveremo presto.':'Thank you. We will write soon.'):(it?'Inserisci un indirizzo email valido.':'Please enter a valid email address.');if(ok)em.value='';});
+    f.addEventListener('submit',e=>{e.preventDefault();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());m.textContent=ok?(it?'Anteprima: l’iscrizione non è ancora collegata, quindi questo indirizzo non è stato salvato.':'Preview: sign-up is not connected yet, so this address has not been saved.'):(it?'Inserisci un indirizzo email valido.':'Please enter a valid email address.');});
     if(it){const L={news:'Iscriviti per le novità da Varigotti: nuovi prodotti, il lancio della Crema viso e l’apertura del negozio.',sub:'Iscriviti',h1:'Assistenza',c1:'Contatti',c2:'Spedizioni',c3:'Resi',c4:'Domande frequenti',b1:'La Casa',b2:'Crema mani',b3:'Crema viso, in arrivo',b4:'Storia',h3:'Note legali',l1:'Termini e condizioni',l2:'Privacy',l3:'Cookie',l4:'Note legali'};document.querySelectorAll('[data-hf]').forEach(x=>{if(L[x.dataset.hf])x.textContent=L[x.dataset.hf]});em.placeholder='Indirizzo email';}
-    ft.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
-    document.getElementById('hfHouse').addEventListener('click',()=>goTo(0));
-    document.getElementById('hfHand').addEventListener('click',()=>document.getElementById('hvGo').click());
-    const toShip=e=>{e.preventDefault();document.getElementById('hvGo').click();setTimeout(()=>window.openShip&&window.openShip(),1500);};
-    document.getElementById('hfShip').addEventListener('click',toShip);document.getElementById('hfRet').addEventListener('click',toShip);
-    document.getElementById('hfStory').addEventListener('click',e=>{e.preventDefault();window.openZef&&window.openZef();});
   }
   const rail=document.getElementById('hvRail');
-  const dots=panels.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(it?'Sezione ':'Section ')+(i+1));b.onclick=()=>goTo(i);rail.appendChild(b);return b;});
+  const SCENES=it?['Varigotti','L’olivo','Il portico','La vista sul mare','Il vasetto e il libro']:['Varigotti','The olive tree','The porch','The sea view','The jar and the book'];
+  const sceneName=i=>i<SCENES.length?(it?'Scena '+(i+1)+' di '+SCENES.length+': ':'Scene '+(i+1)+' of '+SCENES.length+': ')+SCENES[i]:(it?'Piè di pagina':'Footer');
+  const dots=panels.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',sceneName(i));b.onclick=()=>goTo(i);rail.appendChild(b);return b;});
   let raf=0,last=-1;
-  const pos=()=>{raf=0;if(!root.classList.contains('house'))return;const c=cur();if(c!==last){last=c;dots.forEach((d,i)=>{d.classList.toggle('on',i===c);d.setAttribute('aria-current',i===c?'true':'false');});}
+  const pos=()=>{raf=0;if(!root.classList.contains('house'))return;const c=cur();if(c!==last){last=c;dots.forEach((d,i)=>{d.classList.toggle('on',i===c);d.setAttribute('aria-current',i===c?'true':'false');});
+      root.classList.toggle('card-min',c>=1);}   // small screens: full card on the film, one line from scene 2
+    if(ftEl)root.classList.toggle('foot-in',ftEl.getBoundingClientRect().top<innerHeight-2);   // card and strip leave as the footer arrives
     const nowVid=scrollY<innerHeight*.5;if(nowVid!==onVid){onVid=nowVid;sync();}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pos);},{passive:true});addEventListener('resize',pos);
   const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn'),hdr=document.getElementById('hdr');
   const closeNav=()=>{if(nav.classList.contains('open'))mb.click();};
-  const setCurrent=k=>nav.querySelectorAll('[data-k]').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  const showHouse=(y)=>{closeNav();setCurrent('nHouse');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
-  const showProduct=()=>{closeNav();setCurrent('nProducts');window.bzNav&&window.bzNav('product');root.classList.remove('house','zefpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
+  const setCurrent=k=>document.querySelectorAll('#nav a[data-go]').forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const curView=()=>root.classList.contains('house')?'house':root.classList.contains('zefpage')?'zef':root.classList.contains('contactpage')?'contact':'product';
+  const showHouse=(y)=>{closeNav();setCurrent('house');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage','contactpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
+  const showProduct=()=>{closeNav();setCurrent('product');window.bzNav&&window.bzNav('product');root.classList.remove('house','zefpage','contactpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
   // forward: the card photo grows into the Hand Cream hero (same photo, same framing), the landing steps back
   let busy=false,landY=0;
   const E='cubic-bezier(.77,0,.18,1)';
@@ -1248,10 +1399,15 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   const full=()=>({top:'0px',left:'0px',width:root.clientWidth+'px',height:innerHeight+'px'});
   const box=r=>({top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
   const clipOf=r=>`inset(${r.top}px ${root.clientWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px)`;
+  const strip=document.getElementById('hvStrip');
+  const stripOn=()=>root.classList.contains('card-min')&&getComputedStyle(strip).display!=='none';
+  const originRect=()=>(stripOn()?strip:document.querySelector('#hvGo .ci')).getBoundingClientRect();
+  strip.addEventListener('click',e=>{e.preventDefault();document.getElementById('hvGo').click();});
   document.getElementById('hvGo').addEventListener('click',e=>{e.preventDefault();if(busy)return;
     if(still){showProduct();return;}
     busy=true;landY=scrollY;const house=document.getElementById('house');
-    const ci=document.querySelector('#hvGo .ci').getBoundingClientRect();
+    window.bzNav&&window.bzNav('product');   // recorded now, while La Casa is on screen: Back returns to this scene
+    const ci=originRect();
     const ov=shared();Object.assign(ov.style,full());ov.style.clipPath=clipOf(ci);
     house.style.top=(-landY)+'px';root.classList.add('opening');
     requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('go')));
@@ -1261,12 +1417,13 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   });
   // reverse: the Hand Cream page shrinks back into the bottom-right corner, the landing comes forward
   const closeToHouse=()=>{if(busy)return;if(root.classList.contains('house')){goTo(0);return;}
+    root.classList.remove('zefpage','contactpage','card-min');landY=0;
     if(still){showHouse(landY);return;}
     busy=true;closeNav();const r=document.getElementById('rvid');if(r)r.pause();
     scrollTo(0,0);const house=document.getElementById('house'),m=document.querySelector('main');
     house.style.top=(-landY)+'px';root.classList.add('opening','go');m.style.visibility='hidden';
     const ov=shared();Object.assign(ov.style,full());
-    const ci=document.querySelector('#hvGo .ci').getBoundingClientRect();
+    const ci=originRect();
     requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('go')));
     ov.querySelector('.g').animate([{opacity:1},{opacity:0}],{duration:1000,easing:E,fill:'forwards'});const ovA=ov.animate([{clipPath:'inset(0px 0px 0px 0px)',opacity:1,offset:0},{opacity:1,offset:.85},{clipPath:clipOf(ci),opacity:0,offset:1}],{duration:1000,easing:E,fill:'forwards'});ov.finished=ovA.finished;
     ov.finished.then(()=>{m.style.visibility='';house.style.top='';showHouse(landY);
@@ -1278,41 +1435,60 @@ html:not(.zefpage) body #zef#zef .split.first .words>.zicon{display:block!import
   // from the menu: let the menu glide shut first, then start the page motion
   const afterMenu=fn=>{if(nav.classList.contains('open')){mb.click();setTimeout(fn,600);}else fn();};
 
-  document.querySelectorAll('#hdr a.mark,#nav [data-k="nHouse"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();afterMenu(closeToHouse);}));
-  window.openZef=()=>{if(root.classList.contains('house')){window.__bzPop++;showProduct();window.__bzPop--;}closeNav();root.classList.add('zefpage');setCurrent('nZef');window.bzNav&&window.bzNav('zef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
-  const zl=document.querySelector('#nav [data-k="nZef"]');if(zl)zl.addEventListener('click',e=>{e.preventDefault();afterMenu(()=>openZef());});
-  const prod=document.querySelector('#nav [data-k="nProducts"]');if(prod)prod.addEventListener('click',e=>{e.preventDefault();afterMenu(()=>{if(root.classList.contains('house'))document.getElementById('hvGo').click();else scrollTo({top:0,behavior:'smooth'});});});
+  // ONE ROUTE MAP for the menu, the logo, both footers and every in-page link (data-go = house | product | zef | contact)
+  const soft=()=>{const m=document.querySelector('main');if(still||!m)return;m.classList.remove('fadein');void m.offsetWidth;m.classList.add('fadein');setTimeout(()=>m.classList.remove('fadein'),420);};
+  window.openZef=()=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav('zef');window.__bzPop++;showProduct();window.__bzPop--;}root.classList.remove('contactpage');root.classList.add('zefpage');setCurrent('zef');window.bzNav&&window.bzNav('zef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
+  const openContact=()=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav('contact');window.__bzPop++;showProduct();window.__bzPop--;}root.classList.remove('zefpage');root.classList.add('contactpage');setCurrent('contact');window.bzNav&&window.bzNav('contact');try{sessionStorage.setItem('bz_view','contact')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
+  const go=(view,o)=>{o=o||{};if(busy)return;
+    if(view==='house'){afterMenu(closeToHouse);return;}
+    if(view==='zef'){afterMenu(()=>{const was=curView();openZef();if(was!=='zef')soft();});return;}
+    if(view==='contact'){afterMenu(()=>{const was=curView();openContact();if(was!=='contact')soft();});return;}
+    afterMenu(()=>{const was=curView();
+      if(was==='house')document.getElementById('hvGo').click();
+      else if(was==='product'){if(!o.ship)scrollTo({top:0,behavior:still?'auto':'smooth'});}
+      else{showProduct();soft();}
+      if(o.ship)setTimeout(()=>window.openShip&&window.openShip(),was==='house'&&!still?1500:140);});
+  };
+  window.bzGo=go;
+  document.querySelectorAll('a[data-go]').forEach(a=>a.setAttribute('href',window.bzHash(a.dataset.go)));
+  document.getElementById('hvGo').setAttribute('href',window.bzHash('product'));strip.setAttribute('href',window.bzHash('product'));
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(!a||e.defaultPrevented)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();go(a.dataset.go,{ship:a.hasAttribute('data-ship')});});
   const keep=()=>{if(root.classList.contains('at-foot')){if(hdr.classList.contains('over-img'))hdr.classList.remove('over-img');return;}if(root.classList.contains('house')&&!nav.classList.contains('open')&&!hdr.classList.contains('over-img'))hdr.classList.add('over-img');};
   addEventListener('scroll',keep,{passive:true});new MutationObserver(keep).observe(hdr,{attributes:true,attributeFilter:['class']});
-  const s=window.BZV;
-  if(s==='product')showProduct();else if(s==='zef')openZef();else showHouse();
-  addEventListener('popstate',e=>{const m=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino))?$/.exec(location.hash);const v=m?(m[2]?(m[2]==='zefferino'?'zef':'product'):'house'):'house';
-    if(m&&m[1]!==window.BZL){location.reload();return;}
+  const render=(v,y)=>{if(v==='product')showProduct();else if(v==='zef')openZef();else if(v==='contact')openContact();else showHouse(y||0);};
+  render(window.BZV);
+  // Back, Forward and typed addresses: same map, same language, cart untouched
+  const onRoute=e=>{const m=window.bzRX.exec(location.hash);if(!m)return;
+    if(m[1]!==window.BZL){location.reload();return;}
+    const v=window.bzView(m[2]);if(e.type==='hashchange'&&v===curView())return;
     const y=e.state&&typeof e.state.y==='number'?e.state.y:null;window.__bzPop=1;
-    try{if(v==='product')showProduct();else if(v==='zef')openZef();else showHouse(y||0);}finally{window.__bzPop=0;}
-    window.BZV=v;window.bzTitle(v);if(y!==null&&v!=='house')setTimeout(()=>scrollTo(0,y),120);});
+    try{render(v,y);}finally{window.__bzPop=0;}
+    window.BZV=v;window.bzTitle(v);if(y!==null&&v!=='house')setTimeout(()=>scrollTo(0,y),120);};
+  addEventListener('popstate',onRoute);addEventListener('hashchange',onRoute);
 }
 </script>
 <script>
 const ZIT=window.BZL==='it';
 if(ZIT)document.querySelectorAll('#zef [data-it]').forEach(e=>{e.textContent=e.dataset.it;});
-(()=>{const d=document.getElementById('dock'),z=document.getElementById('zef');if(!d||!z)return;const f=()=>d.classList.toggle('gone',z.offsetParent!==null&&z.getBoundingClientRect().top<innerHeight*.85);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+(()=>{const d=document.getElementById('dock'),z=document.getElementById('zef');if(!d||!z)return;const f=()=>d.classList.toggle('gone',z.offsetParent!==null&&z.getBoundingClientRect().top<innerHeight-2);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 
 (function(){
 const cv=document.getElementById('zc'),box=document.getElementById('zf'),gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
 const ztb=document.getElementById('zt');const setLbl=ph=>{ztb.textContent=ph?(ZIT?ztb.dataset.it2:ztb.dataset.en2):(ZIT?ztb.dataset.it:ztb.dataset.en);};
 ztb.onclick=function(){if(!gl){box.classList.toggle('photo');setLbl(box.classList.contains('photo'));return;}ovr=rv>.5?0:1;};
-if(!gl){box.classList.add('photo');ztb.style.display='none';return;}
+const noGL=()=>{box.classList.remove('gl','glwait');box.classList.add('photo');ztb.style.display='none';};
+if(!gl){noGL();return;}
 try{
 const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fs=`precision highp float;
-uniform sampler2D img,dep;uniform vec2 res,mouse,cur,eye;uniform float cell,t,zoom,lens,intro,reveal;uniform vec2 zc;
+uniform sampler2D img,dep,msk;uniform vec2 res,mouse,cur,eye;uniform float cell,t,zoom,lens,intro,reveal;uniform vec2 zc;
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5453),b=fract(sin(dot(i+vec2(1.,0.),vec2(127.1,311.7)))*43758.5453),c=fract(sin(dot(i+vec2(0.,1.),vec2(127.1,311.7)))*43758.5453),d=fract(sin(dot(i+vec2(1.,1.),vec2(127.1,311.7)))*43758.5453);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
 const vec3 INK=vec3(.110,.110,.102);const vec3 PAPER=vec3(.957,.953,.937);
 float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 const vec2 E1=vec2(418./900.,487./1298.);const vec2 E2=vec2(525./900.,491./1298.);
 vec2 par(vec2 uv){vec2 off=vec2(mouse.x*.038,-mouse.y*.018);vec2 p=uv;for(int i=0;i<8;i++){float d=texture2D(dep,p).r;p=uv-off*(d*d);}return p;}
 float emask(vec2 p,vec2 c){vec2 d=(p-c)*vec2(900.,1298.);d/=vec2(24.,10.);return 1.-smoothstep(.55,1.,length(d));}
+float inside(vec2 p){return step(0.,p.x)*step(p.x,1.)*step(0.,p.y)*step(p.y,1.);}
 void main(){
  vec2 fc=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
  float a=.7853982;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));mat2 Ri=mat2(cos(a),sin(a),-sin(a),cos(a));
@@ -1322,9 +1498,10 @@ void main(){
  vec2 p=par(uv);
  float m=max(emask(p,E1),emask(p,E2));
  p-=eye*vec2(5./900.,2.6/1298.)*m;
- float lum=1.;float shade=1.;
- if(p.x>0.&&p.x<1.&&p.y>0.&&p.y<1.){
+ float lum=1.;float shade=1.;float mk=0.;
+ if(inside(p)>0.){
   lum=dot(texture2D(img,p).rgb,vec3(.299,.587,.114));
+  mk=texture2D(msk,p).r;
   vec2 e=vec2(2./450.,2./649.);
   float dx=texture2D(dep,p+vec2(e.x,0.)).r-texture2D(dep,p-vec2(e.x,0.)).r;
   float dy=texture2D(dep,p+vec2(0.,e.y)).r-texture2D(dep,p-vec2(0.,e.y)).r;
@@ -1333,7 +1510,8 @@ void main(){
   float dep0=texture2D(dep,p).r;
   shade=mix(1.,.88+.16*max(dot(n,L),0.),smoothstep(.05,.3,dep0));
  }
- float k=clamp((1.-lum*shade-.04)*1.5,0.,1.);
+ // the subject mask keeps the blank paper, the dark sides of the scan and the bottom border out of the dots
+ float k=clamp((1.-lum*shade-.04)*1.5,0.,1.)*mk;
  vec2 id=floor(q/cell);float rnd=h21(id);
  float ia=smoothstep(rnd*.6,rnd*.6+.4,intro);
  float LR=88.*res.x/700.;
@@ -1341,33 +1519,40 @@ void main(){
  float r=cell*.5*sqrt(k)*1.2*(1.+.25*near*(1.-lens))*ia;
  vec2 dc=cs+normalize(dv+1e-4)*near*cell*.45*(1.-lens)+(1.-ia)*(vec2(h21(id+3.),h21(id+7.))-.5)*cell*6.;
  float d=length(fc-dc);
- float al=1.-smoothstep(r-.9,r+.9,d);
- vec3 col=mix(PAPER,INK,al);
+ // no tone, no dot: where the print is blank the page stays empty
+ float al=(1.-smoothstep(r-.9,r+.9,d))*smoothstep(0.,.012,k);
+ // everything is laid over a transparent page: P = colour x alpha, A = alpha
+ vec3 P=INK*al;float A=al;
  if(lm>0.){
   vec2 u2=zc+(fc/res-zc)/zoom;vec2 p2=par(u2);float m2=max(emask(p2,E1),emask(p2,E2));p2-=eye*vec2(5./900.,2.6/1298.)*m2;
-  vec3 ph=vec3(1.);if(p2.x>0.&&p2.x<1.&&p2.y>0.&&p2.y<1.)ph=texture2D(img,p2).rgb;
+  float in2=inside(p2);vec3 ph=vec3(1.);float mk2=0.;if(in2>0.){ph=texture2D(img,p2).rgb;mk2=texture2D(msk,p2).r;}
   float g=dot(ph,vec3(.299,.587,.114));vec3 pc=mix(INK,PAPER,pow(smoothstep(.18,.97,g*shade),1.35));
-  col=mix(col,pc,lm);
+  float la=lm*mk2;P=P*(1.-la)+pc*la;A=A*(1.-la)+la;
  }
- float ring=lens*(1.-reveal)*(1.-smoothstep(.6,1.4,abs(length(fc-cur)-LR)));
- col=mix(col,INK,ring*.55);
+ float ring=lens*(1.-reveal)*(1.-smoothstep(.6,1.4,abs(length(fc-cur)-LR)))*.55;
+ P=P*(1.-ring)+INK*ring;A=A*(1.-ring)+ring;
  if(reveal>0.){
   float th=.62*vn(fc/(cell*5.))+.38*rnd;
   float loc=smoothstep(th-.16,th+.16,reveal*1.32-.16);
   vec2 u3=zc+(fc/res-zc)/zoom;vec2 p3=par(u3);float m3=max(emask(p3,E1),emask(p3,E2));p3-=eye*vec2(5./900.,2.6/1298.)*m3;
-  vec3 ph3=PAPER;if(p3.x>0.&&p3.x<1.&&p3.y>0.&&p3.y<1.)ph3=texture2D(img,p3).rgb;
-  col=mix(col,ph3,loc);
+  // "Show photo": the whole original print, paper and edges included
+  float l3=loc*inside(p3);vec3 ph3=texture2D(img,clamp(p3,0.,1.)).rgb;
+  P=P*(1.-l3)+ph3*l3;A=A*(1.-l3)+l3;
  }
- gl_FragColor=vec4(col,1.);
+ gl_FragColor=vec4(A>.0005?P/A:vec3(0.),A);
 }`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
 const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
 const U=n=>gl.getUniformLocation(pr,n);
-function tex(unit,src,cb){const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));cb();};im.src=src;}
-let loaded=0;const go=()=>{if(++loaded===2){gl.uniform1i(U('img'),0);gl.uniform1i(U('dep'),1);requestAnimationFrame(loop);}};
-tex(0,'p/zef/portrait.jpg',go);tex(1,'p/zef/portrait_depth.png',go);
+let dead=false,started=false;
+function put(unit,src){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));}
+function tex(unit,src,cb,fallback){const im=new Image();im.onload=()=>{if(dead)return;put(unit,im);cb();};im.onerror=()=>{if(dead)return;if(fallback){const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.fillStyle=fallback;x.fillRect(0,0,1,1);put(unit,c);cb();}else{dead=true;noGL();}};im.src=src;}
+let loaded=0;const go=()=>{if(++loaded===3&&!dead){gl.uniform1i(U('img'),0);gl.uniform1i(U('dep'),1);gl.uniform1i(U('msk'),2);gl.clearColor(0,0,0,0);started=true;requestAnimationFrame(loop);}};
+tex(0,'p/zef/portrait.jpg',go);tex(1,'p/zef/portrait_depth.png',go,'#000');tex(2,'p/zef/portrait_mask.png',go,'#fff');
+// if the dots cannot start, the photograph shows instead (never an empty frame)
+setTimeout(()=>{if(!started&&!dead){dead=true;noGL();}},9000);
 const rq={mode:false,nod:0,hover:false,z:0};addEventListener('zefRiddle',e=>{if(e.detail==='hover')rq.hover=true;if(e.detail==='unhover')rq.hover=false;if(e.detail==='open')rq.mode=true;if(e.detail==='close')rq.mode=false;if(e.detail==='answer'){rq.mode=true;rq.nod=performance.now();}});
 let rv=0,ovr=null,lastPh=false,lt=0,lz=0,it0=-1,zcx=.513,zcy=.375,zt=1,zz=1,ex=0,ey=0,tex_=0,tey=0,tx=0,ty=0,mx=0,my=0,cx=-1e5,cy=-1e5,last=0,touch=false;
 ztb.onclick=function(){ovr=rv>.5?0:1;setLbl(ovr===1);};
@@ -1385,14 +1570,14 @@ function loop(now){if(!vis||document.documentElement.classList.contains('house')
   gx=Math.max(-1.6,Math.min(1.6,gx));gy=Math.max(-1.2,Math.min(1.2,gy));tx=gx;ty=gy;zt=1.12;rq.z=1;
   if(rq.nod){const k=(now-rq.nod)/1000;if(k<1.6){ty+=Math.sin(k*Math.PI*2.5)*1.1*(1-k/1.6);zt=1.12+.05*Math.sin(Math.min(1,k/1.6)*Math.PI);}else rq.nod=0;}cx=cy=-1e5;}
  else if(rq.z){rq.z=0;if(!lt)zt=1;}
- {const sec=box.closest('.split');const r=sec.getBoundingClientRect();const st0=Math.max(0,r.top+scrollY-76);const sp=Math.max(0,Math.min(1,(scrollY-st0)/(innerHeight*.2)));const tg=ovr!==null?ovr:sp;rv+=(tg-rv)*(still?1:.1);if(Math.abs(tg-rv)<.002)rv=tg;const ph=rv>.5;if(ph!==lastPh){lastPh=ph;setLbl(ph);}}
+ {const sec=document.documentElement.classList.contains('zefpage')?box.closest('.split'):box;const r=sec.getBoundingClientRect();const st0=Math.max(0,r.top+scrollY-76);const sp=Math.max(0,Math.min(1,(scrollY-st0)/(innerHeight*.2)));const tg=ovr!==null?ovr:sp;rv+=(tg-rv)*(still?1:.1);if(Math.abs(tg-rv)<.002)rv=tg;const ph=rv>.5;if(ph!==lastPh){lastPh=ph;setLbl(ph);}}
  const k=still?1:.085;mx+=(tx-mx)*k;my+=(ty-my)*k;zz+=(zt-zz)*(still?1:.06);
  lz+=(lt-lz)*(still?1:.12);
  {const r=cv.getBoundingClientRect();const ux=cx>-1e4?cx/cv.width:.513,uy=cx>-1e4?cy/cv.height:.375;const wx=lt?.513+(ux-.513)*.6:.513,wy=lt?.375+(uy-.375)*.6:.375;zcx+=(wx-zcx)*.08;zcy+=(wy-zcy)*.08;}
  tex_=Math.max(-1.3,Math.min(1.3,tx*1.6));tey=Math.max(-1.3,Math.min(1.3,ty*1.6));ex+=(tex_-ex)*(still?1:.3);ey+=(tey-ey)*(still?1:.3);
  gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform2f(U('mouse'),mx*(1.-rv*.8),my*(1.-rv*.8));gl.uniform1f(U('reveal'),rv);gl.uniform2f(U('cur'),cx,cy);gl.uniform1f(U('cell'),Math.max(4,cv.width/150));gl.uniform1f(U('zoom'),zz);gl.uniform1f(U('lens'),lz);gl.uniform2f(U('zc'),zcx,zcy);gl.uniform1f(U('intro'),still?1:(it0<0?0:Math.min(1,(now-it0)/1900)));gl.uniform2f(U('eye'),ex,ey);gl.uniform1f(U('t'),now/1000);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!box.classList.contains('gl'))box.classList.add('gl');requestAnimationFrame(loop);}
-}catch(err){box.classList.remove('gl');box.classList.add('photo');ztb.style.display='none';}
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!box.classList.contains('gl')){box.classList.add('gl');box.classList.remove('glwait');}requestAnimationFrame(loop);}
+}catch(err){dead=true;noGL();}
 })();
 
 
@@ -1496,9 +1681,20 @@ const tip=IT?'Posso farti un indovinello?':'May I ask you a riddle?';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg=document.getElementById('zrCube'),btn=document.getElementById('zrRev'),ans=document.getElementById('zrA');
 let open=false,water=0,wt=0,ang=.6,raf=0,last=0;
+// one way in and out for the question mark, the text button, Close and Escape; focus goes back to whatever opened it
+const ob=document.getElementById('zrOpen'),cb=document.getElementById('zrClose');let opener=null;
+const setOpen=(v,from)=>{if(v===open)return;open=v;P.classList.toggle('open',open);P.setAttribute('aria-hidden',open?'false':'true');P.inert=!open;
+ const q=R.querySelector('.q');if(q)q.setAttribute('aria-expanded',open);if(ob)ob.setAttribute('aria-expanded',open);
+ dispatchEvent(new CustomEvent('zefRiddle',{detail:open?'open':'close'}));
+ if(open){opener=from||ob;start();}
+ else{const back=(opener&&document.contains(opener))?opener:ob;opener=null;if(back&&back.getClientRects().length)back.focus({preventScroll:true});}};
+P.inert=true;
+if(ob)ob.addEventListener('click',()=>setOpen(!open,ob));
+if(cb)cb.addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!open)return;const a=document.activeElement;if(P.contains(a)||a===ob||(a&&a.classList&&a.classList.contains('q'))){e.preventDefault();setOpen(false);}});
 // arm the question mark whenever it appears
-const arm=()=>{const q=R.querySelector('.q');if(!q||q.dataset.armed)return;q.dataset.armed=1;q.setAttribute('role','button');q.tabIndex=0;q.setAttribute('aria-expanded','false');q.setAttribute('aria-controls','zr');q.dataset.tip=tip;
- const t=()=>{open=!open;P.classList.toggle('open',open);P.setAttribute('aria-hidden',open?'false':'true');q.setAttribute('aria-expanded',open);dispatchEvent(new CustomEvent('zefRiddle',{detail:open?'open':'close'}));if(open)start();};
+const arm=()=>{const q=R.querySelector('.q');if(!q||q.dataset.armed)return;q.dataset.armed=1;q.setAttribute('role','button');q.tabIndex=0;q.setAttribute('aria-expanded',open);q.setAttribute('aria-controls','zr');q.setAttribute('aria-label',tip);q.dataset.tip=tip;
+ const t=()=>setOpen(!open,q);
  q.addEventListener('click',t);q.addEventListener('mouseenter',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'hover'})));q.addEventListener('mouseleave',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'unhover'})));q.addEventListener('focus',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'hover'})));q.addEventListener('blur',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'unhover'})));q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});};
 new MutationObserver(arm).observe(R,{childList:true,subtree:true});arm();
 // riddles: his real one first, then a different one each visit
@@ -1568,9 +1764,9 @@ btn.addEventListener('click',()=>{btn.disabled=true;wt=.999;ptarget=1;start();se
 nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,ans].forEach(e=>e.classList.add('zr-swap','out'));setTimeout(()=>{pos=(pos+1)%RID.length;save();setRiddle(RID[order[pos]]);[box,ans].forEach(e=>e.classList.remove('out'));dispatchEvent(new CustomEvent('zefRiddle',{detail:'open'}));start();const zq=P.querySelector('.zr-q');if(zq){zq.tabIndex=-1;zq.focus({preventScroll:true});}},450);});
 })();
 </script>
-<script>(function(){const b=document.getElementById('zMore');if(!b)return;if(window.BZL==='it')b.textContent=b.dataset.it;b.addEventListener('click',e=>{e.preventDefault();window.openZef&&openZef();});})();</script>
-<script>(function(){const root=document.documentElement;const leave=()=>{if(root.classList.contains('zefpage')){root.classList.remove('zefpage');try{sessionStorage.setItem('bz_view','product')}catch(e){}document.querySelectorAll('#nav ul a').forEach(x=>x.removeAttribute('aria-current'));const pr=document.querySelector('#nav [data-k="nProducts"]');if(pr)pr.setAttribute('aria-current','page');}};
-['#nav [data-k="nProducts"]','#nav [data-k="nHouse"]','#hdr a.mark','#hvGo'].forEach(q=>document.querySelectorAll(q).forEach(el=>el.addEventListener('click',leave,true)));})();</script>
+
+
+<script>if(window.BZL==='it'){const C={title:'Contatti',place:'Bozzolasco. Varigotti, Liguria.',note:'Anteprima: l’indirizzo a cui scriverci sarà aggiunto qui prima dell’apertura del negozio.'};document.querySelectorAll('#contact [data-c]').forEach(e=>{if(C[e.dataset.c])e.textContent=C[e.dataset.c];});}</script>
 <script>(()=>{const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);})();</script>
 <script>(()=>{const a=document.getElementById('zrA'),n=document.getElementById('zrNext'),b=document.getElementById('zrRev');if(!a||!n||!b)return;
 b.setAttribute('aria-controls','zrA');a.setAttribute('aria-live','polite');
