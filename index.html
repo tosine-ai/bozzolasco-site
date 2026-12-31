@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-31 19:38 UTC">
+<meta name="build" content="2026-12-31 22:17 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
@@ -309,11 +309,35 @@ footer .fnav a{display:inline-flex;align-items:center;min-height:44px;color:inhe
 footer .fnav a:hover{text-decoration:underline;text-underline-offset:5px}
 footer .fnav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
+<style>
+/* ===== desktop header links (31 Dec). Shown only when all six fit beside the name; otherwise the Menu button stays ===== */
+#hdr .tn{display:none;align-items:center;gap:clamp(18px,1.9vw,30px);white-space:nowrap}
+#hdr .tn a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-size:14px;letter-spacing:.04em;background:linear-gradient(currentColor,currentColor) left calc(50% + 13px)/0 1px no-repeat;transition:background-size .3s ease}
+#hdr .tn a:hover,#hdr .tn a[aria-current]{background-size:100% 1px}
+#hdr .tn-z{position:relative;display:inline-flex;align-items:center;gap:2px}
+#hdr .tn-more:focus-visible{outline-offset:-6px!important}
+#hdr .tn-more{display:grid;place-items:center;width:24px;height:44px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;opacity:.75}
+#hdr .tn-more svg{transition:transform .25s ease}
+#hdr .tn-z.open .tn-more svg{transform:rotate(180deg)}
+#hdr .tn-drop{position:absolute;left:-16px;top:calc(100% - 2px);display:block;min-width:max-content;padding:4px 18px 4px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+#hdr .tn-z:hover .tn-drop,#hdr .tn-z:focus-within .tn-drop,#hdr .tn-z.open .tn-drop{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}
+#hdr .tn-z.shut .tn-drop{opacity:0!important;visibility:hidden!important}
+#hdr .tn-drop a{gap:12px;font-size:14px}
+#hdr .tn-drop .nv-ii{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft)}
+html.tn-on #hdr .tn{display:flex}
+html.tn-on #hdr .menuBtn{display:none}
+html.tn-on #hdr .bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:24px}
+html.tn-on #hdr .left{display:flex;align-items:center}
+html.tn-on #hdr .tools{gap:clamp(18px,1.9vw,30px)}
+@media (max-width:1359px){#hdr .tn,html.tn-on #hdr .tools{gap:16px}#hdr .tn a{font-size:13px;letter-spacing:.03em}html.tn-on #hdr .bar{column-gap:16px}}
+@media (prefers-reduced-motion:reduce){#hdr .tn a,#hdr .tn-drop,#hdr .tn-more svg{transition:none}}
+</style>
 <header id="hdr" class="over-img">
   <div class="bar wrap">
-    <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button></div>
+    <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button><div class="tn tn-a" role="navigation" aria-label="Main"><a href="#en" data-k="nHouse" data-go="house">The House</a><span class="tn-z" id="tnZ"><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a><button type="button" class="tn-more" id="tnMore" aria-expanded="false" aria-controls="tnDrop"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><span class="tn-drop" id="tnDrop"><a href="#en-origins" data-go="origins"><span class="nv-ii" aria-hidden="true">II</span><span data-xit="Le origini">The Origins</span></a></span></span><a href="#en-hand-cream" data-k="nHand" data-go="product">Hand Cream</a></div></div>
     <a class="mark" href="#en" data-go="house">Bozzolasco</a>
     <div class="tools">
+      <div class="tn tn-b" role="navigation" aria-label="Main, continued"><a href="#en-sea" data-go="sea" data-xit="Il Mare">The Sea</a><a href="#en-stay" data-go="stay" data-xit="Soggiornare">The Stay</a><a href="#en-contact" data-k="nContact" data-go="contact">Contact</a></div>
       <div class="lang" data-langswitch></div>
       <button class="cart" id="cartBtn" type="button" aria-label="Cart"><span class="ctext"><span data-k="cart"></span> (</span><svg class="cicon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5h11l-.8 9h-9.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="count">0</span><span class="ctext">)</span></button>
     </div>
@@ -990,11 +1014,64 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 #house #hp5 .g1-plate img{object-fit:cover;transition:filter 1.2s ease}
 .g1-shade{opacity:0;transition:opacity 1.1s ease;background:radial-gradient(ellipse 66% 40% at 57% 26%,#040c1bfa 3%,#041329ea 46%,#081832a8 74%,transparent 100%),linear-gradient(180deg,#07152abb,#07142b85 52%,#041129a8 76%,#040e1b92)}
 .g1-lamp{opacity:0;transition:opacity 1.4s ease .3s;mix-blend-mode:screen;background:radial-gradient(ellipse 20% 12% at 70% 82%,#f8b65961,transparent),radial-gradient(ellipse 14% 10% at 86% 79%,#f6c37259,transparent)}
-.g1-plate canvas{mix-blend-mode:screen;opacity:0;transition:opacity .55s ease}
-#house #hp5.night .g1-plate img{filter:saturate(.6) brightness(.78)}
-.night .g1-shade,.night .g1-lamp{opacity:1}
-.night .g1-plate canvas{opacity:1;transition:none}
-.night .g1-plate canvas[data-g="haze"]{opacity:.88}
+/* the Hubble photograph of M51, projected on the upper part of the wall (timing from Lorenzo's notes: pebbles .12s, arms .49s, stars .84s, companion 1.45s) */
+#house #hp5 .g1-plate canvas{height:72.327044%;inset:0 auto auto 0;mix-blend-mode:screen;opacity:0;transition:opacity .68s ease}
+#house #hp5.night .g1-plate img{filter:saturate(.64) brightness(.77)}
+.g1-shade{background:radial-gradient(ellipse 52% 32% at 57% 26%,#010b18e8 0%,#041425c5 46%,#0b223257 84%,transparent 100%),linear-gradient(180deg,#071929b5,#0b203778 53%,#06162588 68%,#10181258)}
+.night .g1-shade{opacity:1}.night .g1-lamp{opacity:.87}
+#house #hp5.night .g1-plate canvas[data-g="haze"]{opacity:.98;transition:opacity 1.52s .49s}
+#house #hp5.night .g1-plate canvas[data-g="stars"]{opacity:.93;transition:opacity 1.25s .84s}
+#house #hp5.night .g1-plate canvas[data-g="sat"]{opacity:1;transition:opacity 1s 1.45s}
+.g1-sparks{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen}
+.g1-sparks i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;transform:translate(-50%,-50%) scale(.1);background:#fffaf0;box-shadow:0 0 4px 1px #ffefd8,0 0 13px 5px #ffdc875e;opacity:0;transition:opacity .55s,transform .6s}
+.night .g1-sparks i{transition:opacity .53s,transform .69s;transition-delay:calc(.12s + var(--n)*.058s);transform:translate(-50%,-50%) scale(.88);opacity:.84}
+.g1-hot.comp{left:76.32%;top:58.24%;width:19%;height:12%;border-radius:50%;cursor:zoom-in;z-index:2}
+.g1-hot.comp::before{content:"";width:58%;aspect-ratio:1;border-radius:50%;border:1px solid #fff9dbb3;opacity:0;transform:scale(1.16);transition:opacity .42s,transform .65s}
+.g1-hot.comp:is(:hover,:focus-visible)::before{opacity:1;transform:none}
+#hp5 .g1-explore{position:absolute;z-index:4;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(6,16,24,.72);color:#fffef4;font-size:13px;letter-spacing:.02em;animation:g1fade .65s 1.8s both}
+#hp5 .g1-explore:focus-visible{outline-color:#fff}
+.g1-explore svg{width:15px;height:15px;transition:transform .35s}.g1-explore:hover svg{transform:scale(1.15)}
+@keyframes g1fade{from{opacity:0}to{opacity:1}}
+.g1-ack{margin:22px 0 0;max-width:58ch;font:400 11.5px/1.55 var(--mono);letter-spacing:.005em;opacity:.82;text-wrap:pretty;animation:g1fade .58s both}
+.g1-ack a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;display:inline-block;padding:3px 0}
+/* comparison: the Hubble photograph in its own orientation, the mosaic turned to meet it */
+#g1Obs{background:#0d1e20;color:#fffaf0;width:min(92vw,1140px);max-width:96vw;max-height:93svh;border:1px solid #e8dfcb25;padding:0;overflow:auto;overscroll-behavior:contain;font-family:var(--mono)}
+#g1Obs::backdrop{background:#061319e0}
+#g1Obs[open]{animation:g1fade .34s both}
+#g1Obs em{font-style:normal}
+#g1Obs button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#g1Obs :focus-visible{outline:2px solid #f1d8ae;outline-offset:3px}
+#g1Obs .ob{padding:clamp(20px,3.8vw,48px)}
+#g1Obs .ob-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,2.4vh,24px)}
+#g1Obs .ob-bar p{margin:0;font-size:11px;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:#e3c9a6}
+#g1Obs .ob-close{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;min-height:44px;min-width:44px}
+#g1Obs .ob-close svg{width:21px;height:21px}
+#g1Obs .ob-lay{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(248px,1fr);align-items:center;gap:clamp(26px,4vw,55px)}
+#g1Obs .ob-scope{position:relative;overflow:hidden;background:#020608;aspect-ratio:1000/694;width:100%;isolation:isolate}
+#g1Obs .ob-scope img,#g1Obs .ob-scope canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+#g1Obs .ob-scope img{opacity:var(--mix)}
+#g1Obs .ob-scope.blend img{transition:opacity .88s cubic-bezier(.36,.1,.25,1)}
+#g1Obs .ob-mix{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,22px);margin-top:7px;min-height:46px;color:#cecec5;font-size:13px}
+#g1Obs .ob-mix button{min-height:44px}
+#g1Obs .ob-mix button[aria-pressed=true]{color:#fee1b7}
+#g1Obs .ob-mix input{height:40px;flex:1;min-width:30px;background:none;cursor:ew-resize;appearance:none;-webkit-appearance:none;margin:0;touch-action:pan-y}
+#g1Obs .ob-mix input::-webkit-slider-runnable-track{background:#b4a48c;height:1px}
+#g1Obs .ob-mix input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;background:#ffe8c9;border-radius:50%;margin-top:-6.5px}
+#g1Obs .ob-mix input::-moz-range-track{background:#b4a48c;height:1px}
+#g1Obs .ob-mix input::-moz-range-thumb{width:14px;height:14px;border:0;background:#ffe8c9;border-radius:50%}
+#g1Obs .ob-text h2{margin:0 0 22px;font:400 clamp(32px,3.9vw,58px)/1.06 "Jost",var(--futura);letter-spacing:.005em}
+#g1Obs .ob-text p{margin:0 0 15px;max-width:36ch;font:400 16px/26px "Jost",var(--futura);color:#d4dfd9;text-wrap:pretty}
+#g1Obs .ob-text p:last-child{margin:0}
+#g1Obs .ob-ack{max-width:none;margin-top:clamp(12px,2.7vh,32px);padding-top:16px;border-top:1px solid #dde2d12e;color:#c6cfca;opacity:1;animation:none}
+@media(max-width:760px){
+ #g1Obs{width:min(94vw,610px);max-height:95svh}
+ #g1Obs .ob{padding:0 clamp(16px,4.5vw,32px) 22px}
+ #g1Obs .ob-bar{position:sticky;top:0;background:#0d1e20;z-index:4;min-height:58px;margin:0}
+ #g1Obs .ob-lay{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+ #g1Obs .ob-text h2{font-size:clamp(28px,8vw,40px);margin-bottom:13px}#g1Obs .ob-text br{display:none}
+ #g1Obs .ob-text p{max-width:53ch;font-size:15px;line-height:23px;margin-bottom:9px}
+}
+@media(max-width:430px){#g1Obs .ob-close span{display:none}}
 .g1-hot{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:44px;min-height:44px}
 #hp5 .g1-hot:focus-visible{outline-offset:-2px}
 .g1-hot.mosaic{left:56%;top:26.3%;width:59%;height:33%;border-radius:50%}
@@ -1030,10 +1107,16 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
  .g1-acts{margin-top:14px;gap:10px 14px}
  #hp5 .g1-pill{height:44px;padding:0 18px 0 14px;gap:8px;font-size:13px}
  #hp5 .g1-tlink{font-size:14px}
+ .g1-ack{margin-top:10px;font-size:10.5px;line-height:1.45}
+ #hp5 .g1-explore{left:8px;bottom:8px;font-size:12px}
+ /* at night the credit must stay readable under the projection: the photograph gives it a little room */
+ #hp5.night .g1-room{--rh:min(121.5vw,48svh)}
+ #hp5.night .g1-words{top:calc(var(--hh,77px) + min(121.5vw,48svh))}
 }
 @media (orientation:portrait) and (max-width:900px) and (max-height:700px){.g1-eyebrow{display:none}.g1-words{padding-top:12px}.g1-lead{font-size:15px;line-height:22px}}
+@media (orientation:portrait) and (max-width:900px) and (max-height:700px){#hp5.night .g1-room{--rh:min(121.5vw,41svh)}#hp5.night .g1-words{top:calc(var(--hh,77px) + min(121.5vw,41svh))}#hp5.night .g1-acts{margin-top:10px}.g1-ack{margin-top:6px;line-height:1.35}.g1-ack a{padding:1px 0}}
 @media (orientation:landscape) and (max-height:520px){
- .g1-words{padding:8px 24px 70px}.g1-words h2{font-size:26px;margin-top:6px}.g1-lead{margin-top:6px;font-size:15px;line-height:22px}.g1-acts{margin-top:10px}.g1-eyebrow{display:none}#hp5 .g1-pill{height:44px}
+ .g1-words{padding:8px 24px 70px}.g1-words h2{font-size:26px;margin-top:6px}.g1-lead{margin-top:6px;font-size:15px;line-height:22px}.g1-acts{margin-top:10px}.g1-eyebrow{display:none}#hp5 .g1-pill{height:44px}.g1-ack{margin-top:6px;font-size:10px;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce){#hp5 *,#g1Dlg *{transition:none!important;animation:none!important}}
 </style>
@@ -1041,12 +1124,17 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
  <div class="g1-room"><div class="g1-plate">
   <img data-g="photo" src="p/gest/sky.webp" width="1120" height="1680" alt="" loading="lazy">
   <div class="g1-shade"></div><div class="g1-lamp"></div>
-  <canvas data-g="haze" width="1060" height="1590" aria-hidden="true"></canvas>
-  <canvas data-g="stars" width="1060" height="1590" aria-hidden="true"></canvas>
+  <canvas data-g="haze" width="1060" height="1150" aria-hidden="true"></canvas>
+  <canvas data-g="stars" width="1060" height="1150" aria-hidden="true"></canvas>
+  <canvas data-g="sat" width="1060" height="1150" aria-hidden="true"></canvas>
+  <div class="g1-sparks" data-g="sparks" aria-hidden="true"></div>
   <button type="button" class="g1-hot mosaic" data-g="hMosaic"></button>
   <button type="button" class="g1-hot wall" data-g="hWall"></button>
+  <button type="button" class="g1-hot comp" data-g="hComp" aria-haspopup="dialog" hidden></button>
   <button type="button" class="g1-hot book" data-g="hBook" aria-haspopup="dialog"></button>
- </div></div>
+ </div>
+ <button type="button" class="g1-explore" data-g="explore" aria-haspopup="dialog" hidden><span data-g="tExplore"></span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg></button>
+ </div>
  <div class="g1-words">
   <p class="g1-eyebrow" data-g="tEyebrow"></p>
   <div class="g1-story" data-g="story" aria-live="polite" aria-atomic="true"><h2 data-g="tTitle"></h2><p class="g1-lead" data-g="tLead"></p></div>
@@ -1054,10 +1142,27 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
    <button type="button" class="g1-pill" data-g="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-g="moon" d="M20 15.4A9.1 9.1 0 0 1 8.6 4a8.8 8.8 0 1 0 11.4 11.4Z"/><g data-g="sun" style="display:none"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2m.1-16L18 6M6 18l-2 2"/></g></svg><span data-g="tLight"></span></button>
    <button type="button" class="g1-tlink" data-g="open" aria-haspopup="dialog"></button>
   </div>
+  <p class="g1-ack" data-g="ack" hidden><a href="https://esahubble.org/images/heic0506a/" target="_blank" rel="noopener noreferrer">Hubble</a> · <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA</a>, <a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">ESA</a>, S. Beckwith (<a href="https://www.stsci.edu/" target="_blank" rel="noopener noreferrer">STScI</a>), and The Hubble Heritage Team (STScI/<a href="https://www.aura-astronomy.org/" target="_blank" rel="noopener noreferrer">AURA</a>) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-g="tProj"></span></p>
  </div>
 </section>
+<dialog id="g1Obs" aria-labelledby="g1ObsT"><div class="ob">
+ <div class="ob-bar"><p>M51 &nbsp;/&nbsp; Hubble &nbsp;·&nbsp; 2005</p>
+  <button class="ob-close" type="button" data-g="obClose" autofocus><span data-g="tObClose"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="ob-lay">
+  <div>
+   <div class="ob-scope" data-g="scope" style="--mix:1">
+    <canvas data-g="aligned" width="1000" height="694" aria-hidden="true"></canvas>
+    <img data-g="hst" alt="" width="1000" height="694" src="p/gest/heic0506a.jpg">
+   </div>
+   <div class="ob-mix"><button type="button" data-g="showWall" aria-pressed="false"></button><input data-g="mix" type="range" min="0" max="100" step="1" value="100"><button type="button" data-g="showHst" aria-pressed="true">Hubble</button></div>
+  </div>
+  <div class="ob-text"><h2 id="g1ObsT" data-g="tObT"></h2><p data-g="tOb1"></p><p data-g="tOb2"></p></div>
+ </div>
+ <p class="g1-ack ob-ack"><a href="https://esahubble.org/images/heic0506a/" target="_blank" rel="noopener noreferrer">Hubble</a> · <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA</a>, <a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">ESA</a>, S. Beckwith (<a href="https://www.stsci.edu/" target="_blank" rel="noopener noreferrer">STScI</a>), and The Hubble Heritage Team (STScI/<a href="https://www.aura-astronomy.org/" target="_blank" rel="noopener noreferrer">AURA</a>) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://esahubble.org/copyright/" target="_blank" rel="noopener noreferrer" data-g="tUse"></a></p>
+</div></dialog>
   <section class="panel" id="hp2" aria-label="The jar in the olive trunk"><img src="p/img/house_19.jpg" alt="The Hand Cream jar inside an olive trunk" loading="lazy" style="object-position:55% 45%">
-    <div class="hv-cap"><a class="hv-link" href="#en-hand-cream" data-go="product"><span data-xit="Scopri la Crema mani">Discover the Hand Cream</span><span aria-hidden="true">→</span></a><a class="hv-link quiet" href="#en-zefferino" data-go="zef" data-xit="Leggi la storia">Read the story</a></div></section>
+    <div class="hv-cap"><a class="hv-link" href="#en-hand-cream" data-go="product"><span data-xit="Scopri la crema mani">Discover the Hand Cream</span><span aria-hidden="true">→</span></a><a class="hv-link quiet" href="#en-zefferino" data-go="zef" data-xit="Leggi la storia">Read the story</a></div></section>
   <footer class="hfoot" id="hfoot" aria-label="Footer">
     <div class="hf-in">
       <div class="hf-brand">
@@ -1079,7 +1184,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
       <img src="p/img/jar_bowl_sea.jpg" alt="Bozzolasco Hand Cream" loading="eager">
       <div class="over wrap">
         <h1 data-k="title">Hand Cream</h1>
-        <p class="hero-sub" data-xit="Idratazione intensa. Finitura non untuosa.">Intense hydration. A non-greasy finish.</p>
+        <p class="hero-sub" data-xit="Idratazione intensa. Tocco asciutto.">Intense hydration. A non-greasy finish.</p>
         
       </div>
     </div>
@@ -1367,12 +1472,20 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     </div>
   </section>
 
+  <section class="sec wrap" id="howto" aria-labelledby="howT">
+    <h3 id="howT" data-xit="Modo d’uso">How to use</h3>
+    <p class="intro" data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p>
+  </section>
   <section class="sec wrap" id="formula">
     <h3 data-k="fTitle"></h3>
     <p class="intro" data-k="fIntro"></p>
     <div class="labels" id="labels"></div>
   </section>
 
+  <section class="sec wrap" id="inbox" aria-labelledby="boxT">
+    <h3 id="boxT" data-xit="Cosa contiene l’astuccio">What’s in the box</h3>
+    <p class="intro" data-xit="L’astuccio illustrato contiene un vasetto in vetro da 50 ml di Crema mani con tappo rivestito in bambù.">One 50 ml glass jar of Hand Cream with a bamboo-covered lid, presented in an illustrated box.</p>
+  </section>
   <section class="sec wrap det">
     <details><summary data-k="iTitle"></summary>
       <div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div>
@@ -1856,8 +1969,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media (min-width:500px) and (max-height:470px) and (orientation:landscape){.bz-o,main .bz-o{display:grid;grid-template-columns:42% 55%;column-gap:3%;grid-template-rows:1fr auto;align-items:center}.bz-o .bz-words{align-items:center;margin-top:0;min-height:0}.bz-o .bz-art{width:100%;margin:auto}.bz-o .bz-bottom{grid-column:1/-1}.bz-o .bz-words h2{font-size:clamp(1.25rem,3.8vw,1.8rem)}.bz-o .bz-words p{font-size:1rem}.bz-o[data-state="placed"] .bz-art{transform:none}}
 @media(prefers-reduced-motion:reduce){.bz-o *{transition:none!important;animation:none!important}}
 #g3.bz-o{--pitch:var(--ink);--ochre:#83501f;font-family:"Jost",var(--futura);font-size:17px;line-height:28px;min-height:calc(100svh - var(--hh,77px));display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4svh,56px) 24px 0;background:var(--paper)}
-#g3 .og-chap{margin:0 0 clamp(14px,3svh,34px);font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-#g3 .og-chap b{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+#g3 .og-chap{margin:0;font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+#g3 .og-h1{margin:6px 0 clamp(14px,3svh,34px);font:400 clamp(22px,2vw,30px)/1.2 "Jost",var(--futura);letter-spacing:.005em;text-transform:none;color:var(--ink)}
 #g3 .bz-words{min-height:12.5rem}
 #g3 .bz-words h2{font-family:"Jost",var(--futura);text-transform:none;font-weight:400;letter-spacing:.005em;font-size:clamp(32px,3.4vw,48px);line-height:1.1;margin-top:8px}
 #g3 .bz-before p,#g3 .bz-after p{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:34ch}
@@ -1879,7 +1992,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media (max-width:800px){#g3 .bz-words h2{font-size:32px;line-height:35px}#g3.bz-o{min-height:calc(100svh - var(--hh,65px))}}
 </style>
 <section class="bz-o gx" id="g3" data-state="ready" aria-label="L’ultima pietra">
-  <p class="og-chap"><span data-bz="chap">Capitolo II</span><b data-bz="chapName">Le origini di Bozzolasco</b></p>
+  <p class="og-chap" data-bz="chap">Capitolo II</p>
+  <h1 class="og-h1" id="og-title" data-bz="chapName">Le origini di Bozzolasco</h1>
   <div class="bz-art">
     <div class="bz-letters" aria-hidden="true">
       <svg viewBox="0 0 1068 108" width="1068" height="108" focusable="false">
@@ -1994,6 +2108,11 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const toStory=e=>{e.preventDefault();const s=document.getElementById('og-story');if(!s)return;const h=document.getElementById('hdr').offsetHeight;
    scrollTo({top:s.getBoundingClientRect().top+scrollY-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})};
  block.querySelectorAll('.og-skip,.og-read').forEach(a=>a.addEventListener('click',toStory));
+ /* after "Now look at your hands." the page moves on by itself to "The gesture you can't see", unless the reader has taken over */
+ let onward=0;const halt=()=>{clearTimeout(onward);onward=0};
+ block.querySelector('.bz-place').addEventListener('click',()=>{halt();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   onward=setTimeout(()=>{onward=0;if(block.dataset.state!=='placed'||!document.documentElement.classList.contains('originspage'))return;const s=document.getElementById('og-story'),h=document.getElementById('hdr').offsetHeight;if(Math.abs(block.getBoundingClientRect().top-h)>innerHeight*.35)return;scrollTo({top:s.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})},4700)});
+ ['wheel','touchstart','keydown','pointerdown'].forEach(k=>addEventListener(k,e=>{if(onward&&!(e.target.closest&&e.target.closest('.bz-place,.bz-touch')))halt()},{passive:true,capture:true}));
  block.addEventListener('keydown',e=>{if(showPhoto&&e.key==='Escape'){e.preventDefault();togglePhoto()}});
  if('ResizeObserver'in window){new ResizeObserver(measure).observe(art)}else window.addEventListener('resize',measure);
  sync();measure();
@@ -2126,6 +2245,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media(max-height:500px) and (orientation:landscape){#og-story .intro{padding-top:calc(var(--top) + 32px)}
 #og-story .stone{max-width:57vw}}
 #og-story .intro{min-height:calc(100svh - var(--hh,77px));padding-top:clamp(24px,4.4vh,58px)}
+#og-story .og-h2{font:400 clamp(32px,3.4vw,48px)/1.1 var(--face);letter-spacing:.005em;max-width:14em;text-wrap:balance}
+@media(max-width:800px){#og-story .og-h2{font-size:32px;line-height:35px}}
 #ogViewer{position:fixed;inset:0;z-index:300;border:none;max-height:none;max-width:none;margin:0}
 #ogViewer::backdrop{background:rgba(24,25,24,.6)}
 #ogViewer .dismiss{display:flex;align-items:center;gap:10px;min-height:44px;font:400 .9375rem/1.5 var(--mono)}
@@ -2135,12 +2256,10 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media(max-width:330px){#og-story,#ogViewer{--pad:16px}}
 
 </style>
-<article id="og-story" tabindex="-1" aria-labelledby="og-title">
+<article id="og-story" tabindex="-1" aria-labelledby="og-h2">
  <section class="intro">
   <div class="titlegroup">
-   <p class="eyebrow" data-text="chapter"></p>
-   <h1 id="og-title" data-text="title"></h1>
-   <p class="motto" data-text="subtitle"></p>
+   <h2 class="og-h2" id="og-h2" data-text="subtitle"></h2>
   </div>
   <figure class="stone" data-figure="stone">
    <button class="photo" data-zoom="stone"><img width="1440" height="2160" data-alt="stoneAlt" src="p/origins/FRA05136.webp" loading="lazy"></button>
@@ -2211,7 +2330,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media(max-aspect-ratio:9/10){#g6 .base{background-image:url(p/gest/cream_m.webp)}
 #g6 .stroke{background-image:url(p/gest/groove_m.webp)}}
 #g6 .sea{background:#406581}
-#g6 .sea img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(-60.37%,-37.06%)}
+#g6 .sea img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(calc(-1 * var(--ax,60.37%)),calc(-1 * var(--ay,37.06%)))}
 #g6 .wash{background:linear-gradient(to bottom,#082b4100 38%,#072d4540 52%,#092a40bd 83%,#062232e0);opacity:0}
 #g6 .veil{opacity:0;background:linear-gradient(to bottom,#ffffff11 0%,#ffffff16 22%,#ffffffb9 42%,#c2e6ef33 55%,#ffffff00 76%);transform-origin:26.5% 40.7%}
 #g6 .kicker{margin:0;font:400 clamp(11px,1vw,14px)/1.45 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
@@ -2307,9 +2426,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 #sea p{margin:0}
 #sea .sea-k{font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 #seaSame{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(40px,7vw,120px);align-items:center;max-width:1700px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(24px,8.5vw,145px)}
-#seaSame .sea-k{color:var(--soft)}
-#seaSame h2{margin-top:14px}
 #seaSame .sea-story{margin-top:24px;max-width:36ch;text-wrap:pretty}
+#seaSame .sea-story+.sea-story{margin-top:14px}
 #seaSame figure{margin:0}
 #sea #seaSame img{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
 #seaSame figcaption{padding-top:8px;font:400 15px/1.5 "Jost",var(--futura);color:#6d6b64}
@@ -2322,8 +2440,6 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 #seaCommit .sea-terms{margin-top:26px;font-size:clamp(20px,1.9vw,26px);line-height:1.45;text-wrap:pretty}
 #seaCommit .sea-note{margin-top:22px;color:#cfe0e4;font-size:15px;line-height:1.6}
 #seaEx{padding:clamp(72px,12vh,140px) clamp(24px,8.5vw,145px);display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px,7vw,120px);align-items:start;max-width:1700px;margin:0 auto}
-#seaEx .sea-k{color:var(--soft)}
-#seaEx h2{margin-top:14px}
 #seaEx .sea-sum{display:flex;align-items:center;gap:clamp(18px,3vw,44px);margin-top:34px;flex-wrap:wrap}
 #seaEx .sea-qty{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:999px;height:48px}
 #seaEx .sea-qty button{width:48px;height:46px;border:0;background:none;color:inherit;font:400 20px/1 var(--mono);cursor:pointer;border-radius:999px}
@@ -2354,7 +2470,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 
 <section class="gx" id="g6" aria-labelledby="g6Title">
  <div class="scene" aria-hidden="true">
-   <div class="sea"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></div>
+   <div class="sea"><picture><source media="(max-aspect-ratio:9/10)" srcset="p/sea/FRA05086.webp"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></picture></div>
    <div class="cream"><div class="base"></div><div class="stroke"></div></div>
    <div class="veil"></div><div class="wash"></div>
  </div>
@@ -2374,14 +2490,14 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const S=document.getElementById('g6');if(!S)return;
  const en=window.BZL!=='it';
  const words=en?{
-  label:'The Sea',title:'From Varigotti <br>to Lampedusa',hint:'Swipe left across the cream or tap the arrow.',shortcut:'Our commitment',route:'Varigotti · Lampedusa',headline:'The same sea.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Play again',action:'Swipe the cream to reveal the sea'
+  label:'The Sea',title:'From Varigotti <br>to Lampedusa',hint:'Swipe left across the cream or tap the arrow.',shortcut:'Our commitment',route:'The Sea',headline:'From Varigotti <br>to Lampedusa',alt:'A small boat draws a white wake across the blue sea off Varigotti.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Play again',action:'Swipe the cream to reveal the sea'
  }:{
-  label:'Il Mare',title:'Da Varigotti <br>a Lampedusa',hint:'Scorri verso sinistra sulla crema o tocca la freccia.',shortcut:'Il nostro impegno',route:'Varigotti · Lampedusa',headline:'Lo stesso mare.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
+  label:'Il Mare',title:'Da Varigotti <br>a Lampedusa',hint:'Scorri verso sinistra sulla crema o tocca la freccia.',shortcut:'Il nostro impegno',route:'Il Mare',headline:'Da Varigotti <br>a Lampedusa',alt:'Una piccola barca lascia una scia bianca sul mare blu davanti a Varigotti.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
  };
  const $=s=>S.querySelector(s),stage=S,hit=$('.touch'),jump=$('.jump'),again=$('.replay'),panel=$('.panel'),stroke=$('.stroke'),cream=$('.cream'),ship=$('.sea img'),veil=$('.veil'),wash=$('.wash'),orb=$('.orb'),heading=$('.panel h3');
  $('.intro h1').innerHTML=words.title;heading.innerHTML=words.headline;
  S.querySelectorAll('[data-text]').forEach(x=>x.textContent=words[x.dataset.text]);
- hit.setAttribute('aria-label',words.action);
+ hit.setAttribute('aria-label',words.action);$('.sea img').alt=words.alt;
  const rm=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-aspect-ratio:9/10)');
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),sub=(t,a,b)=>ease((t-a)/(b-a));
  let state='ready',hold=null,frame=0,last=0,ratio=1,slope=.192,zoom=2,endZoom=1.5,boat=.40,mark=.265;
@@ -2392,6 +2508,9 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   endZoom=Math.max(1.09,1.74/ratio);
   boat=Math.max(.31,1.012-endZoom*.394);
   mark=.265;
+  /* phones use the upright photograph FRA05086: the stern is 58% across and 30% down, and the frame must stay covered at both ends of the move */
+  if(mobile.matches){const k=1/ratio,need=(sx,sy)=>1.03*Math.max(sy*k/.45,(1-sx)/.42,(1-sy)*k/1.05,sx/.58);zoom=need(mark,.407);boat=.31;endZoom=need(boat,.287);ship.style.setProperty('--ax','58%');ship.style.setProperty('--ay','30%')}
+  else{ship.style.removeProperty('--ax');ship.style.removeProperty('--ay')}
   stage.style.setProperty('--oy',(100*(.407+(.81-mark)*slope))+'%');
   stage.style.setProperty('--theta',(Math.atan(slope/ratio)*180/Math.PI)+'deg');
   orb.style.transform='translate(-50%,-50%) rotate('+Math.atan(slope/ratio)+'rad)';
@@ -2483,7 +2602,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 </script>
 
 <section id="seaSame" aria-labelledby="seaST">
- <div class="sea-txt"><p class="sea-k" data-s="sameK"></p><h2 id="seaST">Lampedusa</h2><p class="sea-story" data-s="same"></p></div>
+ <div class="sea-txt"><h2 id="seaST" data-s="same"></h2><p class="sea-story" data-s="p1"></p><p class="sea-story" data-s="p2"></p></div>
  <figure><img src="p/sea/turtle.jpg" width="1060" height="707" alt="" data-sa="turtleAlt" loading="lazy"><figcaption>Caretta caretta</figcaption></figure>
 </section>
 <section id="seaCommit" aria-labelledby="seaCT">
@@ -2491,44 +2610,52 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   <p class="sea-k" data-s="pending"></p>
   <h2 id="seaCT" tabindex="-1" data-s="cTitle"></h2>
   <p class="sea-terms" data-s="terms"></p>
-  <p class="sea-note" data-s="note"></p>
+  <p class="sea-note" data-s="who"></p>
  </div>
 </section>
 <section id="seaEx" aria-labelledby="seaET">
  <div>
-  <p class="sea-k" data-s="exK"></p>
-  <h2 id="seaET" data-s="exTitle"></h2>
+  <h2 id="seaET" data-s="ex"></h2>
   <div class="sea-sum">
    <div><div class="sea-qty" role="group" data-sl="qty"><button type="button" id="seaMinus" data-sl="less">−</button><output id="seaN" aria-live="polite">2</output><button type="button" id="seaPlus" data-sl="more">+</button></div></div>
    <span class="sea-what" id="seaWhat"></span><span class="sea-eq" aria-hidden="true">→</span><span class="sea-eur" id="seaEur" aria-live="polite"></span>
   </div>
-  <p class="sea-small" data-s="exNote"></p>
-  <p class="sea-small" data-s="stays"></p>
  </div>
  <div>
   <details><summary data-s="q1"></summary><p data-s="a1"></p></details>
   <details><summary data-s="q2"></summary><p data-s="a2"></p></details>
+  <details><summary data-s="q3"></summary><p data-s="a3"></p></details>
   <a class="sea-link" data-go="product"><span data-s="toCream"></span><span aria-hidden="true">→</span></a>
  </div>
 </section>
 <script>
-/* The Sea: words in both languages, and an example counter that never touches the cart */
+/* The Sea: Lorenzo's wording in both languages, and an example counter that changes only its own quantity */
 (()=>{
  const S=document.getElementById('sea');if(!S)return;const it=window.BZL==='it';
- const t=it?{sameK:'Lo stesso mare',same:'Il mare davanti alla casa è lo stesso che bagna Lampedusa, dove le tartarughe Caretta caretta tornano a deporre le uova.',turtleAlt:'Illustrazione di una tartaruga marina Caretta caretta, in blu.',pending:'Progetto in preparazione',cTitle:'Il nostro impegno',
-   terms:'Bozzolasco destinerebbe 1 € per ogni prodotto acquistato su bozzolasco.com alla cura delle tartarughe marine a Lampedusa. Chi acquista paga lo stesso prezzo.',
-   note:'Condizioni proposte, in revisione. Destinatario, data di inizio e condizioni saranno confermati prima del lancio.',
-   exK:'Un esempio',exTitle:'Due vasetti, due euro.',exNote:'Questo contatore è solo un esempio: non modifica il carrello.',stays:'I soggiorni non contano mai.',
-   q1:'Come si calcola?',a1:'1 € per ogni prodotto acquistato su bozzolasco.com. I soggiorni non sono inclusi.',
-   q2:'Dove troverò gli aggiornamenti?',a2:'In questa pagina compariranno soltanto i versamenti verificati, ciascuno con la sua data.',
-   toCream:'Crema mani',qty:'Quanti vasetti, nell’esempio',less:'Un vasetto in meno',more:'Un vasetto in più',jar:n=>n===1?'vasetto di Crema mani':'vasetti di Crema mani',eur:n=>n+' €'}
-  :{sameK:'The same sea',same:'The sea in front of the house is the same sea that reaches Lampedusa, where loggerhead turtles, Caretta caretta, come ashore to nest.',turtleAlt:'Illustration of a loggerhead sea turtle, Caretta caretta, in blue.',pending:'Project in preparation',cTitle:'Our commitment',
-   terms:'Bozzolasco would give €1 for each product purchased on bozzolasco.com towards the care of sea turtles on Lampedusa. The customer pays the same price.',
-   note:'Proposed terms, under review. The recipient, the start date and the terms will be confirmed before launch.',
-   exK:'An example',exTitle:'Two jars, two euros.',exNote:'This counter is only an example: it does not change your cart.',stays:'Stays never count.',
-   q1:'How is it calculated?',a1:'€1 for each product purchased on bozzolasco.com. Stays are not included.',
-   q2:'Where will I find updates?',a2:'Only verified transfers will appear on this page, each with its date.',
-   toCream:'Hand Cream',qty:'How many jars, in the example',less:'One jar fewer',more:'One more jar',jar:n=>n===1?'Hand Cream jar':'Hand Cream jars',eur:n=>'€'+n};
+ const t=it?{same:'Lo stesso mare',
+   p1:'Dalla terrazza di Varigotti, basta alzare gli occhi dalle pietre del mosaico per incontrare il mare.',
+   p2:'A Lampedusa ci aspetta un tirocinio al centro di recupero delle tartarughe marine. Lì affiancheremo chi le accoglie, le cura e le accompagna nel ritorno in mare.',
+   turtleAlt:'Illustrazione di una tartaruga marina Caretta caretta, in blu.',
+   pending:'Iniziativa in preparazione',cTitle:'Un euro per ogni prodotto',
+   terms:'Per ogni prodotto acquistato su bozzolasco.com, Bozzolasco intende destinare 1 € alla cura delle tartarughe marine a Lampedusa.',
+   who:'Il contributo sarà interamente a carico di Bozzolasco. Pubblicheremo qui la data di avvio.',
+   ex:'Esempio di acquisto',
+   q1:'Come si calcola il contributo?',a1:'Si conta ogni singolo prodotto. Se acquisti due vasetti nello stesso ordine, Bozzolasco destinerà 2 €. Il prezzo che paghi resta lo stesso.',
+   q2:'Dove potrò seguire il progetto?',a2:'Su questa pagina pubblicheremo gli aggiornamenti da Lampedusa. Dopo i primi versamenti indicheremo il periodo, il numero di prodotti acquistati e la somma effettivamente versata.',
+   q3:'Anche i soggiorni partecipano?',a3:'L’iniziativa riguarda solo i prodotti acquistati su bozzolasco.com. Le prenotazioni della casa sono separate.',
+   toCream:'Scopri la crema mani',qty:'Quanti vasetti, nell’esempio',less:'Un vasetto in meno',more:'Un vasetto in più',jar:n=>n===1?'vasetto':'vasetti',eur:n=>n+' €'}
+  :{same:'The same sea',
+   p1:'On the terrace in Varigotti, look up from the mosaic and there is the sea.',
+   p2:'Soon we’ll begin a placement at the sea turtle rescue centre on Lampedusa. We’ll work alongside the people who care for the turtles and help them return to the sea.',
+   turtleAlt:'Illustration of a loggerhead sea turtle, Caretta caretta, in blue.',
+   pending:'Project in preparation',cTitle:'One euro per product',
+   terms:'Bozzolasco plans to contribute €1 towards the care of sea turtles on Lampedusa for every product purchased on bozzolasco.com.',
+   who:'Bozzolasco will cover the full contribution. We’ll announce the start date here.',
+   ex:'Example purchase',
+   q1:'How is the contribution calculated?',a1:'We count each item separately. Buy two jars in a single order and Bozzolasco will give €2. The price you pay stays the same.',
+   q2:'Where can I follow the project?',a2:'We’ll share updates from Lampedusa here. Once we make the first payments, we’ll publish the period covered, how many products were purchased and the amount transferred.',
+   q3:'Do stays count too?',a3:'Only products purchased on bozzolasco.com count. Bookings for the house are separate.',
+   toCream:'Discover the Hand Cream',qty:'How many jars, in the example',less:'One jar fewer',more:'One more jar',jar:n=>n===1?'jar':'jars',eur:n=>'€'+n};
  S.querySelectorAll('[data-s]').forEach(e=>e.textContent=t[e.dataset.s]);
  S.querySelectorAll('[data-sl]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.sl]));
  S.querySelectorAll('[data-sa]').forEach(e=>e.alt=t[e.dataset.sa]);
@@ -2613,6 +2740,19 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 }
 @media(max-width:330px){.st-hero .st-in,.st-head,.st-apts,.st-end{padding-left:16px;padding-right:16px}.st-rail{padding:0 16px 6px}}
 @media(prefers-reduced-motion:reduce){.st-rail{scroll-behavior:auto}}
+#stayPg .st-lead{margin:16px 0 0;max-width:52ch;font:400 17px/28px "Jost",var(--futura);text-wrap:pretty}
+#stayPg .st-lead+.st-lead{margin-top:10px}
+#stayPg .st-head{align-items:flex-end}
+/* A day in Varigotti: the coastline beside three ideas for a day (text below the photograph on phones) */
+#stayPg .st-day{padding-left:clamp(24px,8.5vw,145px);padding-right:clamp(24px,8.5vw,145px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+#stayPg .st-dayph{margin:0}
+#stayPg .st-dayph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+#stayPg .st-daytx dl{margin:28px 0 0}
+#stayPg .st-daytx dl>div{padding:18px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#stayPg .st-daytx dl>div:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#stayPg .st-daytx dt{font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+#stayPg .st-daytx dd{margin:6px 0 0;max-width:40ch;font:400 17px/28px "Jost",var(--futura);text-wrap:pretty}
+@media(max-width:800px){#stayPg .st-day{grid-template-columns:1fr;gap:24px;padding-left:24px;padding-right:24px}#stayPg .st-daytx dl{margin-top:18px}}
 </style>
  <div class="st-hero">
   <picture><source media="(orientation: portrait) and (max-width: 900px)" srcset="p/stay/terrace_m.jpg"><img src="p/gest/terrace.webp" width="1440" height="960" alt="" data-sa="heroAlt" loading="lazy"></picture>
@@ -2623,24 +2763,34 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   </div>
  </div>
  <section class="st-sec" id="stHouse" tabindex="-1" aria-labelledby="stHT">
-  <div class="st-head"><div><p class="st-k" data-s="visitK"></p><h2 id="stHT" data-s="visit"></h2></div>
+  <div class="st-head"><div><h2 id="stHT" data-s="visit"></h2><p class="st-lead" data-s="v1"></p><p class="st-lead" data-s="v2"></p></div>
    <div class="st-arrows"><button type="button" id="stPrev" data-sl="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="stNext" data-sl="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
   </div>
   <div class="st-rail" id="stRail" tabindex="0" role="group" data-sl="gallery">
-   <figure><button type="button" class="st-ph" data-i="0"><img src="p/img2/casa3_d.jpg" width="2000" height="1333" alt="" loading="lazy" style="object-position:68% 50%"></button><figcaption><span data-s="c0"></span><span>1 / 4</span></figcaption></figure>
+   <figure><button type="button" class="st-ph" data-i="0"><img src="p/gest/now.webp" width="1780" height="1187" alt="" loading="lazy" style="object-position:40% 50%"></button><figcaption><span data-s="c0"></span><span>1 / 4</span></figcaption></figure>
    <figure><button type="button" class="st-ph" data-i="1"><img src="p/gest/stairs.webp" width="1260" height="1890" alt="" loading="lazy" style="object-position:50% 62%"></button><figcaption><span data-s="c1"></span><span>2 / 4</span></figcaption></figure>
    <figure><button type="button" class="st-ph" data-i="2"><img src="p/img2/casa4_d.jpg" width="2000" height="1333" alt="" loading="lazy" style="object-position:62% 50%"></button><figcaption><span data-s="c2"></span><span>3 / 4</span></figcaption></figure>
    <figure><button type="button" class="st-ph" data-i="3"><img src="p/gest/sky.webp" width="1120" height="1680" alt="" loading="lazy" style="object-position:40% 78%"></button><figcaption><span data-s="c3"></span><span>4 / 4</span></figcaption></figure>
   </div>
  </section>
- <section class="st-sec" id="stApts" tabindex="-1" aria-labelledby="stAT">
-  <div class="st-head"><div><p class="st-k" data-s="aptK"></p><h2 id="stAT" data-s="apts"></h2></div></div>
-  <div class="st-apts">
-   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a1"></h3><p data-s="aText"></p><button type="button" class="st-how" data-apt="1" aria-haspopup="dialog"><span data-s="how"></span></button></article>
-   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a2"></h3><p data-s="aText"></p><button type="button" class="st-how" data-apt="2" aria-haspopup="dialog"><span data-s="how"></span></button></article>
+ <section class="st-sec st-day" id="stDay" aria-labelledby="stDT">
+  <figure class="st-dayph"><img src="p/stay/FRA05174.webp" width="1650" height="1100" alt="" data-sa2="dayAlt" loading="lazy"></figure>
+  <div class="st-daytx">
+   <h2 id="stDT" data-s="day"></h2>
+   <dl>
+    <div><dt data-s="d1"></dt><dd data-s="d1t"></dd></div>
+    <div><dt data-s="d2"></dt><dd data-s="d2t"></dd></div>
+    <div><dt data-s="d3"></dt><dd data-s="d3t"></dd></div>
+   </dl>
   </div>
  </section>
- <p class="st-end" data-s="end"></p>
+ <section class="st-sec" id="stApts" tabindex="-1" aria-labelledby="stAT">
+  <div class="st-head"><div><h2 id="stAT" data-s="apts"></h2></div></div>
+  <div class="st-apts">
+   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a1"></h3><button type="button" class="st-how" data-apt="1" aria-haspopup="dialog"><span data-s="how"></span></button></article>
+   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a2"></h3><button type="button" class="st-how" data-apt="2" aria-haspopup="dialog"><span data-s="how"></span></button></article>
+  </div>
+ </section>
 </section>
   <section id="contact" aria-labelledby="cTitle">
     <div class="cpage-in">
@@ -2734,14 +2884,20 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 /* Zefferino's sky */
 (()=>{
  const P=document.getElementById('hp5'),D=document.getElementById('g1Dlg');if(!P||!D)return;
- const $=k=>P.querySelector('[data-g="'+k+'"]')||D.querySelector('[data-g="'+k+'"]');
+ const O=document.getElementById('g1Obs');const $=k=>P.querySelector('[data-g="'+k+'"]')||D.querySelector('[data-g="'+k+'"]')||O.querySelector('[data-g="'+k+'"]');
  const still=matchMedia('(prefers-reduced-motion:reduce)');
 
  /* ---------- words, Italian and English kept separately ---------- */
  const T={
   it:{eyebrow:'Varigotti \u00a0/\u00a0 Il portico',
-   day:['Guarda <br>quel muro.','Siediti sulla poltrona blu. Tieni gli occhi sulle pietre più chiare.'],
-   night:['Di che cosa è <br>fatto il mondo?','Una pietra, una galassia. Zefferino le guardava con la stessa curiosità.'],
+   nightEyebrow:'M51 \u00a0/\u00a0 Galassia Vortice',
+   day:['Il cielo di <br>Zefferino','Zefferino ha disegnato una galassia con le pietre del portico. Segui i ciottoli più chiari.'],
+   night:['Di che cosa è <br>fatto il mondo?','Tra i ciottoli si disegnano i due bracci di M51. In basso a destra brilla NGC 5195, la sua compagna.'],
+   explore:'Osserva M51',aComp:'Osserva la compagna NGC 5195 nella foto di Hubble',proj:'Immagine ruotata e sovrapposta al mosaico di Zefferino.',
+   altNight:'La Galassia Vortice sul mosaico. Il nucleo è fra i ciottoli bianchi. La compagna luminosa appare più in basso a destra.',
+   obClose:'Chiudi foto',aObClose:'Chiudi la fotografia',mosaic:'Mosaico',aMix:'Confronta il mosaico con la fotografia di Hubble',
+   obT:'La Galassia <br>Vortice',ob1:'Segui il braccio che sale verso destra. La luce dorata alla sua estremità è un’altra galassia, NGC 5195.',ob2:'Sposta il cursore per ritrovare le pietre. Qui abbiamo ruotato il mosaico per accostare i due nuclei ai ciottoli chiari.',
+   hstAlt:'I due bracci della Galassia Vortice e la compagna NGC 5195 a destra, fotografati da Hubble.',use:'Condizioni d’uso delle immagini',
    off:'Spegni la luce',on:'Riaccendi la luce',open:'Apri il libro',
    aMosaicOff:'Spegni la luce sul mosaico',aMosaicOn:'Riaccendi la luce sul mosaico',
    aWallOff:'Interruttore sul muro: spegni la luce',aWallOn:'Interruttore sul muro: riaccendi la luce',
@@ -2752,8 +2908,14 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
    body:'Mi ha sempre affascinato il cosmo. Gli elementi chimici che compongono il nostro corpo appartengono alla stessa storia dell’universo che ha dato origine alle stelle. Per questo non ho mai visto contraddizione tra l’osservare una piccola pietra e il riflettere sull’immensità delle galassie: entrambe mi riportavano alla stessa domanda.',
    ask:'Di che cosa è fatto il mondo?',doc:'Bozzolasco · Il cielo di Zefferino'},
   en:{eyebrow:'Varigotti \u00a0/\u00a0 The portico',
-   day:['Look at <br>that wall.','Sit in the blue chair. Keep your eyes on the palest stones.'],
-   night:['What is the world <br>made of?','A stone, a galaxy. Zefferino looked at both with the same curiosity.'],
+   nightEyebrow:'M51 \u00a0/\u00a0 Whirlpool Galaxy',
+   day:['Zefferino’s <br>sky','Zefferino traced a galaxy in the stones of the portico. Follow the palest pebbles.'],
+   night:['What is the world <br>made of?','The two arms of M51 trace the pebbles. Its companion, NGC 5195, glows at the lower right.'],
+   explore:'Explore M51',aComp:'View companion NGC 5195 in the Hubble photograph',proj:'Image rotated and overlaid on Zefferino’s mosaic.',
+   altNight:'The Whirlpool Galaxy on the mosaic. The core is among the white pebbles with a smaller companion at lower right.',
+   obClose:'Close photo',aObClose:'Close photograph',mosaic:'Mosaic',aMix:'Compare the mosaic with the Hubble photograph',
+   obT:'The Whirlpool <br>Galaxy',ob1:'Follow the arm that curves up to the right. The golden light at its tip is another galaxy, NGC 5195.',ob2:'Move the slider to reveal the stones. Here the mosaic is rotated to bring two groups of pale pebbles into line with the galactic centres.',
+   hstAlt:'The two arms of the Whirlpool Galaxy with its companion NGC 5195 on the right, photographed by Hubble.',use:'Image usage terms',
    off:'Turn off the light',on:'Turn the light back on',open:'Open the book',
    aMosaicOff:'Turn the light off over the mosaic',aMosaicOn:'Turn the light back on over the mosaic',
    aWallOff:'Light switch on the wall: turn off the light',aWallOn:'Light switch on the wall: turn the light back on',
@@ -2773,13 +2935,16 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  addEventListener('scroll',paper,{passive:true});addEventListener('resize',paper,{passive:true});
  function words(){
   const t=T[lang],s=night?t.night:t.day;
-  $('tEyebrow').textContent=t.eyebrow;
+  $('tEyebrow').textContent=night?t.nightEyebrow:t.eyebrow;
+  $('tExplore').textContent=t.explore;$('hComp').setAttribute('aria-label',t.aComp);$('tProj').textContent=t.proj;
+  $('tObClose').textContent=t.obClose;$('obClose').setAttribute('aria-label',t.aObClose);$('showWall').textContent=t.mosaic;$('mix').setAttribute('aria-label',t.aMix);
+  $('tObT').innerHTML=t.obT;$('tOb1').textContent=t.ob1;$('tOb2').textContent=t.ob2;$('hst').alt=t.hstAlt;$('tUse').textContent=t.use;
   $('tTitle').innerHTML=s[0];$('tLead').textContent=s[1];
   $('tLight').textContent=night?t.on:t.off;$('open').textContent=t.open;
   $('hMosaic').setAttribute('aria-label',night?t.aMosaicOn:t.aMosaicOff);
   $('hWall').setAttribute('aria-label',night?t.aWallOn:t.aWallOff);
   $('hBook').setAttribute('aria-label',t.aBook);
-  $('photo').alt=t.alt;
+  $('photo').alt=night?t.altNight:t.alt;
   $('close').textContent=t.close;$('tDlgName').textContent=t.coverName;
   $('tRunL').textContent=$('tRunR').textContent=$('tRunL2').textContent=$('tRunR2').textContent=t.chap;
   $('tDlgTitle').textContent=$('tDlgTitle2').textContent=t.title;
@@ -2789,96 +2954,110 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   $('moon').style.display=night?'none':'';$('sun').style.display=night?'':'none';
  }
 
- /* ---------- the sky: stars drawn in code over the untouched photograph ---------- */
- const halo=$('haze').getContext('2d'),sky=$('stars').getContext('2d');
- const tau=Math.PI*2,CX=596,CY=417;
- let ops=null;              // every glow and star, each with the moment it appears (0 = centre of the spiral, 1 = the far tips)
- function build(){
-  let seed=105194;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-  let s2=7331;const rt=()=>((s2=Math.imul(1103515245,s2)+12345>>>0)/4294967296);
-  const normal=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(tau*rnd());
-  const H=[],S=[];let when=0;
-  const glow=(list,x,y,rgb,r,a,st=1)=>list.push({t:when,k:0,x,y,rgb,r,a,st});
-  const star=(x,y,r,alpha,idx=0)=>{S.push({t:when,k:1,x,y,r,a:Math.min(alpha,1),i:idx});if(r>1.82)glow(H,x,y,idx>=5?'255,188,121':'145,199,255',r*7,.34)};
-  const flare=(x,y,size,warm)=>{const rgb=warm?'255,194,117':'139,201,255';glow(H,x,y,rgb,size*2.7,.45);glow(S,x,y,rgb,size*.75,.78);S.push({t:when,k:2,x,y,r:size});star(x,y,size*.125,1,4)};
-  const arms=[
-   [[594,418],[541,376],[552,271],[655,211],[787,224],[894,282],[963,399],[959,556],[895,721],[793,865],[643,931]],
-   [[594,418],[654,405],[706,436],[678,546],[591,601],[436,595],[307,531],[276,387],[296,258],[353,129],[450,63]],
-   [[590,411],[567,499],[505,508],[441,429],[495,275],[589,154],[692,100],[801,127],[900,220],[932,306]],
-   [[596,424],[627,483],[549,554],[421,574],[322,659],[281,764],[317,835]],
-   [[595,421],[651,337],[756,359],[809,456],[765,597],[699,724],[602,786],[539,844]]];
-  const spline=(p,t)=>{const u=t*(p.length-1),k=Math.floor(u),v=u-k,at=i=>p[Math.max(0,Math.min(p.length-1,k+i))],a=at(-1),b=at(0),d=at(1),e=at(2);
-   return [0,1].map(j=>.5*(2*b[j]+(-a[j]+d[j])*v+(2*a[j]-5*b[j]+4*d[j]-e[j])*v*v+(-a[j]+3*b[j]-3*d[j]+e[j])*v*v*v))};
-  when=0;glow(H,594,417,'42,92,155',660,.40,.96);
-  for(let i=0;i<3200;i++){            // the faint field behind the spiral comes last
-   let x=rnd()*1060,y=rnd()*1140;
-   let a=Math.min(1,(1140-y)/430)*Math.min(1,Math.max(0,(x+220-y*.37)/330));
-   when=.5+.5*rt();star(x,y,.38+Math.pow(rnd(),5)*1.6,(.14+.7*rnd())*a,Math.floor(rnd()*6));
-  }
-  arms.forEach((pts,k)=>{              // each arm is traced outward from the pale stones at the centre
-   for(let i=0;i<140;i++){
-    let t=i/140,[x,y]=spline(pts,t),h=1-t;when=.06+t*.74;
-    glow(H,x+normal()*18,y+normal()*20,k===2?'194,104,72':k===1?'74,132,195':'85,113,179',36+56*rnd(),(.04+.107*rnd())*Math.pow(h,.51)*(.19+.81*Math.min(1,t*3.2)));
-   }
-   for(let i=0;i<2600;i++){
-    let t=rnd(),[x,y]=spline(pts,t),d=8+34*rnd(),p=(1-t*.72)*(.32+.68*Math.min(1,t*3.4));
-    x+=d*normal();y+=d*normal();
-    let radius=.35+rnd()**5*1.35;
-    let colour=rnd()>.81?5+(rnd()>.5?1:0):Math.floor(rnd()*5);
-    when=Math.min(1,.06+t*.74+.06*rt());star(x,y,radius,p*(.16+rnd()*.87),colour);
-   }
-  });
-  when=0;glow(H,596,417,'235,161,96',190,.48,1.12);glow(H,596,417,'249,210,168',78,.48);glow(H,596,417,'255,244,226',42,.68);
-  for(let j=0;j<1650;j++){
-   const r=94*rnd()**1.3,a=rnd()*tau;when=.1*rt();
-   star(596+Math.cos(a)*r+normal()*12,417+Math.sin(a)*r*1.08+normal()*12,.35+rnd()*1.15,.18+.61*rnd(),rnd()>.37?1:6);
-  }
-  [[318,221,15],[771,222,22],[958,465,11],[893,719,21],[610,782,14],[289,746,14],[440,576,16],[510,278,10],[678,535,13],[598,417,34],[340,517,9],[715,105,14],[831,870,12],[723,412,12],[182,457,8],[995,190,9],[414,82,11]]
-   .forEach(([x,y,r],i)=>{when=Math.min(1,.12+Math.hypot(x-CX,y-CY)/620*.8);flare(x,y,r,i%3===0)});
-  const byT=(a,b)=>a.t-b.t;H.sort(byT);S.sort(byT);
-  ops={H,S};
+ /* ---------- the sky: the Hubble photograph of M51, turned once (no mirroring) and laid over Zefferino's mosaic ---------- */
+ const hst=$('hst'),wall=$('photo'),layer=$('haze'),dust=$('stars'),satellite=$('sat'),compare=$('aligned'),obs=document.getElementById('g1Obs');
+ /* two anchors in the Hubble image (the two galactic centres) and the two groups of pale pebbles they meet, in the 1060 x 1590 photograph */
+ const reference=[[389,339],[839,227]],mural=[[601,415],[809,926]];
+ const axis=p=>Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]),length=p=>Math.hypot(p[1][1]-p[0][1],p[1][0]-p[0][0]);
+ const angle=axis(mural)-axis(reference),scale=length(mural)/length(reference);
+ const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+ const width=1060,height=1150;
+ $('sparks').innerHTML=[[597,413],[617,378],[659,347],[574,492],[525,462],[714,389],[495,341],[684,570],[574,248],[748,212],[423,561],[914,395],[900,633],[828,782]]
+  .map(([x,y],i)=>'<i style="left:'+100*x/1060+'%;top:'+100*y/1590+'%;--n:'+i+';--s:'+(i===0?6:2+i%3)+'px"></i>').join('');
+ let ready=false;
+ const buffer=()=>{const c=document.createElement('canvas');c.width=width;c.height=height;return c.getContext('2d',{willReadFrequently:true})};
+ function halo(ctx,x,y,r,tone,alpha,ratio=1){
+  ctx.save();ctx.translate(x,y);ctx.scale(1,ratio);
+  const c=ctx.createRadialGradient(0,0,0,0,0,r);
+  for(const [pct,a] of [[0,1],[.12,.66],[.4,.21],[1,0]])c.addColorStop(pct,'rgba('+tone+','+a*alpha+')');
+  ctx.fillStyle=c;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore()
  }
- const palette=['#d8e6ff','#fff3dc','#c0dffe','#a5d9fa','#fffdf8','#f4e3bf','#f5bd92'];
- function paint(c,o){
-  if(o.k===0){
-   c.save();c.translate(o.x,o.y);c.scale(1,o.st);
-   const g=c.createRadialGradient(0,0,0,0,0,o.r);
-   g.addColorStop(0,'rgba('+o.rgb+','+o.a+')');g.addColorStop(.21,'rgba('+o.rgb+','+(o.a*.52)+')');g.addColorStop(.58,'rgba('+o.rgb+','+(o.a*.15)+')');g.addColorStop(1,'rgba('+o.rgb+',0)');
-   c.fillStyle=g;c.fillRect(-o.r,-o.r,2*o.r,2*o.r);c.restore();
-  }else if(o.k===1){
-   c.globalAlpha=o.a;c.fillStyle=palette[o.i];c.beginPath();c.arc(o.x,o.y,o.r,0,tau);c.fill();c.globalAlpha=1;
-  }else{
-   c.save();c.translate(o.x,o.y);c.fillStyle='#fffae7';c.beginPath();c.moveTo(0,-o.r);
-   for(let n=0;n<4;n++){c.quadraticCurveTo(o.r*.045,-o.r*.045,o.r,0);c.rotate(Math.PI/2)}
-   c.closePath();c.fill();c.restore();
+ function project(){
+  if(ready)return;
+  const g=buffer();g.translate(...mural[0]);g.rotate(angle);g.scale(scale,scale);
+  g.drawImage(hst,-reference[0][0],-reference[0][1],1000,694);
+  const photo=g.getImageData(0,0,width,height),a=photo.data;
+  const ground=buffer();ground.drawImage(wall,0,0,1060,1590);
+  const stone=ground.getImageData(0,0,width,height).data;
+  const field=layer.getContext('2d'),companion=satellite.getContext('2d'),stars=dust.getContext('2d');
+  const amber=companion.createImageData(width,height),b=amber.data;
+  const cos=Math.cos(angle)/scale,sin=Math.sin(angle)/scale;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   const j=(x+y*width)*4;
+   if(!a[j+3])continue;
+   const X=(x-601)*cos+(y-415)*sin+389,Y=-(x-601)*sin+(y-415)*cos+339;
+   const edge=ease(Math.min(X,1000-X,Y,694-Y)/45)*ease((1080-y)/102);
+   const pin=ease((X-710)/106)*ease((420-Y)/103);
+   const R=a[j],G=a[j+1],B=a[j+2],l=(R*.28+G*.58+B*.14)/255;
+   const rock=(stone[j]*.30+stone[j+1]*.53+stone[j+2]*.17)/255;
+   const gain=(.85+.22*rock)*(.94+.28*ease((l-.16)/.5));
+   const blue=ease((l-.06)/.3)*(1-ease((l-.48)/.34))*(1-pin);
+   a[j]=b[j]=(R*1.04-10+pin*8-blue*9)*gain;a[j+1]=b[j+1]=(G*1.04-10+blue*5)*gain;a[j+2]=b[j+2]=(B*1.04-10+blue*23)*gain;
+   a[j+3]=255*edge*(1-pin);b[j+3]=255*edge*pin
   }
+  field.putImageData(photo,0,0);companion.putImageData(amber,0,0);
+  halo(field,601,415,112,'255,221,167',.28);halo(companion,809,926,83,'255,193,113',.22,.84);
+  /* pinpricks fall mostly in the bright, blue strands where stars are forming */
+  let seed=51945195;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let k=0;k<26030;k++){
+   let x=Math.floor(rand()*1060),y=Math.floor(rand()*1050),j=(x+y*1060)*4;
+   const lum=(a[j+1]+a[j+2])*.5/255;
+   if(x<205||y>995||x<310&&y>650||rand()>(.019+1.35*lum*lum))continue;
+   const near=((x-809)**2+(y-926)**2)<85**2,t=near?companion:stars;
+   const size=.49+1.62*rand()**7,alpha=(.15+.66*rand())*ease((1040-y)/135);
+   t.fillStyle='rgba('+(near||rand()<.22?'255,225,182':'219,236,255')+','+alpha+')';
+   t.beginPath();t.arc(x+.45,y+.42,size,0,Math.PI*2);t.fill();
+   if(size>1.91)halo(t,x,y,size*6,'187,219,255',alpha*.48)
+  }
+  ready=true;
  }
- let raf=0,clearT=0,iH=0,iS=0;
- function wipe(){halo.globalCompositeOperation='source-over';halo.clearRect(0,0,1060,1590);sky.clearRect(0,0,1060,1590);halo.globalCompositeOperation='lighter';iH=iS=0}
- function upto(list,i,ctx,p){while(i<list.length&&list[i].t<=p){paint(ctx,list[i]);i++}return i}
- const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),2.2);
- /* 0 ms the wall dims · 480 ms the glow starts · 850 ms the stars start · 2130 ms everything has settled and stays still */
- function trace(){
-  if(!ops)build();
-  cancelAnimationFrame(raf);clearTimeout(clearT);wipe();
-  if(still.matches){iH=upto(ops.H,0,halo,2);iS=upto(ops.S,0,sky,2);return}
-  const t0=performance.now();
-  const step=now=>{
-   const ms=now-t0;
-   iH=upto(ops.H,iH,halo,ease((ms-480)/1650));
-   iS=upto(ops.S,iS,sky,ease((ms-850)/1280));
-   if(ms<2130)raf=requestAnimationFrame(step);else{iH=upto(ops.H,iH,halo,2);iS=upto(ops.S,iS,sky,2)}
-  };
-  raf=requestAnimationFrame(step);
+ const loaded=i=>i.complete&&i.naturalWidth>0;
+ function whenReady(fn){
+  if(ready)return fn();
+  const go=()=>{try{project()}catch(e){}fn()};
+  if(loaded(hst)&&loaded(wall))return go();
+  wall.loading='eager';
+  Promise.all([hst,wall].map(i=>loaded(i)?0:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))).then(()=>{if(loaded(hst)&&loaded(wall))go()});
+ }
+ function drawComparison(){
+  const c=compare.getContext('2d');
+  c.clearRect(0,0,1000,694);c.fillStyle='#061417';c.fillRect(0,0,1000,694);
+  c.save();
+  /* the wall is brought to the telescope's orientation; both centres meet at the same scale */
+  c.translate(...reference[0]);c.rotate(-angle);c.scale(1/scale,1/scale);c.translate(-601,-415);
+  c.drawImage(wall,0,0,1060,1590);
+  const fade=(x0,y0,x1,y1)=>{const ink=c.createLinearGradient(x0,y0,x1,y1);ink.addColorStop(0,'#061417');ink.addColorStop(.38,'#0614178f');ink.addColorStop(1,'#06141700');c.fillStyle=ink;c.fillRect(-180,-200,1460,1840)};
+  fade(0,0,0,135);fade(1060,0,934,0);c.restore();
  }
  function toggle(){
-  night=!night;P.classList.toggle('night',night);paper();
-  if(night)trace();else{cancelAnimationFrame(raf);clearT=setTimeout(wipe,700)}
+  night=!night;
+  const show=()=>{P.classList.toggle('night',night);paper();$('hComp').hidden=$('explore').hidden=$('ack').hidden=!night};
+  if(night)whenReady(()=>{if(night)show()});else show();
   const st=$('story');
   if(still.matches)words();else{st.classList.add('swap');setTimeout(()=>{words();st.classList.remove('swap')},night?420:260)}
   /* the buttons' own labels change at once, so a screen reader hears the new action */
   const t=T[lang];$('tLight').textContent=night?t.on:t.off;
  }
+ /* ---------- the comparison with the Hubble photograph ---------- */
+ const view=$('scope'),range=$('mix');let drawn=false;
+ function adjust(v){
+  const f=Math.min(100,Math.max(0,+v));range.value=f;view.style.setProperty('--mix',f/100);
+  range.setAttribute('aria-valuetext',T[lang].mosaic+' '+(100-f)+'% · Hubble '+f+'%');
+  $('showWall').setAttribute('aria-pressed',String(f===0));$('showHst').setAttribute('aria-pressed',String(f===100));
+ }
+ function inspect(){if(!drawn){drawComparison();drawn=true}adjust(100);obs.showModal();obs.scrollTop=0}
+ $('explore').onclick=$('hComp').onclick=inspect;
+ range.oninput=()=>{view.classList.remove('blend');adjust(range.value)};
+ $('showWall').onclick=()=>{view.classList.add('blend');adjust(0)};
+ $('showHst').onclick=()=>{view.classList.add('blend');adjust(100)};
+ $('obClose').onclick=()=>obs.close();
+ obs.addEventListener('click',e=>{if(e.target===obs)obs.close()});
+ /* while the comparison is open, keys and the wheel stay with it and never move the La Casa scenes behind */
+ addEventListener('keydown',e=>{if(!obs.open||e.key==='Tab'||e.key==='Escape'||e.key==='Enter')return;e.stopPropagation();
+  if(e.target===range)return;
+  if(['PageDown','PageUp','Home','End'].includes(e.key)||(e.key===' '&&!(e.target.closest&&e.target.closest('button'))))e.preventDefault()},true);
+ obs.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
+ obs.addEventListener('touchmove',e=>e.stopPropagation(),{passive:true});
  $('light').onclick=$('hMosaic').onclick=$('hWall').onclick=toggle;
 
  /* ---------- the book on the table: opening and closing it never changes the light ---------- */
@@ -2981,7 +3160,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 /* Chapter II: words from Lorenzo's copy file, the jar that turns to show its label, and the photo viewer */
 (()=>{
  const A=document.getElementById('og-story'),V=document.getElementById('ogViewer');if(!A||!V)return;
- const copy={"it": {"detail": "Vedi dettaglio", "whole": "Foto intera", "chapter": "Capitolo II", "title": "Le origini di Bozzolasco", "subtitle": "Il gesto che non si vede.", "first": "Se volessimo contare i gesti che sono serviti a comporre questo mosaico, da dove cominceremmo?", "second": "Dalle pietre, probabilmente.", "third": "Noi siamo partiti dall’ultimo gesto. Quello che Zefferino faceva a lavoro finito.", "read": "Continua a leggere", "stoneCap": "Varigotti. Un dettaglio del mosaico.", "stoneAlt": "Una curva di pietre dorate abbraccia i ciottoli grigioazzurri del mosaico di Zefferino.", "oil": "Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.", "turn": "Di solito era lui a fare le domande. Questa volta ne è venuta in mente una a noi.", "question": "E se dedicassimo alle mani la stessa attenzione che lui dedicava a ogni singola pietra?", "birth": "Da quella domanda è nata Bozzolasco Cosmetics.", "formula": "Dal gesto alla formula", "chem": "La chimica, a cui Zefferino aveva dedicato la sua vita professionale, è tornata nella nostra storia quando abbiamo deciso di creare una crema per le mani.", "partner": "Per la formulazione e la produzione ci siamo rivolti a Selune, un laboratorio cosmetico italiano.", "choice": "Abbiamo provato diverse formule. Nell’elenco degli ingredienti di quella che abbiamo scelto, quattro parole ci riportano a Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olio d’oliva.", "oliveCap": "Un ramo d’ulivo a Varigotti.", "oliveAlt": "Olive scure fra le foglie argentate di un ramo a Varigotti.", "last": "La prima creazione", "jarcopy": "Per la nostra prima crema mani abbiamo voluto che anche il vasetto raccontasse da dove veniamo.", "lidCap": "La Crema mani Bozzolasco.", "lidAlt": "Il vasetto visto dall’alto, tra le pietre e le foglie d’ulivo, con il marchio sul tappo di bambù.", "sideCap": "La casa sul vasetto.", "sideAlt": "Sul vasetto, accanto a un veliero, si riconoscono i mosaici e la scala esterna della casa.", "showSide": "Guarda la casa sul vasetto", "showLid": "Torna alla vista dall’alto", "illustration": "In mezzo alle onde, accanto a un veliero, si riconosce la casa di Varigotti.", "closeLine": "Per ritrovare il gesto di Zefferino, invece, bisogna aprire il vasetto.", "cta": "Scopri la Crema mani", "close": "Chiudi", "zoom": "Ingrandisci", "region": "Varigotti, Liguria", "counter": "Foto"}, "en": {"detail": "See detail", "whole": "Full image", "chapter": "Chapter II", "title": "The Origins of Bozzolasco", "subtitle": "The gesture you can’t see.", "first": "If we tried to count every movement of Zefferino’s hands as he made this mosaic, where would we begin?", "second": "We’d probably start with the stones.", "third": "We began at the end, with something he did once the day’s work was done.", "read": "Read on", "stoneCap": "Varigotti. A detail of the mosaic.", "stoneAlt": "An arc of golden stone curves around the blue-grey pebbles in Zefferino’s mosaic.", "oil": "Once he’d put his tools away, Zefferino would rub a little olive oil into his hands.", "turn": "It was usually Zefferino who asked the questions. This time, we had one of our own.", "question": "What if we gave our hands the same care and attention he gave each stone?", "birth": "That question was the beginning of Bozzolasco Cosmetics.", "formula": "From gesture to formula", "chem": "Zefferino spent his working life in chemistry. It came back into our story when we decided to make a hand cream.", "partner": "We turned to Selune, an Italian cosmetics laboratory, to formulate and produce the cream.", "choice": "We tried several formulas. In the ingredient list of the one we chose, four words take us back to Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olive oil.", "oliveCap": "An olive branch in Varigotti.", "oliveAlt": "Dark olives among the silvery leaves of an olive tree in Varigotti.", "last": "Our first creation", "jarcopy": "When we made our first hand cream, we wanted the jar itself to tell the story of where we came from.", "lidCap": "Bozzolasco Hand Cream.", "lidAlt": "The hand cream jar seen from above, with the Bozzolasco mark on the bamboo lid, surrounded by stones and olive leaves.", "sideCap": "The house on the jar.", "sideAlt": "The house with its mosaics and outdoor staircase appears beside a sailing ship on the label.", "showSide": "See the house on the jar", "showLid": "View from above", "illustration": "Among the waves, beside a sailing ship, you can make out the house in Varigotti.", "closeLine": "To find Zefferino’s gesture, though, you have to open the jar.", "cta": "Discover the Hand Cream", "close": "Close", "zoom": "Enlarge", "region": "Varigotti, Liguria", "counter": "Photo"}};
+ const copy={"it": {"detail": "Vedi dettaglio", "whole": "Foto intera", "subtitle": "Il gesto che non si vede", "first": "Se volessimo contare i gesti che sono serviti a comporre questo mosaico, da dove cominceremmo?", "second": "Dalle pietre, probabilmente.", "third": "Noi siamo partiti dall’ultimo gesto. Quello che Zefferino faceva a lavoro finito.", "read": "Continua a leggere", "stoneCap": "Varigotti. Un dettaglio del mosaico.", "stoneAlt": "Una curva di pietre dorate abbraccia i ciottoli grigioazzurri del mosaico di Zefferino.", "oil": "Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.", "turn": "Di solito era lui a fare le domande. Questa volta ne è venuta in mente una a noi.", "question": "E se dedicassimo alle mani la stessa attenzione che lui dedicava a ogni singola pietra?", "birth": "Da quella domanda è nata Bozzolasco Cosmetics.", "formula": "Dal gesto alla formula", "chem": "La chimica, a cui Zefferino aveva dedicato la sua vita professionale, è tornata nella nostra storia quando abbiamo deciso di creare una crema per le mani.", "partner": "Per la formulazione e la produzione ci siamo rivolti a Selune, un laboratorio cosmetico italiano.", "choice": "Abbiamo provato diverse formule. Nell’elenco degli ingredienti di quella che abbiamo scelto, quattro parole ci riportano a Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olio d’oliva.", "oliveCap": "Un ramo d’ulivo a Varigotti.", "oliveAlt": "Olive scure fra le foglie argentate di un ramo a Varigotti.", "last": "La prima creazione", "jarcopy": "Per la nostra prima crema mani abbiamo voluto che anche il vasetto raccontasse da dove veniamo.", "lidCap": "La Crema mani Bozzolasco.", "lidAlt": "Il vasetto visto dall’alto, tra le pietre e le foglie d’ulivo, con il marchio sul tappo di bambù.", "sideCap": "La casa sul vasetto.", "sideAlt": "Sul vasetto, accanto a un veliero, si riconoscono i mosaici e la scala esterna della casa.", "showSide": "Guarda la casa sul vasetto", "showLid": "Torna alla vista dall’alto", "illustration": "In mezzo alle onde, accanto a un veliero, si riconosce la casa di Varigotti.", "closeLine": "Per ritrovare il gesto di Zefferino, invece, bisogna aprire il vasetto.", "cta": "Scopri la Crema mani", "close": "Chiudi", "zoom": "Ingrandisci", "region": "Varigotti, Liguria", "counter": "Foto"}, "en": {"detail": "See detail", "whole": "Full image", "subtitle": "The gesture you can’t see", "first": "If we tried to count every movement of Zefferino’s hands as he made this mosaic, where would we begin?", "second": "We’d probably start with the stones.", "third": "We began at the end, with something he did once the day’s work was done.", "read": "Read on", "stoneCap": "Varigotti. A detail of the mosaic.", "stoneAlt": "An arc of golden stone curves around the blue-grey pebbles in Zefferino’s mosaic.", "oil": "Once he’d put his tools away, Zefferino would rub a little olive oil into his hands.", "turn": "It was usually Zefferino who asked the questions. This time, we had one of our own.", "question": "What if we gave our hands the same care and attention he gave each stone?", "birth": "That question was the beginning of Bozzolasco Cosmetics.", "formula": "From gesture to formula", "chem": "Zefferino spent his working life in chemistry. It came back into our story when we decided to make a hand cream.", "partner": "We turned to Selune, an Italian cosmetics laboratory, to formulate and produce the cream.", "choice": "We tried several formulas. In the ingredient list of the one we chose, four words take us back to Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olive oil.", "oliveCap": "An olive branch in Varigotti.", "oliveAlt": "Dark olives among the silvery leaves of an olive tree in Varigotti.", "last": "Our first creation", "jarcopy": "When we made our first hand cream, we wanted the jar itself to tell the story of where we came from.", "lidCap": "Bozzolasco Hand Cream.", "lidAlt": "The hand cream jar seen from above, with the Bozzolasco mark on the bamboo lid, surrounded by stones and olive leaves.", "sideCap": "The house on the jar.", "sideAlt": "The house with its mosaics and outdoor staircase appears beside a sailing ship on the label.", "showSide": "See the house on the jar", "showLid": "View from above", "illustration": "Among the waves, beside a sailing ship, you can make out the house in Varigotti.", "closeLine": "To find Zefferino’s gesture, though, you have to open the jar.", "cta": "Discover the Hand Cream", "close": "Close", "zoom": "Enlarge", "region": "Varigotti, Liguria", "counter": "Photo"}};
  const T=copy[window.BZL==='it'?'it':'en'],text=k=>T[k];
  const one=s=>A.querySelector(s),all=s=>[...A.querySelectorAll(s)],v=id=>document.getElementById('og-'+id);
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),mode=()=>motion.matches?'auto':'smooth';
@@ -3031,34 +3210,41 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  <p class="st-k" id="stBK"></p>
  <h2 id="stBT"></h2>
  <p id="stBP"></p>
- <div class="st-links"><button type="button" disabled aria-disabled="true"><span>Airbnb</span><small id="stL1"></small></button><button type="button" disabled aria-disabled="true"><span>Booking.com</span><small id="stL2"></small></button></div>
 </dialog>
 <script>
 /* The Stay: a gallery that stays still until the visitor moves it, a full-photo viewer, and the "How to book" panel */
 (()=>{
  const S=document.getElementById('stayPg'),V=document.getElementById('stViewer'),B=document.getElementById('stBook');if(!S||!V||!B)return;
  const it=window.BZL==='it',$=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)');
- const t=it?{title:'Certe storie si possono vivere.',jHouse:'Esplora la casa',jApts:'I due appartamenti',visitK:'La visita',visit:'La casa',
-   c0:'Gli archi',c1:'Gli oblò',c2:'Gli alberi',c3:'La poltrona blu',
-   alt:['Il portico in pietra con i due archi tra gli ulivi.','I due oblò azzurri nella parete a mosaico, sotto la scala.','Gli agrumi e gli ulivi sotto la terrazza, con il mare oltre.','La poltrona blu sotto il mosaico a spirale del portico.'],
+ const t=it?{title:'Alcune storie si possono abitare.',jHouse:'Visita la casa',jApts:'I due appartamenti',visit:'Una casa, pietra dopo pietra',
+   v1:'Per oltre trent’anni Zefferino ha costruito questa casa a La Selva, una frazione di Varigotti. Per conoscerla, ti suggeriamo di cominciare dal portico.',
+   v2:'Segui le pietre intorno agli oblò, poi lungo la scala. Una volta in terrazza, scegli una delle due sedie.',
+   c0:'Sotto gli archi',c1:'Gli oblò della scala',c2:'Tra gli alberi',c3:'La poltrona blu',
+   alt:['Il portico in pietra con i suoi archi, tra gli ulivi.','I due oblò azzurri nella parete a mosaico, sotto la scala.','Gli agrumi e gli ulivi sotto la terrazza, con il mare oltre.','La poltrona blu sotto il mosaico a spirale del portico.'],
    heroAlt:'Due sedie bianche e un tavolino sulla terrazza, tra gli ulivi, davanti al mare.',
-   aptK:'Soggiornare',apts:'I due appartamenti',soon:'Dettagli in arrivo',a1:'Appartamento 01',a2:'Appartamento 02',
-   aText:'Fotografie delle stanze, posti letto e servizi saranno indicati qui dopo la verifica.',how:'Come prenotare',
-   end:'Anteprima: le prenotazioni non sono ancora aperte e questa pagina non raccoglie alcun dato.',
+   day:'Un giorno a Varigotti',dayAlt:'La costa di Varigotti vista dalla collina: il borgo, la spiaggia e il promontorio sul mare.',
+   d1:'Mattina',d1t:'Il primo caffè al tavolino, mentre una barca lascia una riga bianca sul mare.',
+   d2:'Pomeriggio',d2t:'Una passeggiata tra le case del borgo, poi un bagno in mare.',
+   d3:'Sera',d3t:'Ancora due sedie sulla terrazza. Il tempo di aspettare la prima stella.',
+   apts:'I due appartamenti',soon:'Prenotazioni in apertura',a1:'Appartamento 01',a2:'Appartamento 02',how:'Come prenotare',
    prev:'Fotografia precedente',next:'Fotografia successiva',gallery:'Fotografie della casa, scorri per vederle',enlarge:'Ingrandisci',close:'Chiudi',photo:'Foto',
-   bK:'Prenotazioni in apertura',bP:'Quando le prenotazioni apriranno, date, prezzi e pagamento saranno gestiti sulla piattaforma che sceglierai.',off:'non ancora attivo'}
-  :{title:'Some stories can be lived.',jHouse:'Explore the house',jApts:'The two apartments',visitK:'The visit',visit:'The house',
-   c0:'The arches',c1:'The portholes',c2:'The trees',c3:'The blue armchair',
-   alt:['The stone porch with its two arches among the olive trees.','The two blue portholes in the mosaic wall, under the stairs.','Citrus and olive trees below the terrace, with the sea beyond.','The blue armchair under the spiral mosaic on the porch.'],
+   bK:'Prenotazioni in apertura',bP:'Qui troverai le informazioni per prenotare questo appartamento. Le prenotazioni non sono ancora aperte.'}
+  :{title:'Some stories can be lived.',jHouse:'Explore the house',jApts:'The two apartments',visit:'A house built stone by stone',
+   v1:'Zefferino spent more than thirty years building this house in La Selva, a hamlet of Varigotti. To get to know it, start under the arches.',
+   v2:'Follow the stones around the portholes and up the stairs. When you reach the terrace, take your pick of the two chairs.',
+   c0:'Under the arches',c1:'Portholes by the stairs',c2:'Among the trees',c3:'The blue armchair',
+   alt:['The stone porch with its arches among the olive trees.','The two blue portholes in the mosaic wall, under the stairs.','Citrus and olive trees below the terrace, with the sea beyond.','The blue armchair under the spiral mosaic on the porch.'],
    heroAlt:'Two white chairs and a small table on the terrace, among the olive trees, facing the sea.',
-   aptK:'The stay',apts:'The two apartments',soon:'Details to come',a1:'Apartment 01',a2:'Apartment 02',
-   aText:'Room photographs, capacity, beds and amenities will be listed here once verified.',how:'How to book',
-   end:'Preview: bookings are not open yet, and this page collects no details.',
+   day:'A day in Varigotti',dayAlt:'The Varigotti coastline seen from the hill: the village, the beach and the headland over the sea.',
+   d1:'Morning',d1t:'Coffee at the little table as a boat draws a white line across the water.',
+   d2:'Afternoon',d2t:'A walk through the village, then a swim in the sea.',
+   d3:'Evening',d3t:'Back to the two chairs on the terrace. Time to wait for the first star.',
+   apts:'The two apartments',soon:'Bookings opening soon',a1:'Apartment 01',a2:'Apartment 02',how:'How to book',
    prev:'Previous photograph',next:'Next photograph',gallery:'Photographs of the house, scroll to see them',enlarge:'Enlarge',close:'Close',photo:'Photo',
-   bK:'Bookings opening soon',bP:'When bookings open, dates, prices and payment will be handled on the platform you choose.',off:'not active yet'};
+   bK:'Bookings opening soon',bP:'Booking information for this apartment will appear here when reservations open.'};
  S.querySelectorAll('[data-s]').forEach(e=>e.textContent=t[e.dataset.s]);
  S.querySelectorAll('[data-sl]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.sl]));
- S.querySelector('[data-sa]').alt=t.heroAlt;
+ S.querySelector('[data-sa]').alt=t.heroAlt;S.querySelector('[data-sa2]').alt=t.dayAlt;
  const shots=[...S.querySelectorAll('.st-ph')];
  shots.forEach((b,i)=>{b.querySelector('img').alt=t.alt[i];b.setAttribute('aria-label',t.enlarge+': '+t['c'+i])});
  /* jump links inside the page */
@@ -3083,7 +3269,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  /* how to book: the chosen apartment, "Bookings opening soon", and listing links that stay inactive in the preview */
  let opener=null;
  S.querySelectorAll('.st-how').forEach(b=>b.onclick=()=>{opener=b;$('stBT').textContent=t['a'+b.dataset.apt];B.showModal()});
- $('stBX').textContent=t.close;$('stBK').textContent=t.bK;$('stBP').textContent=t.bP;$('stL1').textContent=$('stL2').textContent=t.off;
+ $('stBX').textContent=t.close;$('stBK').textContent=t.bK;$('stBP').textContent=t.bP;
  $('stBX').onclick=()=>B.close();B.addEventListener('click',e=>{if(e.target===B)B.close()});
  B.addEventListener('keydown',e=>e.stopPropagation());
  B.addEventListener('close',()=>{if(opener&&opener.isConnected)opener.focus({preventScroll:true})});
@@ -3103,6 +3289,29 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
  [80,450,1100].forEach(ms=>setTimeout(put,ms));
 })();
 </script>
+<script>
+/* desktop header: show the six links only when they fit on one line clear of the name; otherwise keep the Menu button. The Origins opens under Zefferino by pointer, tap or keyboard */
+(()=>{const R=document.documentElement,H=document.getElementById('hdr');if(!H)return;
+ const a=H.querySelector('.tn-a'),b=H.querySelector('.tn-b'),m=H.querySelector('.mark'),z=document.getElementById('tnZ'),more=document.getElementById('tnMore'),nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
+ const it=window.BZL==='it';more.setAttribute('aria-label',it?'Altro su Zefferino: Le origini':'More under Zefferino: The Origins');
+ function fit(){
+  if(innerWidth<1000||innerHeight<520){R.classList.remove('tn-on');return}
+  R.classList.add('tn-on');
+  const M=m.getBoundingClientRect(),A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),L=H.querySelector('.bar').getBoundingClientRect();
+  const ok=A.right<=M.left-20&&B.left>=M.right+20&&A.left>=L.left-1&&Math.abs((M.left+M.right)/2-L.left-L.width/2)<3;
+  if(!ok)R.classList.remove('tn-on');else if(nav.classList.contains('open'))mb.click();
+ }
+ const set=o=>{z.classList.toggle('open',o);more.setAttribute('aria-expanded',String(o))};
+ more.addEventListener('click',e=>{e.stopPropagation();z.classList.remove('shut');set(!z.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(!z.contains(e.target))set(false)});
+ z.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);z.classList.add('shut');more.focus()}});
+ z.addEventListener('focusout',e=>{if(!z.contains(e.relatedTarget)){set(false);z.classList.remove('shut')}});
+ z.addEventListener('pointerleave',()=>z.classList.remove('shut'));
+ z.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{set(false);z.classList.add('shut');setTimeout(()=>z.classList.remove('shut'),600)}));
+ addEventListener('resize',fit,{passive:true});fit();requestAnimationFrame(fit);addEventListener('load',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
 <div class="suggest" id="suggest" hidden></div>
 
 <script>
@@ -3116,7 +3325,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
       body:'Zefferino cared for his hands with olive oil. In our Hand Cream, we pair it with glycerin, urea and hyaluronic acid.',
       offer:'50 ml', add:'Add to cart', addShort:'Add',
       fTitle:'The formula', fIntro:'A blend of hydrating ingredients, emollients and botanical extracts chosen for everyday hand care.',
-      formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract',''],['Vitamin E','Known for its antioxidant properties.']],
+      formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract','Valued for its softening properties.'],['Vitamin E','Known for its antioxidant properties.']],
       r1:'Take a small amount of cream.', r2:'Gently massage it into your hands.', r3:'Work from your wrists to your fingertips, paying special attention to your cuticles.', r4:'Reapply as needed.', rTitle:'The ritual', rText:'Gently massage a small amount of cream into your hands, working from your wrists to your fingertips. Pay special attention to your cuticles. Reapply as needed.',
       iTitle:'Ingredients', sTitle:'Shipping and returns', sText:'Preview: orders are not open yet, so nothing can be bought or delivered from this page. Delivery destinations, costs and times, the steps for returns and a support contact will be published here before sales open.',
       empty:'Your cart is empty.', remove:'Remove', lineName:'Hand Cream', title:'Hand Cream', foot:'Hand Cream, 50 ml', added:'Added to your cart', proto:'Preview: orders are not open yet. You can try the cart; payment is switched off.', unit:'per unit', subtotal:'Subtotal', shipNote:'Shipping calculated at checkout.', checkout:'Checkout', addN:'Add', 
@@ -3128,7 +3337,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
       body:'Per le sue mani Zefferino usava l’olio d’oliva. Nella nostra crema lo abbiniamo a glicerina, urea e acido ialuronico.',
       offer:'50 ml', add:'Aggiungi al carrello', addShort:'Aggiungi',
       fTitle:'La formula', fIntro:'Una combinazione di ingredienti idratanti, emollienti ed estratti botanici selezionati per la cura quotidiana delle mani.',
-      formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto',''],['Vitamina E','Dalle proprietà antiossidanti.']],
+      formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto','Apprezzato per le sue proprietà addolcenti.'],['Vitamina E','Dalle proprietà antiossidanti.']],
       r1:'Prelevare una piccola quantità di crema.', r2:'Massaggiare delicatamente le mani.', r3:'Dal polso fino alla punta delle dita, soffermandosi sulle cuticole.', r4:'Ripetere il gesto secondo necessità.', rTitle:'Il rituale', rText:'Prelevare una piccola quantità di crema e massaggiare delicatamente le mani, dal polso fino alla punta delle dita, soffermandosi sulle cuticole. Ripetere il gesto secondo necessità.',
       iTitle:'Ingredienti', sTitle:'Spedizioni e resi', sText:'Anteprima: gli ordini non sono ancora aperti, quindi da questa pagina non è possibile acquistare né ricevere prodotti. Destinazioni, costi e tempi di consegna, la procedura di reso e un contatto di assistenza saranno pubblicati qui prima dell’apertura delle vendite.',
       empty:'Il carrello è vuoto.', remove:'Rimuovi', lineName:'Crema mani', title:'Crema mani', foot:'Crema mani, 50 ml', added:'Aggiunto al carrello', proto:'Anteprima: gli ordini non sono ancora aperti. Puoi provare il carrello; il pagamento è disattivato.', unit:'cad.', subtotal:'Subtotale', shipNote:'Spedizione calcolata al checkout.', checkout:'Procedi al pagamento', addN:'Aggiungi', 
@@ -3318,7 +3527,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
 <script>
 {
   const it=window.BZL==='it';
-  const t=it?{title:'La Casa',lead:'Per più di trent’anni, Zefferino ha costruito questa casa con le sue mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
+  const t=it?{title:'La Casa',lead:'Per oltre trent’anni Zefferino ha costruito questa casa con le sue mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
             :{title:'The House',lead:'For more than thirty years, Zefferino built this house with his hands.',go:'Discover the Hand Cream',sOn:'Sound on',sOff:'Sound off',pause:'Pause',play:'Play'};
   document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvCta').textContent='Scopri la crema';document.getElementById('hvStripT').textContent='Crema mani · 50 ml';document.getElementById('hvRail').setAttribute('aria-label','Scene');}
   // one accessible name per link: what it is, the size and the price
@@ -3377,7 +3586,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pos);},{passive:true});addEventListener('resize',pos);
   const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn'),hdr=document.getElementById('hdr');
   const closeNav=()=>{if(nav.classList.contains('open'))mb.click();};
-  const setCurrent=k=>document.querySelectorAll('#nav a[data-go]').forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const setCurrent=k=>document.querySelectorAll('#nav a[data-go],#hdr .tn a[data-go]').forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   const PAGES={contact:'contactpage',origins:'originspage',sea:'seapage',stay:'staypage'};
   const curView=()=>{if(root.classList.contains('house'))return 'house';if(root.classList.contains('zefpage'))return 'zef';for(const k in PAGES)if(root.classList.contains(PAGES[k]))return k;return 'product';};
   const showHouse=(y)=>{closeNav();setCurrent('house');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage','contactpage','originspage','seapage','staypage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
