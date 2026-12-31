@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-31 01:29 UTC">
+<meta name="build" content="2026-12-31 19:25 UTC">
 <meta name="robots" content="noindex, nofollow">
-<script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact))?$/,m=RX.exec(location.hash),sv=null,V=null;
+<script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
 var L=m?m[1]:(sv==='it'||sv==='en'?sv:'en');
-var VIEW=function(x){return !x?'house':x==='zefferino'?'zef':(x==='contatti'||x==='contact')?'contact':'product';};
+var VIEW=function(x){return !x?'house':x==='zefferino'?'zef':(x==='contatti'||x==='contact')?'contact':(x==='origini'||x==='origins')?'origins':(x==='mare'||x==='sea')?'sea':(x==='soggiornare'||x==='stay')?'stay':'product';};
 if(m){V=VIEW(m[2]);}else{try{V=sessionStorage.getItem('bz_view')||'house'}catch(e){V='house'}}
-if(V!=='product'&&V!=='zef'&&V!=='contact')V='house';
+if(['product','zef','contact','origins','sea','stay'].indexOf(V)<0)V='house';
 window.BZL=L;window.BZV=V;window.__bzPop=0;window.bzRX=RX;window.bzView=VIEW;
-window.bzHash=function(v,l){l=l||window.BZL;return '#'+l+(v==='product'?(l==='it'?'-crema-mani':'-hand-cream'):v==='zef'?'-zefferino':v==='contact'?(l==='it'?'-contatti':'-contact'):'');};
-window.bzTitle=function(v){var it=window.BZL==='it';document.title=v==='product'?(it?'Crema mani · Bozzolasco':'Hand Cream · Bozzolasco'):v==='zef'?'Zefferino · Bozzolasco':v==='contact'?(it?'Contatti · Bozzolasco':'Contact · Bozzolasco'):(it?'La Casa · Bozzolasco':'The House · Bozzolasco');};
+window.bzHash=function(v,l){l=l||window.BZL;return '#'+l+(v==='product'?(l==='it'?'-crema-mani':'-hand-cream'):v==='zef'?'-zefferino':v==='contact'?(l==='it'?'-contatti':'-contact'):v==='origins'?(l==='it'?'-origini':'-origins'):v==='sea'?(l==='it'?'-mare':'-sea'):v==='stay'?(l==='it'?'-soggiornare':'-stay'):'');};
+window.bzTitle=function(v){var it=window.BZL==='it';document.title=v==='product'?(it?'Crema mani · Bozzolasco':'Hand Cream · Bozzolasco'):v==='zef'?'Zefferino · Bozzolasco':v==='contact'?(it?'Contatti · Bozzolasco':'Contact · Bozzolasco'):v==='origins'?(it?'Le origini di Bozzolasco · Capitolo II':'The Origins of Bozzolasco · Chapter II'):v==='sea'?(it?'Il Mare · Bozzolasco':'The Sea · Bozzolasco'):v==='stay'?(it?'Soggiornare · Bozzolasco':'The Stay · Bozzolasco'):(it?'La Casa · Bozzolasco':'The House · Bozzolasco');};
 window.bzNav=function(v){window.BZV=v;window.bzTitle(v);var h=window.bzHash(v);try{if(!window.__bzPop){if(!window.__bzInit){window.__bzInit=1;history.replaceState({v:v},'',h);}
 else if(location.hash!==h){var st=history.state||{};try{history.replaceState(Object.assign({},st,{y:scrollY}),'',location.hash)}catch(e){}history.pushState({v:v},'',h);}}}catch(e){}
 document.querySelectorAll('[data-langswitch] a[data-l]').forEach(function(a){a.setAttribute('href',window.bzHash(v,a.dataset.l));});};
@@ -270,6 +270,45 @@ main .ymal h2{margin:0 0 40px;text-align:left;font-family:var(--futura);font-wei
 </style>
 
 <script>try{if(sessionStorage.getItem("bz_view")!=="product")document.documentElement.classList.add("card-wait")}catch(e){document.documentElement.classList.add("card-wait")}</script>
+<style>
+/* ===== layout of 31 Dec 2026 ===== */
+html:not(.originspage) #origins,html:not(.seapage) #sea,html:not(.staypage) #stayPg{display:none!important}
+html.originspage main>:not(#origins),html.seapage main>:not(#sea),html.staypage main>:not(#stayPg){display:none!important}
+html.originspage main,html.seapage main,html.staypage main{padding-top:var(--hh,76px)}
+/* menu */
+#nav ul .nv-z{display:flex;flex-direction:column;align-items:flex-start}
+#nav ul a.nv-sub{font-size:15px;min-height:44px;padding:6px 0 6px 2px;gap:12px;color:var(--soft)}
+#nav ul a.nv-sub[aria-current]{color:var(--ink)}
+#nav .nv-ii{font-size:12px;letter-spacing:.1em}
+#nav ul{gap:8px}
+/* The House */
+.hv-card,.hv-strip{display:none!important}
+#house .hv-ey{margin:0 0 12px;font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+#house .hv-line{margin:14px auto 0;max-width:30em;color:#fff;font:400 clamp(17px,1.5vw,21px)/1.45 "Jost",var(--futura);text-wrap:balance}
+#house .hv-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font:400 15px/1.5 var(--mono);border-bottom:1px solid currentColor;padding:0 0 3px}
+#house .over .hv-link{margin-top:14px}
+#house .hv-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#house .hv-cap{position:absolute;z-index:3;left:clamp(24px,5.5vw,96px);bottom:clamp(40px,8vh,84px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#house .hv-link.quiet{border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;opacity:.86;font-size:14px}
+#house #hp1 .over{background:radial-gradient(ellipse min(64vw,620px) 240px at 50% 210px,rgba(10,14,15,.5) 0%,rgba(10,14,15,.32) 40%,rgba(10,14,15,.1) 74%,rgba(10,14,15,0) 100%)}
+@media(max-width:800px){#house .hv-cap{left:24px;bottom:40px}#house .hv-line{font-size:17px;max-width:20em}}
+/* Hand Cream */
+.hero-sub{margin:12px 0 0;color:#fff;font:400 clamp(17px,1.5vw,21px)/1.4 "Jost",var(--futura)}
+/* Zefferino */
+a.fch{cursor:pointer}
+a.fch .fch-s{font-family:var(--mono);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+a.fch:focus-visible{outline:2px solid currentColor;outline-offset:8px}
+/* Contact */
+#contact .c-row{display:flex;flex-wrap:wrap;gap:8px 64px;align-items:baseline;margin-top:26px}
+#contact .c-mail{margin:0;font:400 clamp(24px,2.6vw,36px)/1.25 "Jost",var(--futura);-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
+#contact .c-lead{margin:0}
+@media(max-width:800px){#contact .c-row{flex-direction:column;gap:10px}}
+/* footer links on every page */
+footer .fnav{max-width:1180px;margin:0 auto 26px;padding-bottom:22px;border-bottom:1px solid rgba(244,243,239,.18);display:flex;flex-wrap:wrap;gap:4px 28px}
+footer .fnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-family:var(--mono);font-size:14px}
+footer .fnav a:hover{text-decoration:underline;text-underline-offset:5px}
+footer .fnav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 <header id="hdr" class="over-img">
   <div class="bar wrap">
     <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button></div>
@@ -284,10 +323,13 @@ main .ymal h2{margin:0 0 40px;text-align:left;font-family:var(--futura);font-wei
     <button class="navclose" id="navClose" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4"/></svg><span>Close</span></button>
     <ul>
       <li><a href="#en" data-k="nHouse" data-go="house">The House</a></li>
+      <li class="nv-z"><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a><a class="nv-sub" href="#en-origins" data-go="origins"><span class="nv-ii" aria-hidden="true">II</span><span data-xit="Le origini">The Origins</span></a></li>
       <li><a href="#en-hand-cream" data-k="nHand" data-go="product">Hand Cream</a></li>
-      <li><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a></li>
+      <li><a href="#en-sea" data-go="sea" data-xit="Il Mare">The Sea</a></li>
+      <li><a href="#en-stay" data-go="stay" data-xit="Soggiornare">The Stay</a></li>
       <li><a href="#en-contact" data-k="nContact" data-go="contact">Contact</a></li>
     </ul>
+
     <div class="lang" data-langswitch></div>
   </nav>
 </header>
@@ -915,10 +957,10 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 <div class="hv-fixed">
   <a class="hv-card" href="#en-hand-cream" id="hvGo" aria-label="Discover the Hand Cream">
     <div class="ci"><img src="p/img/jar_bowl_sea.jpg" alt="" style="object-position:50% 55%"></div>
-    <div class="cb"><p class="ce" id="hvCe">Hand care</p><p class="cn" id="hvGoT">Hand Cream</p><p class="cm"><span id="hvSize">50 ml</span> · <span id="hvPrice">€38</span></p>
+    <div class="cb"><p class="ce" id="hvCe">Hand care</p><p class="cn" id="hvGoT">Hand Cream</p><p class="cm"><span id="hvSize">50 ml</span><span id="hvPrice"></span></p>
       <p class="cgo"><span id="hvCta">Discover the Hand Cream</span><span class="carr" aria-hidden="true">→</span></p></div>
   </a>
-  <a class="hv-strip" href="#en-hand-cream" id="hvStrip"><span class="st" id="hvStripT">Hand Cream · 50 ml · €38</span><span class="carr" aria-hidden="true">→</span></a>
+  <a class="hv-strip" href="#en-hand-cream" id="hvStrip"><span class="st" id="hvStripT">Hand Cream · 50 ml</span><span class="carr" aria-hidden="true">→</span></a>
   <div class="hv-ctrl">
     <button class="hv-ib" id="hvSnd" type="button" aria-label="Sound on"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9h3.5L12 5.5v11L7.5 13H4z" stroke-linejoin="round"/><g class="on"><path d="M15 8.5a3.6 3.6 0 0 1 0 5"/><path d="M17.2 6.3a6.6 6.6 0 0 1 0 9.4"/></g><g class="off"><path d="M15.5 9l4 4M19.5 9l-4 4"/></g></svg></button>
     <button class="hv-ib" id="hvPP" type="button" aria-label="Pause"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><g class="pause"><rect x="6" y="5" width="2.6" height="12"/><rect x="13.4" y="5" width="2.6" height="12"/></g><path class="play" d="M7 5l10 6-10 6z"/></svg></button>
@@ -928,19 +970,19 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 <div id="house" aria-label="The House">
   <section class="panel" id="hp1">
     <video id="hvVid" poster="p/vid/house33.jpg" muted loop playsinline preload="auto" aria-label="Drone film of Varigotti and the house among the olive trees"></video>
-    <div class="over wrap"><h1 id="hvTitle">The House</h1><p class="olead" id="hvLead">Varigotti, Liguria. Where the olive oil and the Hand Cream begin.</p></div>
+    <div class="over wrap"><p class="hv-ey">Varigotti, Liguria</p><h1 id="hvTitle">The House</h1><p class="hv-line" id="hvLead">For more than thirty years, Zefferino built this house with his hands.</p><a class="hv-link" href="#en-hand-cream" data-go="product"><span data-xit="Crema mani">Hand Cream</span><span aria-hidden="true">→</span></a></div>
   </section>
-  <section class="panel" id="hp2" aria-label="The jar in the olive trunk"><img src="p/img/house_19.jpg" alt="The Hand Cream jar inside an olive trunk" loading="lazy" style="object-position:55% 45%"></section>
-  <section class="panel" id="hp3" aria-label="The porch in the olive grove"><picture><source media="(orientation: portrait)" srcset="p/img2/casa3_m.jpg"><img src="p/img2/casa3_d.jpg" alt="The stone porch with two arches among the olive trees" loading="lazy"></picture></section>
-  <section class="panel" id="hp4" aria-label="Two chairs above the sea"><picture><source media="(orientation: portrait)" srcset="p/img2/casa4_m.jpg"><img src="p/img2/casa4_d.jpg" alt="Two white chairs and a small table facing the sea, above the citrus trees" loading="lazy"></picture></section>
+  <section class="panel" id="hp3" aria-label="Under the arches"><picture><source media="(orientation: portrait)" srcset="p/img2/casa3_m.jpg"><img src="p/img2/casa3_d.jpg" alt="The stone porch with two arches among the olive trees" loading="lazy"></picture>
+    <div class="hv-cap"><a class="hv-link" href="#en-zefferino" data-go="zef"><span data-xit="Conosci Zefferino">Meet Zefferino</span><span aria-hidden="true">→</span></a></div></section>
 <style>
 /* ===== Gesture 01 · Zefferino's sky (La Casa, after the wide views). Stars are drawn in code over the untouched photograph ===== */
-#house #hp5{background:#1b1f19;color:#f4f3ef;font-family:var(--mono);transition:background 1.1s ease;--g1h:calc(100svh - var(--hh,77px))}
-#house #hp5.night{background:#0a1220}
+#house #hp5{background:var(--paper);color:var(--ink);font-family:var(--mono);transition:background 1.1s ease,color .7s ease;--g1h:calc(100svh - var(--hh,77px))}
+#house #hp5.night{background:#0a1220;color:#f4f3ef}
 #house #hp5::after{display:none}
 #hp5 em{font-style:normal}
 #hp5 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#hp5 button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#hp5 button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#hp5 .g1-hot:focus-visible{outline-color:#fff}
 .g1-room{position:absolute;left:0;top:var(--hh,77px);height:var(--g1h);width:min(52vw,calc(var(--g1h) / 1.2));overflow:hidden;background:#060d19;isolation:isolate}
 /* the photograph is 2:3. The window always keeps the whole spiral (top) and the book on the table (bottom) in view */
 .g1-plate{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:2/3;transform:translate(-50%,-48.5%)}
@@ -964,32 +1006,34 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 .g1-hot.book::before{content:"";width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(16,22,30,.5);transition:background .25s,transform .25s}
 .g1-hot.book::after{content:"";position:absolute;width:11px;height:11px;background:linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) center/1px 100% no-repeat}
 .g1-hot.book:hover::before,.bookhover .g1-hot.book::before{background:rgba(8,14,24,.85);transform:scale(1.15)}
-.g1-words{position:absolute;top:var(--hh,77px);bottom:0;right:0;left:min(52vw,calc(var(--g1h) / 1.2));display:flex;flex-direction:column;justify-content:center;padding:24px clamp(28px,5vw,96px) 150px}
-.g1-eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,243,239,.72)}
+.g1-words{position:absolute;top:var(--hh,77px);bottom:0;right:0;left:min(52vw,calc(var(--g1h) / 1.2));display:flex;flex-direction:column;justify-content:center;padding:24px clamp(28px,5vw,96px) 40px}
+.g1-eyebrow{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
 .g1-story{transition:opacity .32s ease}
 .g1-story.swap{opacity:0}
 .g1-words h2{margin:20px 0 0;font-family:"Jost",var(--futura);font-weight:400;font-size:clamp(32px,3.9vw,58px);line-height:1.08;letter-spacing:.005em;text-wrap:balance}
-.g1-lead{margin:20px 0 0;max-width:34ch;font-size:15px;line-height:1.6;color:rgba(244,243,239,.8);text-wrap:pretty}
+.g1-lead{margin:20px 0 0;max-width:36ch;font:400 17px/28px "Jost",var(--futura);opacity:.8;text-wrap:pretty}
 .g1-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(24px,4.5vh,44px)}
-#hp5 .g1-pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:999px;background:#f4f3ef;color:#121211;font-size:14px;letter-spacing:.02em;white-space:nowrap;transition:transform .25s ease}
+#hp5 .g1-pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:999px;background:#121211;color:#f4f3ef;font-size:14px;letter-spacing:.02em;white-space:nowrap;transition:transform .25s ease,background .7s,color .7s}
+#hp5.night .g1-pill{background:#f4f3ef;color:#121211}
 #hp5 .g1-pill:hover{transform:translateY(-2px)}
 .g1-pill svg{width:18px;height:18px;display:block}
 #hp5 .g1-tlink{min-height:44px;padding:0 0 1px;font-size:15px;line-height:1.5;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 /* upright screens: photograph under the header, words below it, clear of the product strip */
 @media (orientation:portrait) and (max-width:900px){
  .g1-room{--rh:min(121.5vw,52svh);left:50%;transform:translateX(-50%);height:var(--rh);width:calc(var(--rh) / 1.215);max-width:100%}
- .g1-words{left:0;top:calc(var(--hh,77px) + min(121.5vw,52svh));justify-content:flex-start;padding:16px max(20px,env(safe-area-inset-left,0px)) 84px}
+ .g1-room{--rh:min(121.5vw,56svh)}
+ .g1-words{left:0;top:calc(var(--hh,77px) + min(121.5vw,56svh));justify-content:flex-start;padding:16px 24px 24px}
  .g1-eyebrow{font-size:11px}
  .g1-words h2{margin-top:6px;font-size:clamp(22px,6.2vw,38px)}
  .g1-words h2 br{display:none}
- .g1-lead{margin-top:8px;font-size:14px;line-height:1.5;max-width:44ch}
+ .g1-lead{margin-top:8px;font-size:16px;line-height:24px;max-width:44ch}
  .g1-acts{margin-top:14px;gap:10px 14px}
  #hp5 .g1-pill{height:44px;padding:0 18px 0 14px;gap:8px;font-size:13px}
  #hp5 .g1-tlink{font-size:14px}
 }
-@media (orientation:portrait) and (max-width:900px) and (max-height:700px){.g1-eyebrow{display:none}.g1-words{padding-top:12px}.g1-lead{font-size:13px}}
+@media (orientation:portrait) and (max-width:900px) and (max-height:700px){.g1-eyebrow{display:none}.g1-words{padding-top:12px}.g1-lead{font-size:15px;line-height:22px}}
 @media (orientation:landscape) and (max-height:520px){
- .g1-words{padding:8px 24px 70px}.g1-words h2{font-size:26px;margin-top:6px}.g1-lead{margin-top:6px;font-size:13px}.g1-acts{margin-top:10px}.g1-eyebrow{display:none}#hp5 .g1-pill{height:44px}
+ .g1-words{padding:8px 24px 70px}.g1-words h2{font-size:26px;margin-top:6px}.g1-lead{margin-top:6px;font-size:15px;line-height:22px}.g1-acts{margin-top:10px}.g1-eyebrow{display:none}#hp5 .g1-pill{height:44px}
 }
 @media (prefers-reduced-motion:reduce){#hp5 *,#g1Dlg *{transition:none!important;animation:none!important}}
 </style>
@@ -1012,17 +1056,18 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
   </div>
  </div>
 </section>
-  <section class="panel" id="hp6" aria-label="The jar and the book"><picture><source media="(orientation: portrait)" srcset="p/img2/casa5_m.jpg"><img src="p/img/house_18.jpg" alt="The Hand Cream jar, its black box and the Mani Tempo Materia booklet" loading="lazy"></picture></section>
+  <section class="panel" id="hp2" aria-label="The jar in the olive trunk"><img src="p/img/house_19.jpg" alt="The Hand Cream jar inside an olive trunk" loading="lazy" style="object-position:55% 45%">
+    <div class="hv-cap"><a class="hv-link" href="#en-hand-cream" data-go="product"><span data-xit="Scopri la Crema mani">Discover the Hand Cream</span><span aria-hidden="true">→</span></a><a class="hv-link quiet" href="#en-zefferino" data-go="zef" data-xit="Leggi la storia">Read the story</a></div></section>
   <footer class="hfoot" id="hfoot" aria-label="Footer">
     <div class="hf-in">
       <div class="hf-brand">
         <p class="hf-logo">Bozzolasco</p>
-        <p class="hf-sub" data-hf="news">Sign up for news from Varigotti: new products, the Face Cream launch and the shop opening.</p>
-        <form class="hf-form" id="hfForm" novalidate><input type="email" id="hfEmail" aria-label="Email" placeholder="Email address" autocomplete="email"><button type="submit" data-hf="sub">Sign up</button></form>
+        <p class="hf-sub" data-hf="news" hidden data-pending>Sign up for news from Varigotti: new products, the Face Cream launch and the shop opening.</p>
+        <form class="hf-form" id="hfForm" novalidate hidden data-pending><input type="email" id="hfEmail" aria-label="Email" placeholder="Email address" autocomplete="email"><button type="submit" data-hf="sub">Sign up</button></form>
         <p class="hf-msg" id="hfMsg" role="status"></p>
       </div>
       <div class="hf-col"><p class="hf-h" data-hf="h1">Customer care</p><a href="#en-contact" data-hf="c1" id="hfContact" data-go="contact">Contact</a><a href="#en-hand-cream" data-hf="c2" id="hfShip" data-go="product" data-ship>Shipping</a><a href="#en-hand-cream" data-hf="c3" id="hfRet" data-go="product" data-ship>Returns</a><span class="hf-t" data-hf="c4" hidden data-pending>FAQ</span></div>
-      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#en" data-hf="b1" id="hfHouse" data-go="house">The House</a><a href="#en-hand-cream" data-hf="b2" id="hfHand" data-go="product">Hand Cream</a><span class="hf-t" data-hf="b3">Face Cream, coming soon</span><a href="#en-zefferino" data-hf="b4" id="hfStory" data-go="zef">Story</a></div>
+      <div class="hf-col"><p class="hf-h">Bozzolasco</p><a href="#en" data-hf="b1" id="hfHouse" data-go="house">The House</a><a href="#en-zefferino" id="hfStory" data-go="zef">Zefferino</a><a href="#en-origins" data-go="origins" data-xit="Le origini">The Origins</a><a href="#en-hand-cream" data-hf="b2" id="hfHand" data-go="product">Hand Cream</a><a href="#en-sea" data-go="sea" data-xit="Il Mare">The Sea</a><a href="#en-stay" data-go="stay" data-xit="Soggiornare">The Stay</a><span class="hf-t" data-hf="b3">Face Cream, coming soon</span></div>
       <div class="hf-col" hidden data-pending><p class="hf-h" data-hf="h3">Legal</p><span class="hf-t" data-hf="l1">Terms and conditions</span><span class="hf-t" data-hf="l2">Privacy policy</span><span class="hf-t" data-hf="l3">Cookie policy</span><span class="hf-t" data-hf="l4">Legal notice</span></div>
     </div>
     <div class="hf-bar"><span>Varigotti, Liguria</span><span hidden data-pending>Instagram</span><span>© 2026 Bozzolasco</span></div>
@@ -1034,6 +1079,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
       <img src="p/img/jar_bowl_sea.jpg" alt="Bozzolasco Hand Cream" loading="eager">
       <div class="over wrap">
         <h1 data-k="title">Hand Cream</h1>
+        <p class="hero-sub" data-xit="Idratazione intensa. Finitura non untuosa.">Intense hydration. A non-greasy finish.</p>
         
       </div>
     </div>
@@ -1045,7 +1091,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 
   <div class="dock at-top" id="dock">
     <div class="dockbar">
-      <span class="dk-offer"><span class="dk-n" data-k="title">Hand Cream</span><span class="dk-s" data-k="offer">50 ml · €38</span></span>
+      <span class="dk-offer"><span class="dk-n" data-k="title">Hand Cream</span><span class="dk-s" data-k="offer">50 ml</span></span>
       <button class="pillbtn" id="add" type="button"><img class="th" src="p/img/thumb_cream.jpg" alt=""><span class="lb-full" data-k="add">Add to cart</span><span class="lb-short" data-k="addShort" aria-hidden="true">Add</span></button>
     </div>
     <span class="sr-only" id="dkLive" role="status" aria-live="polite"></span>
@@ -1128,7 +1174,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 #g4{--ground:var(--paper);--ink:#1c1c1a;font-family:var(--mono);border-top:1px solid var(--line)}
 #g4 em{font-style:normal}
 #g4 h2{font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;font-size:clamp(30px,3.6vw,54px);line-height:1.08;max-width:16ch}
-#g4 p{font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--soft);max-width:36ch}
+#g4 p{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:36ch}
 #g4 .location,#g4 .sub,#g4 .time,#g4 .caption{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
 #g4 .sub{color:var(--soft)}
 #g4 .clock strong{font-family:"Jost",var(--futura);font-weight:300;letter-spacing:0;font-size:clamp(48px,6vw,104px)}
@@ -1139,7 +1185,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 @media(max-width:740px) and (orientation:portrait),(max-width:540px){
  #g4{min-height:0}
  #g4 h2{font-size:clamp(26px,7.4vw,40px);max-width:19ch}
- #g4 p{font-size:14px;line-height:1.5}
+ #g4 p{font-size:16px;line-height:24px}
  #g4 .clock strong{font-size:clamp(32px,10vw,48px)}
  #g4 .location,#g4 .time{font-size:11px}
  #g4 .scene{padding-bottom:96px}
@@ -1398,7 +1444,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 #g5 .chapter,#g5 .status{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--soft)}
 #g5 .status{border-top:1px solid #d9d7d0}
 #g5 .status:before{background:var(--soft)}
-#g5 .detail{font-family:var(--mono);font-size:15px;line-height:1.6;color:var(--soft);max-width:36ch}
+#g5 .detail{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:36ch}
 #g5 .actions button{font-family:var(--mono);font-size:15px}
 #g5 #g5-go{font-weight:400}
 #g5 #g5-again{font-size:14px;color:var(--soft)}
@@ -1407,7 +1453,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media(max-width:740px) and (orientation:portrait),(max-width:560px){
  #g5{min-height:0}
  #g5 h2{font-size:clamp(26px,7.4vw,40px)}
- #g5 .detail{font-size:14px;line-height:1.5}
+ #g5 .detail{font-size:16px;line-height:24px}
  #g5 .panel{padding-bottom:96px}
 }
 </style>
@@ -1440,11 +1486,11 @@ const S=document.getElementById("g5");if(!S)return;
 const en=window.BZL!=="it";
 const frames=en?[
  ['The hand cream','A house <br>in your pocket.','Look just beyond the sailing ship. Can you see the two blue portholes under the stairs?','Step into the drawing','The illustrated house on the Bozzolasco hand cream jar.'],
- ['Varigotti · Liguria','This house is real. <br>Come inside.','The same two portholes, set into the stones of Zefferino’s house. Follow the stairs up to the terrace.','Explore the stay','Two round windows below the stairs at Zefferino’s house.'],
+ ['Varigotti · Liguria','This house is real. <br>Come inside.','The same two portholes, set into the stones of Zefferino’s house.','Explore stays','Two round windows below the stairs at Zefferino’s house.'],
  ['The stay','Wake up <br>in Varigotti.','Two apartments will welcome guests in the family home in La Selva, a hamlet of Varigotti. Links to Airbnb and Booking.com will appear here.','Back to the jar','Two white chairs on the terrace overlooking the sea.']
 ]:[
  ['La crema mani','La casa <br>in tasca.','Guarda oltre il veliero. Li vedi i due oblò azzurri sotto la scala?','Entra nel disegno','La casa illustrata sul vasetto della crema mani Bozzolasco.'],
- ['Varigotti · Liguria','Questa casa esiste. <br>E puoi entrarci.','Ecco i due oblò, incastonati fra le pietre della casa di Zefferino. Sali la scala fino alla terrazza.','Scopri i soggiorni','I due oblò nella parete a mosaico sotto la scala di Zefferino.'],
+ ['Varigotti · Liguria','Questa casa esiste. <br>E puoi entrarci.','Ecco i due oblò, incastonati fra le pietre della casa di Zefferino.','Scopri i soggiorni','I due oblò nella parete a mosaico sotto la scala di Zefferino.'],
  ['Soggiornare','Svegliarsi <br>a Varigotti.','Potrai soggiornare in uno dei due appartamenti della casa di famiglia a La Selva, una frazione di Varigotti. Qui troverai i link ad Airbnb e Booking.com.','Torna al vasetto','Due sedie bianche sulla terrazza affacciata sul mare.']
 ];
 const q=s=>S.querySelector(s),box=q('.scene'),jar=q('#g5-jar'),real=q('#g5-real'),touch=q('#g5-enter'),go=q('#g5-go'),again=q('#g5-again'),panel=q('.panel');
@@ -1552,7 +1598,7 @@ function change(next){
  }
  run(start)
 }
-go.onclick=()=>change((idx+1)%3);again.onclick=()=>change(0);touch.onclick=()=>change(1);
+go.onclick=()=>{if(idx===1){if(window.bzGo)window.bzGo('stay');return}change(1)};again.onclick=()=>change(0);touch.onclick=()=>change(1);
 window.addEventListener('resize',resize);
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(box);
 copy();resize();
@@ -1561,233 +1607,6 @@ let asked=false;
 const load=()=>{if(asked)return;asked=true;['jar','stairs','terrace'].forEach((n,i)=>photos[i].src='p/gest/'+n+'.webp');
  Promise.all(photos.map(im=>im.decode())).then(()=>{ready=true;copy();resize()}).catch(()=>{})};
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'900px 0px'});io.observe(S)}else load();
-})();
-
-
-</script>
-<style>
-/* ===== Gesture 06 · The wake (The Sea). The cream surface is simulated; the boat off Varigotti is a photograph ===== */
-#g6 *{box-sizing:border-box}
-#g6{color:#19394a;background:#f4f3ef;font:400 1rem/1.45 "Segoe UI",sans-serif;--pad:clamp(23px,6.6vw,124px);--ease:cubic-bezier(.27,.71,.24,1)}
-#g6{margin:0}
-#g6{width:100%;height:calc(100svh - var(--hh,77px));min-height:475px;max-height:1000px;position:relative;overflow:hidden;isolation:isolate}
-#g6 button{color:inherit;cursor:pointer;font:inherit;border:0;background:none;padding:0;min-height:44px}
-#g6 button:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
-#g6 button:disabled{cursor:default}
-#g6 .scene,#g6 .sea,#g6 .cream,#g6 .base,#g6 .stroke,#g6 .wash,#g6 .veil,#g6 .touch{position:absolute;inset:0;overflow:hidden}
-#g6 .scene{pointer-events:none}
-#g6 .base,#g6 .stroke{background-size:100% 100%;background-repeat:no-repeat}
-#g6 .base{background-color:#f4f3ef;background-image:url(p/gest/cream_d.webp)}
-#g6 .stroke{background-image:url(p/gest/groove_d.webp);clip-path:inset(0 0 0 100%)}
-@media(max-aspect-ratio:9/10){#g6 .base{background-image:url(p/gest/cream_m.webp)}
-#g6 .stroke{background-image:url(p/gest/groove_m.webp)}}
-#g6 .sea{background:#406581}
-#g6 .sea img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(-60.37%,-37.06%)}
-#g6 .wash{background:linear-gradient(to bottom,#082b4100 38%,#072d4540 52%,#092a40bd 83%,#062232e0);opacity:0}
-#g6 .veil{opacity:0;background:linear-gradient(to bottom,#ffffff11 0%,#ffffff16 22%,#ffffffb9 42%,#c2e6ef33 55%,#ffffff00 76%);transform-origin:26.5% 40.7%}
-#g6 .kicker{margin:0;font:400 clamp(11px,1vw,14px)/1.45 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
-#g6 h2,#g6 h3{font:400 clamp(48px,6.9vw,108px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:14px 0 0;text-wrap:pretty}
-#g6 em{font-weight:400}
-#g6 .intro{pointer-events:none;position:absolute;top:10.4%;left:var(--pad);right:var(--pad)}
-#g6 .touch{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-tap-highlight-color:transparent;width:100%;height:100%;overflow:visible}
-#g6 .touch:focus-visible{outline:none}
-#g6 .touch:focus-visible .orb{outline:2px solid #124864;outline-offset:6px}
-#g6 .orb{position:absolute;left:81%;top:var(--oy,51%);height:clamp(54px,5.6vw,80px);aspect-ratio:1;border:1px solid #12374aab;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:#faf9f07d;transition:background .3s,color .3s}
-#g6 .orb svg{width:47%;display:block}
-#g6 .orb:before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid #12384a2a}
-#g6 .orb:hover{background:#12384a;color:#fff}
-#g6 .trail{position:absolute;width:56%;left:26.5%;top:40.7%;border-top:1px dashed #19394a61;transform-origin:left center;transform:rotate(var(--theta,7deg))}
-#g6 .trail:before{content:'';position:absolute;left:-4px;top:-4px;width:7px;height:7px;border-radius:100%;background:#19394a}
-#g6 .hint{position:absolute;left:var(--pad);right:var(--pad);bottom:14%;font-size:clamp(1.05rem,1.52vw,1.33rem);text-align:left;text-wrap:balance}
-#g6 .jump{position:absolute;bottom:calc(14% - 55px);left:var(--pad);text-align:left;text-decoration:underline;text-underline-offset:.36em;font-size:.98rem}
-#g6 .panel{color:#fffdf6;position:absolute;bottom:7.6%;left:var(--pad);right:var(--pad);opacity:0;pointer-events:none;visibility:hidden;display:flex;align-items:end;justify-content:space-between;gap:22px}
-#g6 .panel h3{font-size:clamp(42px,5vw,85px);letter-spacing:-.045em;margin-top:12px}
-#g6 .panel .desc{font-size:clamp(16px,1.4vw,20px);line-height:1.47;max-width:51ch;margin:18px 0 0;text-wrap:pretty}
-#g6 .pending{display:flex;align-items:center;gap:10px;font-size:.89rem;margin-top:15px;opacity:.93}
-#g6 .pending:before{content:'';width:7px;height:7px;display:inline-block;border:1px solid currentColor;border-radius:50%}
-#g6 .replay{display:inline-flex;flex-shrink:0;gap:10px;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid #ffffffac;border-radius:60px;font-size:.97rem}
-#g6 .replay svg{width:20px}
-#g6 .replay:hover{background:#fffdf6;color:#19394a}
-#g6 .resting{transition:opacity .28s}
-#g6.playing .resting,#g6.showing .resting{opacity:0;pointer-events:none}
-#g6.showing .panel{pointer-events:auto}
-#g6.showing .touch{visibility:hidden}
-#g6 .panel :focus:not(:focus-visible){outline:none}
-@media(max-width:740px){#g6 .intro{top:12%}
-#g6 .panel{display:block;bottom:5.2%}
-#g6 .replay{margin-top:19px;min-height:45px;padding:8px 17px}
-#g6 .panel .desc{font-size:1rem;margin-top:12px;line-height:1.42;max-width:41ch}
-#g6 .pending{font-size:.84rem;margin-top:14px}
-#g6 .panel h3{font-size:clamp(34px,10.8vw,56px)}
-#g6 .wash{background:linear-gradient(to bottom,#0a2e3e00 22%,#082b414d 38%,#032438ca 57%,#021c2fea)}
-#g6 h2{font-size:clamp(49px,12.4vw,76px)}
-#g6 .hint{bottom:15%;font-size:1.05rem}
-#g6 .jump{bottom:calc(15% - 56px)}
-#g6 .trail{width:53%}}
-@media(max-height:610px) and (orientation:portrait){#g6 .panel{bottom:4%}
-#g6 .panel h3{font-size:2rem;margin-top:6px}
-#g6 .panel .desc{margin-top:9px;font-size:.94rem}
-#g6 .replay{margin-top:10px}
-#g6 .pending{margin-top:9px}}
-@media(max-height:508px) and (orientation:landscape){#g6{min-height:300px}
-#g6 .intro{top:6%}
-#g6 h2{font-size:clamp(32px,10vh,52px);margin-top:5px}
-#g6 .orb{height:44px}
-#g6 .hint{bottom:17%;font-size:1rem}
-#g6 .jump{bottom:1.8%;font-size:.91rem}
-#g6 .panel{display:flex;bottom:5%;gap:12px}
-#g6 .panel h3{font-size:clamp(27px,7.7vh,38px);margin-top:6px}
-#g6 .panel .desc{margin-top:7px;font-size:.91rem;line-height:1.38}
-#g6 .kicker{font-size:.7rem}
-#g6 .pending{margin-top:7px;font-size:.8rem}
-#g6 .replay{margin:0;padding:8px 12px;font-size:.85rem}
-#g6 .wash{background:linear-gradient(to bottom,#082b4100 16%,#082b4155 32%,#062236b3 52%,#021b2fee)}}
-@media(prefers-reduced-motion:reduce){#g6 *{transition:none!important}}
-/* site type and colours */
-#g6{font-family:var(--mono);color:#19394a;background:var(--paper);--pad:clamp(20px,6.6vw,124px)}
-#g6 em{font-style:normal}
-#g6 h2,#g6 h3{font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;line-height:1.06}
-#g6 h2{font-size:clamp(38px,5.6vw,88px)}
-#g6 .panel h3{font-size:clamp(32px,4.2vw,68px)}
-#g6 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
-#g6 .hint{font-family:var(--mono);font-size:15px;line-height:1.6;max-width:34ch}
-#g6 .jump{font-family:var(--mono);font-size:15px;text-decoration-thickness:1px}
-#g6 .panel .desc{font-family:var(--mono);font-size:15px;line-height:1.6;max-width:46ch}
-#g6 .pending{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-#g6 .replay{font-family:var(--mono);font-size:14px}
-#g6 .touch{font-family:var(--mono)}
-@media(max-width:740px){
- #g6 h2{font-size:clamp(34px,10vw,56px)}
- #g6 .panel h3{font-size:clamp(28px,8.4vw,44px)}
- #g6 .panel .desc,#g6 .hint{font-size:14px;line-height:1.5}
- #g6 .panel{bottom:calc(5.2% + 64px)}
- #g6 .hint{bottom:calc(15% + 56px)}
- #g6 .jump{bottom:calc(15% - 0px)}
-}
-</style>
-<section class="gx" id="g6" aria-label="The wake">
- <div class="scene" aria-hidden="true">
-   <div class="sea"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></div>
-   <div class="cream"><div class="base"></div><div class="stroke"></div></div>
-   <div class="veil"></div><div class="wash"></div>
- </div>
- <div class="intro resting"><p class="kicker" data-text="label"></p><h2></h2></div>
- <button type="button" class="touch resting"><span class="trail"></span><span class="orb"><svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 12H3m10-10L3 12l10 10"/></svg></span><span class="hint" data-text="hint"></span></button>
- <button type="button" class="jump resting" data-text="shortcut"></button>
- <section class="panel" aria-hidden="true">
-   <div><p class="kicker" data-text="route"></p><h3 tabindex="-1"></h3><p class="desc" data-text="desc"></p><div class="pending" data-text="pending"></div></div>
-   <button type="button" class="replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4v6h6"/></svg><span data-text="replay"></span></button>
- </section>
-</section>
-<script>
-/* Gesture 06 */
-
-(()=>{
- 'use strict';
- const S=document.getElementById('g6');if(!S)return;
- const en=window.BZL!=='it';
- const words=en?{
-  label:'Bozzolasco   /   The sea',title:'Leave a trace.',hint:'Swipe left across the cream or tap the arrow.',shortcut:'Our commitment',route:'Varigotti to Lampedusa',headline:'The same sea.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Play again',action:'Swipe the cream to reveal the sea'
- }:{
-  label:'Bozzolasco   /   Il mare',title:'Lascia una scia.',hint:'Scorri verso sinistra sulla crema o tocca la freccia.',shortcut:'Il nostro impegno',route:'Da Varigotti a Lampedusa',headline:'Lo stesso mare.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
- };
- const $=s=>S.querySelector(s),stage=S,hit=$('.touch'),jump=$('.jump'),again=$('.replay'),panel=$('.panel'),stroke=$('.stroke'),cream=$('.cream'),ship=$('.sea img'),veil=$('.veil'),wash=$('.wash'),orb=$('.orb'),heading=$('.panel h3');
- $('.intro h2').innerHTML=words.title;heading.innerHTML=words.headline;
- S.querySelectorAll('[data-text]').forEach(x=>x.textContent=words[x.dataset.text]);
- hit.setAttribute('aria-label',words.action);
- const rm=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-aspect-ratio:9/10)');
- const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),sub=(t,a,b)=>ease((t-a)/(b-a));
- let state='ready',hold=null,frame=0,last=0,ratio=1,slope=.192,zoom=2,endZoom=1.5,boat=.40,mark=.265;
- function syncSize(){
-  ratio=stage.clientWidth/stage.clientHeight;
-  slope=.128*(mobile.matches?930/1420:1560/1040);
-  zoom=Math.max(2.33,1.70/ratio);
-  endZoom=Math.max(1.09,1.74/ratio);
-  boat=Math.max(.31,1.012-endZoom*.394);
-  mark=.265;
-  stage.style.setProperty('--oy',(100*(.407+(.81-mark)*slope))+'%');
-  stage.style.setProperty('--theta',(Math.atan(slope/ratio)*180/Math.PI)+'deg');
-  orb.style.transform='translate(-50%,-50%) rotate('+Math.atan(slope/ratio)+'rad)';
-  paint(last)
- }
- function groove(p){
-  if(p<=0){stroke.style.clipPath='inset(0 0 0 100%)';return}
-  if(p>=1){stroke.style.clipPath='none';return}
-  const x=1.10-p*.835, y=.407+(x-mark)*slope, rx=(mobile.matches?.10:.055)*(1.55-p*.74),ry=rx*(mobile.matches?930/1420:1.5);
-  const pts=['120% -25%','120% 125%',(x+.035)*100+'% 125%'];
-  for(let j=0;j<=24;j++){
-    const a=Math.PI*j/24;
-    pts.push((x-rx*Math.sin(a)+.03*Math.cos(a))*100+'% '+(y+ry*Math.cos(a))*100+'%');
-  }
-  pts.push((x-.03)*100+'% -25%');stroke.style.clipPath='polygon('+pts.join(',')+')';
- }
- function paint(t){
-  last=t;
-  const p=t<=820?sub(t,0,820):1, fade=sub(t,1010,2020), pull=sub(t,1540,3060),words=sub(t,2120,3020);
-  groove(p);
-  cream.style.opacity=1-fade;
-  veil.style.opacity=.38*Math.sin(fade*Math.PI);
-  veil.style.transform='rotate('+Math.atan(slope/ratio)+'rad) scale(1.6,'+(.35+fade)+')';
-  ship.style.setProperty('--zoom',((zoom+(endZoom-zoom)*pull)*100)+'%');
-  ship.style.setProperty('--ship',((mark+(boat-mark)*pull)*100)+'%');
-  const endTop=ratio<.87?.287:ratio>1.92?.282:.319;
-  ship.style.top=((.407+(endTop-.407)*pull)*100)+'%';
-  wash.style.opacity=sub(t,1800,2750);
-  panel.style.visibility=words>0?'visible':'hidden';
-  panel.style.opacity=words;
-  panel.style.transform='translateY('+((1-words)*14)+'px)';
- }
- function mode(next){
-   state=next;
-   stage.classList.toggle('showing',next==='showing');stage.classList.toggle('playing',next!=='ready'&&next!=='showing');
-   const done=next==='showing';
-   hit.disabled=jump.disabled=done;
-   again.disabled=!done;
-   panel.setAttribute('aria-hidden',String(!done));
-   $('.intro').setAttribute('aria-hidden',String(done));
- }
- function finish(focus=false){
-  hold=null;cancelAnimationFrame(frame);paint(3100);mode('showing');
-  if(focus)heading.focus({preventScroll:true});
- }
- function play(focus=false){
-   if(state==='showing'||state==='playing')return;
-   if(rm.matches){finish(focus);return}
-   hold=null;mode('playing');const from=last,start=performance.now();
-   function step(now){
-    const t=from+Math.max(0,now-start);
-    if(t>=3100||rm.matches)return finish(focus);
-    paint(t);frame=requestAnimationFrame(step);
-   }
-   frame=requestAnimationFrame(step)
- }
- function reset(focus){
-  cancelAnimationFrame(frame);hold=null;mode('ready');paint(0);
-  if(focus)hit.focus({preventScroll:true});
- }
- hit.addEventListener('pointerdown',e=>{
-   if(state!=='ready'||!e.isPrimary||e.button!==0)return;
-   hold={id:e.pointerId,x:e.clientX,y:e.clientY};hit.setPointerCapture(e.pointerId)
- });
- hit.addEventListener('pointermove',e=>{
-   if(!hold||e.pointerId!==hold.id||rm.matches)return;
-   const move=hold.x-e.clientX;
-   if(state==='ready'&&(move<5||move<Math.abs(e.clientY-hold.y)))return;
-   if(state==='ready')mode('drag');
-   const pct=clamp(move/(stage.clientWidth*.55)),pos=.14+pct*.86;
-   let lo=0,hi=1;
-   for(let j=0;j<9;j++){let q=(lo+hi)/2;if(ease(q)<pos)lo=q;else hi=q}
-   paint(820*(lo+hi)/2);
- });
- hit.addEventListener('pointerup',e=>{if(hold&&e.pointerId===hold.id)play()});
- hit.addEventListener('pointercancel',e=>{if(hold&&e.pointerId===hold.id)reset(false)});
- hit.onclick=e=>play(e.detail===0);
- jump.onclick=e=>finish(e.detail===0);
- again.onclick=e=>reset(e.detail===0);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&(state==='playing'||state==='drag'))finish(true)});
- window.addEventListener('resize',syncSize,{passive:true});
- if('ResizeObserver'in window)new ResizeObserver(syncSize).observe(stage);
- mode('ready');syncSize()
 })();
 
 
@@ -1881,168 +1700,96 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 </div>
 
 <style>
-/* ===== Gesture 02 · Thirty years in one gesture (Zefferino, the construction story) ===== */
-#g2{--edge:clamp(20px,4.5vw,86px);background:var(--paper);color:var(--ink);font-family:var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* ===== Thirty years (Zefferino, the building work). Two photographs in separate frames: they were taken from different angles ===== */
+#g2{--edge:clamp(20px,4.5vw,86px);--a:65;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,5vh,56px) 0 0}
 #g2 button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
 #g2 button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-#zef #g2 p{margin:12px 0 0}
-#g2 figure{margin:0;display:flex;flex-direction:column}
-#g2 .scene{--seam:65%;--r:27px;position:relative;isolation:isolate;overflow:hidden;flex:1 0 auto;height:calc(100svh - var(--hh,77px) - 168px);min-height:260px;max-height:min(113vw,1030px);background:#5b574c;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-#g2 .layer,#g2 .scene img,#g2 .rail,#g2 .scene input{position:absolute;inset:0;width:100%;height:100%;display:block}
-#g2 .scene img{object-fit:cover;pointer-events:none;filter:grayscale(calc(1 - var(--k,0))) brightness(calc(.9 + .1 * var(--k,0)))}
-#g2 .then{clip-path:inset(0 calc(100% - var(--seam)) 0 0)}
-#g2 .then img{object-position:58% 17%}
-#g2 .now img{object-position:72% 48%}
-#g2 .band{position:absolute;inset:0 0 auto 0;height:clamp(86px,16vh,160px);pointer-events:none;background:linear-gradient(to bottom,rgba(10,14,15,.62) 0%,rgba(10,14,15,.34) 40%,rgba(10,14,15,0) 100%)}
-#g2 .g2-labels{position:absolute;inset:0;pointer-events:none;color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-#g2 .g2-labels span{position:absolute;top:clamp(18px,4vh,44px);transition:opacity .15s}
-#g2 .g2-labels span:first-child{left:var(--edge)}
-#g2 .g2-labels span:last-child{right:var(--edge)}
-#g2 .rail{pointer-events:none}
-#g2 .rail::before{content:"";position:absolute;left:var(--seam);top:0;height:100%;width:2px;transform:translateX(-1px);background:#f4f3ef}
-#g2 .end .rail::before{opacity:0}
-#g2 .thumb{position:absolute;left:clamp(calc(var(--r) + 7px),var(--seam),calc(100% - var(--r) - 7px));top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:#f4f3ef;color:#1c1c1a;box-shadow:0 2px 12px rgba(20,14,6,.28);transition:background .22s,color .22s}
-#g2 .thumb svg{display:block;width:60%;height:60%}
-#g2 .years{position:absolute;left:clamp(78px,var(--seam),calc(100% - 78px));top:calc(50% + var(--r) + 12px);transform:translateX(-50%);padding:5px 11px;border-radius:999px;background:rgba(18,18,17,.82);color:#f4f3ef;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-#g2 .scene input{z-index:3;opacity:0;margin:0;padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
-#g2 .scene input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1px;height:1px}
-#g2 .scene input::-moz-range-thumb{width:1px;height:1px;border:0}
-#g2 .scene input:focus-visible~.rail .thumb{outline:2px solid #fff;outline-offset:4px;box-shadow:0 0 0 5px #1c1c1a}
-#g2 .scene.dragging .thumb{background:#121211;color:#f4f3ef}
-#g2 figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px 40px;padding:clamp(20px,4vh,44px) var(--edge);flex:0 0 auto}
-#zef #g2 h2{text-transform:none;margin:0;font-family:"Jost",var(--futura);font-weight:400;font-size:clamp(28px,3.4vw,52px);line-height:1.1;letter-spacing:.005em;text-wrap:balance}
-#zef #g2 #g2Caption{margin:12px 0 0;max-width:60ch;font-size:15px;line-height:1.55;color:var(--dim);text-wrap:pretty}
-#g2 .go{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 0 3px;font-size:15px;line-height:1.5;white-space:nowrap;border-bottom:1px solid currentColor;flex:0 0 auto}
-#g2 .go svg{width:26px;height:16px;display:block}
-#g2 .go .rev{display:none}
-#g2 .go.back .fwd{display:none}
-#g2 .go.back .rev{display:block}
-@media (max-width:850px) and (orientation:portrait),(max-width:640px) and (min-height:501px){#g2{--edge:max(20px,env(safe-area-inset-left,0px))}
-#g2 .scene{--r:24px;height:calc(100svh - var(--hh,77px) - 236px);max-height:142vw;min-height:240px;flex-shrink:1}
-#g2 figcaption{flex-direction:column;align-items:flex-start;gap:14px;padding:20px var(--edge) 26px}
-#zef #g2 h2{text-transform:none;font-size:clamp(26px,7.4vw,40px)}
-#zef #g2 #g2Caption{font-size:14px;margin-top:10px;min-height:3.1em}
-#g2 .now img{object-position:81% 50%}
-#g2 .then img{object-position:62% 25%}}
-@media (max-height:590px) and (orientation:landscape){#g2 .scene{height:calc(100svh - var(--hh,77px) - 92px);min-height:180px;--r:22px;flex-shrink:1}
-#g2 figcaption{padding:12px var(--edge);gap:20px}
-#zef #g2 h2{text-transform:none;font-size:clamp(20px,3.4vw,30px)}
-#zef #g2 #g2Caption{font-size:13px;margin-top:4px;line-height:1.4}
-#g2 .g2-labels span{top:12px}
-#g2 .then img{object-position:58% 15%}}
+#g2 .g2-pair{position:relative;display:flex;gap:14px;height:min(calc(100svh - var(--hh,77px) - 230px),760px);min-height:300px;padding:0 var(--edge);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#g2 figure{position:relative;margin:0;min-width:0;overflow:hidden;background:#5b574c}
+#g2 .g2-then{flex:0 0 calc((100% - 14px) * var(--a) / 100)}
+#g2 .g2-now{flex:1 1 0}
+#g2 figure img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+#g2 .g2-then img{object-position:58% 20%}
+#g2 .g2-now img{object-position:72% 48%}
+#g2 figure::after{content:"";position:absolute;inset:0 0 auto 0;height:96px;pointer-events:none;background:linear-gradient(to bottom,rgba(10,14,15,.55),rgba(10,14,15,0))}
+#g2 figcaption{position:absolute;z-index:1;left:16px;top:14px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;color:#fff;font:400 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#g2 .g2-handle{position:absolute;z-index:3;top:50%;left:calc(var(--edge) + (100% - 2 * var(--edge) - 14px) * var(--a) / 100 + 7px);width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:#f4f3ef;color:#1c1c1a;box-shadow:0 2px 12px rgba(20,14,6,.28);pointer-events:none;transition:background .22s,color .22s}
+#g2 .g2-handle svg{display:block;width:60%;height:60%}
+#g2 .dragging .g2-handle{background:#121211;color:#f4f3ef}
+#g2 input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;background:none;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+#g2 input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1px;height:1px}
+#g2 input::-moz-range-thumb{width:1px;height:1px;border:0}
+#g2 input:focus-visible~.g2-handle{outline:2px solid #1c1c1a;outline-offset:4px}
+#g2 .g2-cap{display:flex;align-items:center;justify-content:space-between;gap:14px 40px;padding:clamp(20px,4vh,40px) var(--edge) clamp(28px,5vh,56px)}
+#zef #g2 h2{margin:0;font-family:"Jost",var(--futura);font-weight:400;text-transform:none;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:.005em;text-wrap:balance}
+#zef #g2 .g2-note{margin:12px 0 0;max-width:60ch;font:400 17px/28px "Jost",var(--futura);color:var(--soft);text-wrap:pretty}
+#g2 .g2-go{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 0 3px;font:400 15px/1.5 var(--mono);white-space:nowrap;border-bottom:1px solid currentColor;flex:0 0 auto}
+#g2 .g2-go svg{width:26px;height:16px;display:block}
+#g2 .g2-go .rev{display:none}#g2 .g2-go.back .fwd{display:none}#g2 .g2-go.back .rev{display:block}
+@media (max-width:800px){
+ #g2{--edge:24px}
+ #g2 .g2-pair{gap:8px;height:min(calc(100svh - var(--hh,65px) - 260px),118vw);min-height:260px}
+ #g2 .g2-then{flex-basis:calc((100% - 8px) * var(--a) / 100)}
+ #g2 .g2-handle{left:calc(var(--edge) + (100% - 2 * var(--edge) - 8px) * var(--a) / 100 + 4px);width:44px;height:44px}
+ #g2 figcaption{left:10px;top:10px;font-size:10.5px;letter-spacing:.06em}
+ #g2 .g2-cap{flex-direction:column;align-items:flex-start;gap:14px}
+ #zef #g2 h2{font-size:32px;line-height:35px}
+ #g2 .g2-then img{object-position:62% 25%}
+ #g2 .g2-now img{object-position:81% 50%}
+}
+@media (max-width:330px){#g2{--edge:16px}}
+@media (prefers-reduced-motion:reduce){#g2 *{transition:none!important}}
 </style>
 <section class="gx" id="g2" aria-labelledby="g2Title">
-<figure>
- <div class="scene" id="g2Scene">
-  <div class="layer now"><img id="g2ImgNow" draggable="false" alt="" src="p/gest/now.webp" loading="lazy" width="1780" height="1187"></div>
-  <div class="layer then"><img id="g2ImgThen" draggable="false" alt="" src="p/gest/then.webp" loading="lazy" width="1780" height="1169"></div>
-  <div class="band"></div>
-  <div class="g2-labels" aria-hidden="true"><span id="g2LThen"></span><span id="g2LNow"></span></div>
-  <input type="range" id="g2Slider" min="0" max="100" step="1" value="65" aria-describedby="g2Caption">
-  <div class="rail" aria-hidden="true">
-   <div class="thumb"><svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8.5 6 15l6.5 6.5m11-13L30 15l-6.5 6.5"/></svg></div>
-   <div class="years" id="g2Years"></div>
-  </div>
+ <div class="g2-pair" id="g2Pair">
+  <figure class="g2-then"><img id="g2ImgThen" draggable="false" alt="" src="p/gest/then.webp" width="1780" height="1169" loading="lazy"><figcaption id="g2LThen"></figcaption></figure>
+  <figure class="g2-now"><img id="g2ImgNow" draggable="false" alt="" src="p/gest/now.webp" width="1780" height="1187" loading="lazy"><figcaption id="g2LNow"></figcaption></figure>
+  <input type="range" id="g2Slider" min="24" max="76" step="1" value="65" aria-describedby="g2Caption">
+  <div class="g2-handle" aria-hidden="true"><svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8.5 6 15l6.5 6.5m11-13L30 15l-6.5 6.5"/></svg></div>
  </div>
- <figcaption>
-  <div><h2 id="g2Title"></h2><p id="g2Caption" aria-live="polite"></p></div>
-  <button type="button" class="go" id="g2Go"><span id="g2GoT"></span><svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fwd" d="M28 9H1m8-7L1 9l8 7"/><path class="rev" d="M1 9h27m-8-7 8 7-8 7"/></svg></button>
- </figcaption>
-</figure>
+ <div class="g2-cap">
+  <div><h2 id="g2Title"></h2><p class="g2-note" id="g2Caption" aria-live="polite"></p></div>
+  <button type="button" class="g2-go" id="g2Go"><span id="g2GoT"></span><svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fwd" d="M1 9h27m-8-7 8 7-8 7"/><path class="rev" d="M28 9H1m8-7L1 9l8 7"/></svg></button>
+ </div>
 </section>
 <script>
-/* Gesture 02 */
+/* Thirty years: drag the handle, or let the link widen the view of today over 1.8 seconds */
 (()=>{
- const $=id=>document.getElementById('g2'+id[0].toUpperCase()+id.slice(1));if(!$('scene'))return;
- /* ---------- words, Italian and English kept separately ---------- */
- const T={
-  it:{title:'Trent’anni in un gesto.',history:'Il cantiere',today:'Oggi',drag:'Sposta la linea per confrontare le due fotografie',
+ const $=id=>document.getElementById('g2'+id);const S=document.getElementById('g2');if(!S)return;
+ const it=window.BZL==='it';
+ const t=it?{title:'Trent’anni in un gesto.',then:'Il cantiere',now:'Oggi',drag:'Sposta la maniglia per allargare una delle due fotografie',
    first:'Zefferino in camicia a quadri, al lavoro sul muro della casa di Varigotti.',last:'Il portico finito. Guarda le pietre verdi e ocra degli archi.',
-   middle:'Sposta la linea tra Zefferino al lavoro e il portico di oggi.',
-   old:'Zefferino di spalle, al lavoro sul muro di pietre.',current:'Il portico della casa di Varigotti, con gli ulivi oltre gli archi.',
-   action:'Scopri il portico',back:'Rivedi Zefferino',oldValue:'archivio',nowValue:'oggi',
-   years:n=>n===0?'Il cantiere':n===30?'Trent’anni dopo':n===1?'1 anno':n+' anni',doc:'Bozzolasco · Trent’anni in un gesto'},
-  en:{title:'Thirty years in one gesture.',history:'The build',today:'Today',drag:'Slide to compare the two photographs',
+   old:'Zefferino di spalle, al lavoro sul muro di pietre.',cur:'Il portico della casa di Varigotti, con gli ulivi oltre gli archi.',
+   action:'Scopri il portico',back:'Rivedi Zefferino',vt:(a)=>'Il cantiere '+a+'%, oggi '+(100-a)+'%'}
+  :{title:'Thirty years in one gesture.',then:'The building site',now:'Today',drag:'Move the handle to widen one of the two photographs',
    first:'Zefferino in his checked shirt, working on the stone wall in Varigotti.',last:'The finished portico. Look at the green and ochre stones in the arches.',
-   middle:'Slide between Zefferino at work and the portico as it stands today.',
-   old:'Zefferino placing stones in the wall with his back to the camera.',current:'The stone portico of the house in Varigotti, with olive trees beyond the arches.',
-   action:'Reveal the portico',back:'Back to Zefferino',oldValue:'archive',nowValue:'today',
-   years:n=>n===0?'The build':n===30?'Thirty years on':n===1?'1 year':n+' years',doc:'Bozzolasco · Thirty years in one gesture'}
- };
- const lang=window.BZL==='it'?'it':'en';
-
- const frame=$('scene'),slider=$('slider'),note=$('caption'),button=$('go'),start=$('lThen'),finish=$('lNow'),years=$('years');
+   old:'Zefferino placing stones in the wall with his back to the camera.',cur:'The stone portico of the house in Varigotti, with olive trees beyond the arches.',
+   action:'Reveal the portico',back:'Back to Zefferino',vt:(a)=>'The building site '+a+'%, today '+(100-a)+'%'};
+ const MIN=24,MAX=76,pair=$('Pair'),slider=$('Slider'),note=$('Caption'),btn=$('Go');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let pos=65,motion=0,aim=null,pointer=null,offset=0,leftMin=150,rightMin=130,wide=1;
-
- function update(v){
-  const t=T[lang];
-  pos=Math.max(0,Math.min(100,v));
-  const n=Math.round(pos),full=pos<.08||pos>99.92;
-  frame.style.setProperty('--seam',pos+'%');
-  frame.style.setProperty('--k',Math.pow((100-pos)/100,.75).toFixed(3));   // colour comes in as the years pass
-  frame.classList.toggle('end',full);
-  if(+slider.value!==n)slider.value=n;
-  const yr=Math.round((100-pos)*.3);                         // archive in full = 0, portico in full = 30
-  slider.setAttribute('aria-valuetext',n+'% '+t.oldValue+', '+(100-n)+'% '+t.nowValue);
-  const y=t.years(yr);if(years.textContent!==y)years.textContent=y;
-  start.style.opacity=pos*wide/100>leftMin?'1':'0';
-  finish.style.opacity=(100-pos)*wide/100>rightMin?'1':'0';
-  const caption=pos<.08?t.last:pos>99.92?t.first:t.middle;
-  if(note.textContent!==caption)note.textContent=caption;
-  const reverse=aim===null?pos<18:aim===0;
-  const lab=reverse?t.back:t.action;
-  if($('goT').textContent!==lab){$('goT').textContent=lab;button.classList.toggle('back',reverse)}
+ let a=65,raf=0,aim=null,pid=null;
+ $('Title').textContent=t.title;$('LThen').textContent=t.then;$('LNow').textContent=t.now;$('ImgThen').alt=t.old;$('ImgNow').alt=t.cur;slider.setAttribute('aria-label',t.drag);
+ function set(v){
+  a=Math.max(MIN,Math.min(MAX,v));S.style.setProperty('--a',a.toFixed(2));
+  const n=Math.round(a);if(+slider.value!==n)slider.value=n;slider.setAttribute('aria-valuetext',t.vt(n));
+  const today=(aim===null?a:aim)<50;const cap=today?t.last:t.first;if(note.textContent!==cap)note.textContent=cap;
+  const lab=today?t.back:t.action;if($('GoT').textContent!==lab){$('GoT').textContent=lab;btn.classList.toggle('back',today)}
  }
- function words(){
-  const t=T[lang];$('title').textContent=t.title;
-  $('imgThen').alt=t.old;$('imgNow').alt=t.current;
-  start.textContent=t.history;finish.textContent=t.today;slider.setAttribute('aria-label',t.drag);
-  resize();
- }
- function resize(){
-  wide=frame.clientWidth;
-  const pad=parseFloat(getComputedStyle(start).left)||20;
-  leftMin=start.offsetWidth+pad+12;rightMin=finish.offsetWidth+pad+12;
-  update(pos);
- }
- function stop(){if(motion)cancelAnimationFrame(motion);motion=0;aim=null}
- /* the link sweeps the line: 2.2 s from one edge to the other, about 1.73 s from the opening position */
+ function stop(){if(raf)cancelAnimationFrame(raf);raf=0;aim=null}
  function glide(to){
-  stop();
-  if(reduce.matches){update(to);return}
-  const from=pos,began=performance.now(),duration=850+1350*Math.abs(to-pos)/100;
-  aim=to;
-  const tick=now=>{
-   const k=Math.max(0,Math.min(1,(now-began)/duration));
-   if(k>=1){stop();update(to);return}
-   update(from+(to-from)*(.5-.5*Math.cos(Math.PI*k)));
-   motion=requestAnimationFrame(tick);
-  };
-  motion=requestAnimationFrame(tick);
+  stop();if(reduce.matches){set(to);return}
+  const from=a,t0=performance.now(),D=1800;aim=to;
+  const tick=now=>{const k=Math.min(1,(now-t0)/D);if(k>=1){stop();set(to);return}set(from+(to-from)*(.5-.5*Math.cos(Math.PI*k)));raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
  }
- button.addEventListener('click',()=>glide((aim===null?pos:aim)<18?100:0));
- slider.addEventListener('keydown',()=>{stop();update(+slider.value)});
- slider.addEventListener('input',()=>{if(pointer===null){stop();update(+slider.value)}});
- const local=e=>e.clientX-frame.getBoundingClientRect().left;
- slider.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary)return;
-  stop();e.preventDefault();pointer=e.pointerId;slider.focus({preventScroll:true});
-  try{slider.setPointerCapture(pointer)}catch(_){}
-  frame.classList.add('dragging');
-  const x=local(e),th=frame.querySelector('.thumb').getBoundingClientRect(),near=Math.abs(e.clientX-(th.left+th.width/2))<th.width*.63;
-  offset=near&&pos>0&&pos<100?x-pos*wide/100:0;
-  if(!near)update(100*x/wide);
- });
- slider.addEventListener('pointermove',e=>{if(pointer===e.pointerId)update((local(e)-offset)*100/wide)});
- function end(e){
-  if(pointer!==e.pointerId)return;
-  pointer=null;frame.classList.remove('dragging');
-  if(pos<5)update(0);else if(pos>95)update(100);else update(pos);
- }
- for(const type of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(type,end);
- words();
- if('ResizeObserver'in window)new ResizeObserver(resize).observe(frame);else addEventListener('resize',resize);
+ btn.addEventListener('click',()=>glide((aim===null?a:aim)<50?65:30));
+ slider.addEventListener('input',()=>{if(pid===null){stop();set(+slider.value)}});
+ const at=e=>{const r=pair.getBoundingClientRect(),cs=getComputedStyle(pair),pl=parseFloat(cs.paddingLeft),w=r.width-2*pl;return 100*(e.clientX-r.left-pl)/w};
+ slider.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;stop();e.preventDefault();pid=e.pointerId;slider.focus({preventScroll:true});try{slider.setPointerCapture(pid)}catch(_){}pair.classList.add('dragging');set(at(e))});
+ slider.addEventListener('pointermove',e=>{if(pid===e.pointerId)set(at(e))});
+ const end=e=>{if(pid!==e.pointerId)return;pid=null;pair.classList.remove('dragging')};
+ for(const k of ['pointerup','pointercancel','lostpointercapture'])slider.addEventListener(k,end);
+ set(65);
 })();
 </script>
 <div class="fend">
@@ -2052,8 +1799,14 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     <p data-it="Per prendersi cura delle mani con cui costruiva la casa di Varigotti, Zefferino usava l’olio d’oliva. Quel gesto quotidiano ha ispirato la nostra prima crema per le mani.">Zefferino used olive oil to care for the hands that built his home in Varigotti. That everyday ritual inspired our first hand cream.</p>
     <a class="zlink" id="zToCream" href="#en-hand-cream" data-go="product" data-it="Scopri la Crema mani">Discover the Hand Cream</a>
   </div>
+  <a class="fch" id="fNext" href="#en-origins" data-go="origins"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span><span class="fch-s" data-it="Leggi il capitolo">Read the chapter</span></a>
+</div>
+</section>
+
+<section id="origins" aria-labelledby="og-title">
 <style>
-/* ===== Gesture 03 · The last stone (Zefferino, after the closing lines, before Chapter II) ===== */
+
+/* ===== The Last Stone opens Chapter II, The Origins of Bozzolasco ===== */
 .bz-o{--ochre:#83501f;--pitch:#22211f;--round:clamp(170px,min(60vw,38svh),344px);--glide:cubic-bezier(.27,.75,.22,1);box-sizing:border-box;position:relative;background:#f4f3ef;color:var(--pitch);font:400 1.07rem/1.53 var(--face,"Century Gothic","Segoe UI",sans-serif);text-align:center;isolation:isolate;padding:clamp(24px,6svh,78px) clamp(18px,5vw,84px) 0}
 .bz-o *{box-sizing:border-box}
 .bz-o[hidden],.bz-o [hidden]{display:none!important}
@@ -2096,25 +1849,37 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 .bz-o[data-state="photo"] .bz-wheel{transform:scale(.88)}
 .bz-o .bz-window{transition:opacity .32s ease}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.bz-o[data-state="ready"]:has(:is(.bz-touch,.bz-place):hover) .bz-chip{transform:translate(49px,-84px) rotate(5deg)}.bz-o[data-state="ready"] .bz-chip{transition:transform .35s ease}.bz-o :is(.bz-next,button:not(.bz-touch)):hover{color:var(--ochre)}}
-@media (prefers-reduced-motion:no-preference){.bz-o[data-state="placed"] .bz-art{transition:transform 1.04s .76s var(--glide)}.bz-o[data-state="placed"] .bz-chip{transition:transform .56s cubic-bezier(.3,.07,.29,1)}.bz-o[data-state="placed"] .bz-wheel{transition:transform 1.04s .76s var(--glide)}.bz-o[data-state="placed"] .bz-letters{transition:opacity .7s 1.14s ease,transform .74s 1.12s var(--glide)}.bz-o[data-state="placed"] .bz-after{animation:bz-enter .76s 1.5s both}.bz-o[data-state="placed"] .bz-after:has(button:focus-visible){animation:none}.bz-o[data-state="ready"] .bz-before{animation:bz-enter .55s both}@keyframes bz-enter{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:no-preference){.bz-o[data-state="placed"] .bz-art{transition:transform 1.04s .76s var(--glide)}.bz-o[data-state="placed"] .bz-chip{transition:transform .56s cubic-bezier(.3,.07,.29,1)}.bz-o[data-state="placed"] .bz-wheel{transition:transform 1.04s .76s var(--glide)}.bz-o[data-state="placed"] .bz-letters{transition:opacity .7s 1.14s ease,transform .74s 1.12s var(--glide)}.bz-o[data-state="placed"] .bz-after{animation:bz-enter .76s 2.2s both}.bz-o[data-state="placed"] .bz-after:has(button:focus-visible){animation:none}.bz-o[data-state="ready"] .bz-before{animation:bz-enter .55s both}@keyframes bz-enter{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}}
 @media (max-width:640px){.bz-o{--round:clamp(158px,min(61vw,35svh),255px)}.bz-o .bz-bottom{font-size:.875rem;gap:14px}.bz-o .bz-words{min-height:14rem;margin-top:1.5rem}.bz-o .bz-words h2{font-size:clamp(1.78rem,6.6vw,2.4rem)}.bz-o .bz-art{max-width:410px}.bz-o .bz-after p{max-width:24em}.bz-o .bz-photo,.bz-o .bz-next{max-width:51%}.bz-o .bz-next{justify-content:end}}
 @media (max-height:680px){.bz-o{--round:clamp(126px,min(50vw,33svh),214px);padding-top:16px}.bz-o .bz-words{min-height:11.5rem;margin-top:.7rem}.bz-o .bz-words h2{font-size:clamp(1.7rem,5vw,2.3rem)}.bz-o .bz-words button{margin-top:.65rem}.bz-o .bz-bottom{margin-top:12px;padding-block:6px 12px}.bz-o .bz-art{max-width:640px}}
 @media (max-height:470px) and (orientation:landscape){.bz-o{--round:clamp(110px,35svh,150px);padding-top:10px}.bz-o .bz-words{min-height:8.8rem;margin-top:.15rem}.bz-o .bz-art{height:calc(var(--round)*1.27);max-width:590px}.bz-o .bz-bottom{margin-top:4px}.bz-o .bz-words h2{font-size:1.55rem}.bz-o .bz-words button{margin-top:2px}.bz-o .bz-after p{margin-top:3px}}
 @media (min-width:500px) and (max-height:470px) and (orientation:landscape){.bz-o,main .bz-o{display:grid;grid-template-columns:42% 55%;column-gap:3%;grid-template-rows:1fr auto;align-items:center}.bz-o .bz-words{align-items:center;margin-top:0;min-height:0}.bz-o .bz-art{width:100%;margin:auto}.bz-o .bz-bottom{grid-column:1/-1}.bz-o .bz-words h2{font-size:clamp(1.25rem,3.8vw,1.8rem)}.bz-o .bz-words p{font-size:1rem}.bz-o[data-state="placed"] .bz-art{transform:none}}
 @media(prefers-reduced-motion:reduce){.bz-o *{transition:none!important;animation:none!important}}
-#zef #g3.bz-o{--pitch:var(--ink);--ochre:#83501f;font-family:var(--mono);font-size:15px;line-height:1.6;margin:96px -24px 0;padding:0 24px;background:transparent}
-#zef #g3 .bz-words h2{font-family:"Jost",var(--futura);text-transform:none;font-weight:400;letter-spacing:.005em;font-size:clamp(28px,3.4vw,52px);line-height:1.1;margin-top:10px}
-#zef #g3 .bz-before p,#zef #g3 .bz-after p{font-family:var(--mono);font-weight:400;font-size:15px;line-height:1.6;color:var(--soft);max-width:34ch}
-#zef #g3 .bz-after p:empty{display:none}
-#zef #g3 .bz-words button{font-family:var(--mono);font-size:15px}
-#zef #g3 .bz-after button{font-size:14px;color:var(--soft)}
-#zef #g3 .bz-words{min-height:11.5rem}
-#zef #g3 .bz-bottom{border-top:1px solid var(--line);font-size:14px;justify-content:center;margin-top:28px;padding:10px 0 0}
-#zef #g3 .bz-photo{color:var(--soft);font-family:var(--mono)}
-#zef #g3 em{font-style:normal}
-@media (max-width:640px){#zef #g3.bz-o{margin-top:72px}#zef #g3 .bz-words h2{font-size:clamp(26px,7.4vw,40px)}}
+#g3.bz-o{--pitch:var(--ink);--ochre:#83501f;font-family:"Jost",var(--futura);font-size:17px;line-height:28px;min-height:calc(100svh - var(--hh,77px));display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4svh,56px) 24px 0;background:var(--paper)}
+#g3 .og-chap{margin:0 0 clamp(14px,3svh,34px);font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+#g3 .og-chap b{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+#g3 .bz-words{min-height:12.5rem}
+#g3 .bz-words h2{font-family:"Jost",var(--futura);text-transform:none;font-weight:400;letter-spacing:.005em;font-size:clamp(32px,3.4vw,48px);line-height:1.1;margin-top:8px}
+#g3 .bz-before p,#g3 .bz-after p{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:34ch}
+#g3 .bz-after p:empty{display:none}
+#g3 .bz-words button,#g3 .bz-words a{font:400 15px/1.5 var(--mono)}
+#g3 .bz-words .og-row{display:flex;gap:6px 28px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#g3 .bz-words .og-row>*{margin-top:0;display:inline-flex;align-items:center}
+#g3 .og-quiet{color:var(--soft)}
+#g3 .bz-bottom{border-top:1px solid var(--line);font:400 14px/1.5 var(--mono);justify-content:center;margin-top:auto;padding:10px 0 12px}
+#g3 .bz-photo{color:var(--soft)}
+#g3 em{font-style:normal}
+/* on arrival the ring fades in and the honey-coloured stone lifts gently above the gap */
+@media (prefers-reduced-motion:no-preference){
+ #g3[data-state="ready"] .bz-wheel{animation:og-ring 1.2s ease both}
+ #g3[data-state="ready"]:not(:has(:is(.bz-touch,.bz-place):hover)) .bz-chip{animation:og-lift 3.6s ease-in-out 1.2s infinite}
+ @keyframes og-ring{from{opacity:0}to{opacity:1}}
+ @keyframes og-lift{0%,100%{transform:translate(57px,-99px) rotate(10deg)}50%{transform:translate(57px,-111px) rotate(8deg)}}
+}
+@media (max-width:800px){#g3 .bz-words h2{font-size:32px;line-height:35px}#g3.bz-o{min-height:calc(100svh - var(--hh,65px))}}
 </style>
 <section class="bz-o gx" id="g3" data-state="ready" aria-label="L’ultima pietra">
+  <p class="og-chap"><span data-bz="chap">Capitolo II</span><b data-bz="chapName">Le origini di Bozzolasco</b></p>
   <div class="bz-art">
     <div class="bz-letters" aria-hidden="true">
       <svg viewBox="0 0 1068 108" width="1068" height="108" focusable="false">
@@ -2147,12 +1912,12 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     <div class="bz-before">
       <p data-bz="intro">Zefferino ha posato migliaia di pietre.</p>
       <h2 data-bz="invitation">L’ultima la lasciamo a te.</h2>
-      <button type="button" class="bz-place" data-bz="place">Posa la pietra</button>
+      <div class="og-row"><button type="button" class="bz-place" data-bz="place">Posa la pietra</button><a class="og-quiet og-skip" href="#og-story" data-bz="skip">Vai al racconto</a></div>
     </div>
     <div class="bz-after" hidden>
       <h2 data-bz="answer">Ora guarda le tue mani.</h2>
       <p data-bz="ending"></p>
-      <button type="button" class="bz-replay" data-bz="restart">Rivedi il gesto</button>
+      <div class="og-row"><a class="og-read" href="#og-story" data-bz="read">Continua a leggere</a><button type="button" class="bz-replay og-quiet" data-bz="restart">Rivedi il gesto</button></div>
     </div>
   </div>
   <div class="bz-bottom">
@@ -2161,13 +1926,14 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   <span class="bz-announce" role="status" aria-atomic="true"></span>
 </section>
 <script>
+
 /* Gesture 03 */
 (()=>{
  const block=document.querySelector('.bz-o');
  if(!block)return;
  const q=s=>block.querySelector('.bz-'+s),art=q('art'),tile=q('touch'),before=q('before'),after=q('after'),live=q('announce'),photo=q('photo');
- const it={title:'L’ultima pietra',intro:'Zefferino ha posato migliaia di pietre.',invitation:'L’ultima la lasciamo a te.',place:'Posa la pietra',answer:'Ora guarda le tue mani.',ending:'',restart:'Rivedi il gesto',photo:'L’oblò originale',back:'Torna al gesto',next:'Le origini di Bozzolasco',original:'Sotto la scala di Varigotti',note:'Questa corona di pietre circonda uno degli oblò della casa di Zefferino.',spoken:'Hai completato il cerchio. L’oblò è diventato l’ultima O di Bozzolasco.'};
- const en={title:'The last stone',intro:'Zefferino laid thousands of stones.',invitation:'We saved the last one for you.',place:'Place the stone',answer:'Now look at your hands.',ending:'',restart:'Play again',photo:'The original porthole',back:'Go back',next:'The origins of Bozzolasco',original:'Under the stairs in Varigotti',note:'This ring of stones frames one of the portholes in Zefferino’s house.',spoken:'You completed the circle. The porthole became the last O in Bozzolasco.'};
+ const it={chap:'Capitolo II',chapName:'Le origini di Bozzolasco',skip:'Vai al racconto',read:'Continua a leggere',title:'L’ultima pietra',intro:'Zefferino ha posato migliaia di pietre.',invitation:'L’ultima la lasciamo a te.',place:'Posa la pietra',answer:'Ora guarda le tue mani.',ending:'',restart:'Rivedi il gesto',photo:'L’oblò originale',back:'Torna al gesto',next:'Le origini di Bozzolasco',original:'Sotto la scala di Varigotti',note:'Questa corona di pietre circonda uno degli oblò della casa di Zefferino.',spoken:'Hai completato il cerchio. L’oblò è diventato l’ultima O di Bozzolasco.'};
+ const en={chap:'Chapter II',chapName:'The Origins of Bozzolasco',skip:'Skip to the story',read:'Read on',title:'The last stone',intro:'Zefferino laid thousands of stones.',invitation:'We saved the last one for you.',place:'Place the stone',answer:'Now look at your hands.',ending:'',restart:'Replay',photo:'The original porthole',back:'Go back',next:'The origins of Bozzolasco',original:'Under the stairs in Varigotti',note:'This ring of stones frames one of the portholes in Zefferino’s house.',spoken:'You completed the circle. The porthole became the last O in Bozzolasco.'};
  let done=false,showPhoto=false,copy;
  const sync=()=>{
    const eng=window.BZL!=='it';
@@ -2224,25 +1990,654 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
    sync();measure();frame();tile.focus({preventScroll:true});
  };
  photo.onclick=togglePhoto;
+ /* "Skip to the story" and "Read on" bring the mosaic and the Chapter II copy into view, on the same page */
+ const toStory=e=>{e.preventDefault();const s=document.getElementById('og-story');if(!s)return;const h=document.getElementById('hdr').offsetHeight;
+   scrollTo({top:s.getBoundingClientRect().top+scrollY-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})};
+ block.querySelectorAll('.og-skip,.og-read').forEach(a=>a.addEventListener('click',toStory));
  block.addEventListener('keydown',e=>{if(showPhoto&&e.key==='Escape'){e.preventDefault();togglePhoto()}});
  if('ResizeObserver'in window){new ResizeObserver(measure).observe(art)}else window.addEventListener('resize',measure);
  sync();measure();
 })();
-</script>
-  <div class="fch soon" id="fNext" aria-disabled="true"><span class="fch-k" data-it="Capitolo II">Chapter II</span><span class="fch-t" data-it="Le origini di Bozzolasco">The Origins of Bozzolasco</span><span class="fch-s" data-it="In arrivo">Coming soon</span></div>
-</div>
-</section>
 
+</script>
+<style>
+/* ===== Chapter II · The Origins of Bozzolasco (after the stone) ===== */
+#origins{background:var(--paper);color:var(--ink)}
+#og-story,#ogViewer{--muted:#6d6b64;--hair:rgba(28,28,26,.14);--top:0px;--pad:24px;--face:"Jost","Century Gothic","Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);font:400 1.0625rem/1.65 var(--face);color:#1c1c1a}
+#og-story *,#ogViewer *{box-sizing:border-box}
+#og-story:focus{outline:none}
+#og-story p,#og-story h1,#og-story h2,#og-story figure{margin:0}
+#og-story button,#og-story a,#ogViewer button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;touch-action:manipulation;text-align:inherit;background:none;border:0;border-radius:0;padding:0}
+#og-story :focus-visible,#ogViewer :focus-visible{outline:2px solid #605541;outline-offset:4px}
+#og-story img{display:block;width:100%;height:auto}
+#og-story h1,#og-story h2{font-family:var(--face);text-transform:none}
+#og-story em{font-style:normal}
+#og-story p,#og-story h1,#og-story h2,#og-story figure{margin:0}
+#og-story button,#og-story a{font:inherit;text-decoration:none;color:inherit;cursor:pointer;touch-action:manipulation;text-align:inherit;background:none;border:0;border-radius:0;padding:0}
+#og-story [hidden]{display:none!important}
+#og-story :focus-visible{outline:2px solid #605541;outline-offset:4px}
+#og-story:focus,#og-story .question:focus{outline:none}
+#og-story img{display:block;width:100%;height:auto}
+#og-story h1,#og-story h2{font-size:clamp(2rem,3.55vw,2.75rem);letter-spacing:.01em;font-weight:400;line-height:1.1;text-wrap:balance}
+#og-story p{text-wrap:pretty}
+#og-story p+p{margin-top:1.08em}
+#og-story .line,#og-story .plus{display:inline-block;font-size:.9375rem;font-weight:400;line-height:1.5;padding:.24em 0;position:relative}
+#og-story .line:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform-origin:left;transition:transform .45s var(--ease)}
+#og-story .line:hover:after{transform:scaleX(.55)}
+#og-story .dismiss,#og-story figcaption{display:flex;align-items:center}
+#og-story .dismiss{min-height:44px;letter-spacing:inherit}
+#og-story .dismiss{gap:10px;font:400 .9375rem/1.5 var(--mono)}
+#og-story .intro,#og-story .formula{display:grid;max-width:1700px;margin:0 auto}
+#og-story .intro{min-height:100vh;min-height:100svh;grid-template-columns:50% 50%;grid-template-rows:1fr 1fr;align-content:center;position:relative;grid-template-rows:auto auto;padding:calc(var(--top) + clamp(24px,4.4vh,58px)) 0 clamp(32px,5vh,68px)}
+#og-story .titlegroup,#og-story .introbody{grid-column:1;padding-left:clamp(46px,8.5vw,145px);padding-right:20px}
+#og-story .titlegroup{align-self:end;padding-top:1.1rem}
+#og-story .eyebrow{font-size:.9375rem;line-height:1.75;margin-bottom:1rem}
+#og-story .motto{font-size:1.5rem;line-height:1.3;color:var(--muted);letter-spacing:.01em;margin-top:.62rem}
+#og-story .introbody{grid-row:2;align-self:start;padding-top:1.32rem;padding-bottom:1.2rem;font-size:1rem;line-height:1.7}
+#og-story .introbody p{max-width:26rem}
+#og-story .introbody .line{margin-top:1.15rem}
+#og-story .stone{grid-row:1/3;grid-column:2;align-self:center;justify-self:center;width:min(87%,max(390px,63vh),640px)}
+#og-story .stone img{height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 90%}
+#og-story .stone .photo{aspect-ratio:4/5}
+#og-story .photo{position:relative;display:block;width:100%;overflow:hidden;cursor:zoom-in}
+#og-story .photo img{transition:transform 1.5s var(--ease),opacity .9s ease;object-fit:cover}
+@media(hover:hover){#og-story .photo:hover img{transform:scale(1.025)}
+#og-story .plus:hover{opacity:.7}}
+#og-story figcaption{justify-content:space-between;gap:12px;font-size:.9375rem;line-height:1.5;color:var(--muted);padding-top:6px;letter-spacing:.02em}
+#og-story .plus{white-space:nowrap;min-height:38px;letter-spacing:inherit}
+#og-story .plus:before{content:"+ ";font-family:var(--mono)}
+#og-story .question{max-width:calc(720px + 2 * var(--pad));margin:0 auto;padding:clamp(7rem,15vh,12rem) var(--pad) clamp(7rem,18vh,14rem)}
+#og-story .question h2{font-size:clamp(1.75rem,2.8vw,2.25rem);max-width:680px;line-height:1.27;margin:2.55rem 0;text-wrap:pretty}
+#og-story .formula{padding:3rem var(--pad) clamp(7rem,18vh,14rem);grid-template-columns:54% 46%;grid-template-rows:auto auto;align-content:center}
+#og-story .formula h2,#og-story .narration{grid-column:2;margin-left:clamp(40px,5.2vw,90px);margin-right:1.8rem;max-width:27.5rem}
+#og-story .formula h2{align-self:end;margin-bottom:1.5rem}
+#og-story .narration{grid-row:2;align-self:start}
+#og-story .narration [data-text=choice]{margin-top:1.08em}
+#og-story .olive{grid-row:1/3;align-self:center}
+#og-story .ingredient{margin-top:2.4rem}
+#og-story .ingredient p:first-child{font-size:1.5rem;line-height:1.35;letter-spacing:.01em}
+#og-story .ingredient .motto{margin-top:.25rem;font-size:1.125rem}
+#og-story .end{text-align:center}
+#og-story .end{max-width:1008px;margin:auto;padding:4.6rem var(--pad) 8.5rem}
+#og-story .endcopy,#og-story .ending{max-width:36rem;margin:auto}
+#og-story .endcopy h2{margin-bottom:1.55rem}
+#og-story .endcopy p{max-width:29rem;margin:auto}
+#og-story .pair{margin:3.1rem auto 0}
+#og-story .pair .photo{aspect-ratio:3/2}
+#og-story .pair .photo img{position:absolute;inset:0;width:100%;height:100%}
+#og-story .pair img[aria-hidden=true]{opacity:0}
+#og-story .pair img:last-child{transform-origin:44% 41%;scale:1.24}
+#og-story .pair figcaption{display:grid;grid-template-columns:1fr auto 1fr;justify-items:start;text-align:left}
+#og-story .pair .plus{justify-self:end}
+#og-story #og-toggle{color:var(--ink);text-align:center}
+#og-story .ending{margin-top:4rem}
+#og-story .closeLine{font-size:1.5rem;line-height:1.35;letter-spacing:.01em;margin:1.4rem auto 2.15rem;max-width:30rem;text-wrap:balance}
+@keyframes og-view{from{opacity:0}}
+@keyframes og-settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#og-story .titlegroup>*{animation:og-settle 1.28s var(--ease) backwards}
+#og-story .titlegroup h1{animation-delay:.12s}
+#og-story .titlegroup .motto{animation-delay:.24s}
+#og-story .introbody{animation:og-settle 1.4s var(--ease) .32s backwards}
+#og-story .stone{animation:og-view 1.2s ease}
+#og-story.observe .appear{transition:opacity 1.4s ease,transform 1.6s var(--ease)}
+#og-story.observe .appear:not(.seen){opacity:0;transform:translateY(22px)}
+#og-story.observe .appear:focus-within{opacity:1;transform:none}
+#og-story .question .appear:nth-child(2){transition-delay:.09s}
+#og-story .ingredient p+p{animation:none}}
+@media(max-width:1050px){#og-story .titlegroup,#og-story .introbody{padding-left:5.5vw;padding-right:2rem}
+#og-story .intro h1{max-width:32rem}
+#og-story .formula{grid-template-columns:49% 51%}
+#og-story .formula h2,#og-story .narration{margin-left:5vw;margin-right:1.5rem}
+#og-story .olive img{aspect-ratio:4/5;height:auto}}
+@media(max-width:800px){#og-story h1,#og-story h2{font-size:2rem}
+#og-story .intro,#og-story .formula{display:flex;flex-direction:column;min-height:auto;max-width:620px}
+#og-story .intro{padding:calc(var(--top) + 48px) 0 0}
+#og-story .titlegroup,#og-story .introbody{width:100%;padding:0 var(--pad)}
+#og-story .eyebrow{margin-bottom:1.25rem}
+#og-story .motto{font-size:1.25rem;margin-top:.95rem}
+#og-story .stone{margin:2rem 0 0;width:100%}
+#og-story .stone .photo{aspect-ratio:5/6}
+#og-story .stone img{aspect-ratio:5/6;object-position:50% 90%}
+#og-story figcaption{padding:5px var(--pad) 0;letter-spacing:0;font-size:.875rem}
+#og-story .plus{font-size:.875rem;min-height:44px}
+#og-story .introbody{margin-top:1.7rem;font-size:1.0625rem;line-height:1.65}
+#og-story .introbody p{max-width:none}
+#og-story .question{max-width:620px;padding:6.25rem var(--pad) 7.5rem}
+#og-story .question h2{font-size:1.625rem;margin:1.85rem 0}
+#og-story .formula{padding:0 0 7.5rem}
+#og-story .formula h2,#og-story .narration{margin:0;padding:0 var(--pad);max-width:none;align-self:stretch}
+#og-story .olive{margin:2rem 0 1.7rem;width:100%}
+#og-story .olive img{aspect-ratio:3/2}
+#og-story .ingredient{margin-top:2rem}
+#og-story .end{padding:0 0 6rem}
+#og-story .endcopy,#og-story .ending{padding:0 var(--pad)}
+#og-story .endcopy h2{margin-bottom:1.4rem}
+#og-story .pair{margin-top:2.25rem}
+#og-story .pair figcaption{grid-template-columns:1fr auto;gap:3px 8px}
+#og-story #og-toggle{grid-column:1/-1;grid-row:2;justify-self:center;margin-top:8px;min-height:40px}
+#og-story .ending{margin-top:2.9rem}
+#og-story .closeLine{font-size:1.3125rem}}
+@media(max-width:600px){#og-story .pair .photo{aspect-ratio:1.04}
+#og-story .pair .photo img:last-child{scale:1.36}
+#og-story .pair img:last-child{object-position:34% 50%}}
+@media(max-width:370px){#og-story .stone figcaption{font-size:.8125rem}}
+@media(prefers-reduced-motion:reduce){#og-story *:after,#og-story *:before{scroll-behavior:auto!important;animation:none!important;transition:none!important;transform:none}
+#og-story .photo:hover img{transform:none}}
+@media(max-height:500px) and (orientation:landscape){#og-story .intro{padding-top:calc(var(--top) + 32px)}
+#og-story .stone{max-width:57vw}}
+#og-story .intro{min-height:calc(100svh - var(--hh,77px));padding-top:clamp(24px,4.4vh,58px)}
+#ogViewer{position:fixed;inset:0;z-index:300;border:none;max-height:none;max-width:none;margin:0}
+#ogViewer::backdrop{background:rgba(24,25,24,.6)}
+#ogViewer .dismiss{display:flex;align-items:center;gap:10px;min-height:44px;font:400 .9375rem/1.5 var(--mono)}
+#ogViewer .dismiss span:first-child{font:300 1.6rem/1 var(--face)}
+#ogViewer .line{display:inline-block;position:relative;padding:.24em 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:800px){#og-story .intro{min-height:0;padding-top:48px}}
+@media(max-width:330px){#og-story,#ogViewer{--pad:16px}}
+
+</style>
+<article id="og-story" tabindex="-1" aria-labelledby="og-title">
+ <section class="intro">
+  <div class="titlegroup">
+   <p class="eyebrow" data-text="chapter"></p>
+   <h1 id="og-title" data-text="title"></h1>
+   <p class="motto" data-text="subtitle"></p>
+  </div>
+  <figure class="stone" data-figure="stone">
+   <button class="photo" data-zoom="stone"><img width="1440" height="2160" data-alt="stoneAlt" src="p/origins/FRA05136.webp" loading="lazy"></button>
+   <figcaption><span data-text="stoneCap"></span><button class="plus" data-zoom="stone"><span data-text="zoom"></span></button></figcaption>
+  </figure>
+  <div class="introbody">
+   <p data-text="first"></p><p data-text="second"></p><p data-text="third"></p>
+   <a class="line" href="#og-question" id="og-read" data-text="read"></a>
+  </div>
+ </section>
+ <section class="question" id="og-question" tabindex="-1" aria-labelledby="og-qtext">
+  <p data-text="oil" class="appear"></p>
+  <p data-text="turn" class="appear"></p>
+  <h2 id="og-qtext" class="appear" data-text="question"></h2>
+  <p class="appear" data-text="birth"></p>
+ </section>
+ <section class="formula" aria-labelledby="og-formtitle">
+  <h2 class="appear" data-text="formula" id="og-formtitle"></h2>
+  <figure class="olive appear" data-figure="olive">
+   <button class="photo" data-zoom="olive"><img src="p/origins/DSC_9194.webp" width="1800" height="1200" data-alt="oliveAlt" loading="lazy"></button>
+   <figcaption><span data-text="oliveCap"></span><button class="plus" data-zoom="olive"><span data-text="zoom"></span></button></figcaption>
+  </figure>
+  <div class="narration">
+   <p class="appear" data-text="chem"></p>
+   <p class="appear" data-text="partner"></p>
+   <!-- A cleared Selune still belongs directly after the partner credit. Leave the slot collapsed until written permission is received. -->
+   <div data-slot="selune" hidden></div>
+   <p class="appear" data-text="choice"></p>
+   <div class="ingredient appear"><p data-text="inci" lang="la"></p><p class="motto" data-text="common"></p></div>
+  </div>
+ </section>
+ <section class="end" aria-labelledby="og-endtitle">
+  <div class="endcopy appear"><h2 data-text="last" id="og-endtitle"></h2>
+  <p data-text="jarcopy"></p></div>
+  <figure class="pair appear" data-figure="jar">
+   <button class="photo" data-zoom="lid" id="og-jar">
+    <img width="2080" height="1387" src="p/origins/DSC_9109.webp" data-alt="lidAlt" loading="lazy">
+    <img width="1920" height="1280" src="p/origins/DSC_9143.webp" data-alt="sideAlt" loading="lazy" aria-hidden="true">
+   </button>
+   <figcaption><span id="og-paircap" aria-live="polite" data-text="lidCap"></span>
+    <button class="line" id="og-toggle" aria-controls="og-jar" data-text="showSide"></button>
+    <button class="plus" data-zoom="lid"><span data-text="zoom"></span></button>
+   </figcaption>
+  </figure>
+  <div class="ending appear">
+   <p data-text="illustration"></p>
+   <p data-text="closeLine" class="closeLine"></p>
+   <a class="line" data-go="product" data-text="cta"></a>
+  </div>
+ </section>
+</article>
+</section>
+<section id="sea" aria-labelledby="g6Title">
+<style>
+/* ===== The Sea · the wake. The cream surface is simulated; the boat off Varigotti is a photograph ===== */
+#g6 *{box-sizing:border-box}
+#g6{color:#19394a;background:#f4f3ef;font:400 1rem/1.45 "Segoe UI",sans-serif;--pad:clamp(23px,6.6vw,124px);--ease:cubic-bezier(.27,.71,.24,1)}
+#g6{margin:0}
+#g6{width:100%;height:calc(100svh - var(--hh,77px));min-height:475px;max-height:1000px;position:relative;overflow:hidden;isolation:isolate}
+#g6 button{color:inherit;cursor:pointer;font:inherit;border:0;background:none;padding:0;min-height:44px}
+#g6 button:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
+#g6 button:disabled{cursor:default}
+#g6 .scene,#g6 .sea,#g6 .cream,#g6 .base,#g6 .stroke,#g6 .wash,#g6 .veil,#g6 .touch{position:absolute;inset:0;overflow:hidden}
+#g6 .scene{pointer-events:none}
+#g6 .base,#g6 .stroke{background-size:100% 100%;background-repeat:no-repeat}
+#g6 .base{background-color:#f4f3ef;background-image:url(p/gest/cream_d.webp)}
+#g6 .stroke{background-image:url(p/gest/groove_d.webp);clip-path:inset(0 0 0 100%)}
+@media(max-aspect-ratio:9/10){#g6 .base{background-image:url(p/gest/cream_m.webp)}
+#g6 .stroke{background-image:url(p/gest/groove_m.webp)}}
+#g6 .sea{background:#406581}
+#g6 .sea img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(-60.37%,-37.06%)}
+#g6 .wash{background:linear-gradient(to bottom,#082b4100 38%,#072d4540 52%,#092a40bd 83%,#062232e0);opacity:0}
+#g6 .veil{opacity:0;background:linear-gradient(to bottom,#ffffff11 0%,#ffffff16 22%,#ffffffb9 42%,#c2e6ef33 55%,#ffffff00 76%);transform-origin:26.5% 40.7%}
+#g6 .kicker{margin:0;font:400 clamp(11px,1vw,14px)/1.45 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
+#g6 h1,#g6 h2,#g6 h3{font:400 clamp(48px,6.9vw,108px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:14px 0 0;text-wrap:pretty}
+#g6 em{font-weight:400}
+#g6 .intro{pointer-events:none;position:absolute;top:10.4%;left:var(--pad);right:var(--pad)}
+#g6 .touch{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-tap-highlight-color:transparent;width:100%;height:100%;overflow:visible}
+#g6 .touch:focus-visible{outline:none}
+#g6 .touch:focus-visible .orb{outline:2px solid #124864;outline-offset:6px}
+#g6 .orb{position:absolute;left:81%;top:var(--oy,51%);height:clamp(54px,5.6vw,80px);aspect-ratio:1;border:1px solid #12374aab;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);background:#faf9f07d;transition:background .3s,color .3s}
+#g6 .orb svg{width:47%;display:block}
+#g6 .orb:before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid #12384a2a}
+#g6 .orb:hover{background:#12384a;color:#fff}
+#g6 .trail{position:absolute;width:56%;left:26.5%;top:40.7%;border-top:1px dashed #19394a61;transform-origin:left center;transform:rotate(var(--theta,7deg))}
+#g6 .trail:before{content:'';position:absolute;left:-4px;top:-4px;width:7px;height:7px;border-radius:100%;background:#19394a}
+#g6 .hint{position:absolute;left:var(--pad);right:var(--pad);bottom:14%;font-size:clamp(1.05rem,1.52vw,1.33rem);text-align:left;text-wrap:balance}
+#g6 .jump{position:absolute;bottom:calc(14% - 55px);left:var(--pad);text-align:left;text-decoration:underline;text-underline-offset:.36em;font-size:.98rem}
+#g6 .panel{color:#fffdf6;position:absolute;bottom:7.6%;left:var(--pad);right:var(--pad);opacity:0;pointer-events:none;visibility:hidden;display:flex;align-items:end;justify-content:space-between;gap:22px}
+#g6 .panel h3{font-size:clamp(42px,5vw,85px);letter-spacing:-.045em;margin-top:12px}
+#g6 .panel .desc{font-size:clamp(16px,1.4vw,20px);line-height:1.47;max-width:51ch;margin:18px 0 0;text-wrap:pretty}
+#g6 .pending{display:flex;align-items:center;gap:10px;font-size:.89rem;margin-top:15px;opacity:.93}
+#g6 .pending:before{content:'';width:7px;height:7px;display:inline-block;border:1px solid currentColor;border-radius:50%}
+#g6 .replay{display:inline-flex;flex-shrink:0;gap:10px;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid #ffffffac;border-radius:60px;font-size:.97rem}
+#g6 .replay svg{width:20px}
+#g6 .replay:hover{background:#fffdf6;color:#19394a}
+#g6 .resting{transition:opacity .28s}
+#g6.playing .resting,#g6.showing .resting{opacity:0;pointer-events:none}
+#g6.showing .panel{pointer-events:auto}
+#g6.showing .touch{visibility:hidden}
+#g6 .panel :focus:not(:focus-visible){outline:none}
+@media(max-width:740px){#g6 .intro{top:12%}
+#g6 .panel{display:block;bottom:5.2%}
+#g6 .replay{margin-top:19px;min-height:45px;padding:8px 17px}
+#g6 .panel .desc{font-size:1rem;margin-top:12px;line-height:1.42;max-width:41ch}
+#g6 .pending{font-size:.84rem;margin-top:14px}
+#g6 .panel h3{font-size:clamp(34px,10.8vw,56px)}
+#g6 .wash{background:linear-gradient(to bottom,#0a2e3e00 22%,#082b414d 38%,#032438ca 57%,#021c2fea)}
+#g6 h2{font-size:clamp(49px,12.4vw,76px)}
+#g6 .hint{bottom:15%;font-size:1.05rem}
+#g6 .jump{bottom:calc(15% - 56px)}
+#g6 .trail{width:53%}}
+@media(max-height:610px) and (orientation:portrait){#g6 .panel{bottom:4%}
+#g6 .panel h3{font-size:2rem;margin-top:6px}
+#g6 .panel .desc{margin-top:9px;font-size:.94rem}
+#g6 .replay{margin-top:10px}
+#g6 .pending{margin-top:9px}}
+@media(max-height:508px) and (orientation:landscape){#g6{min-height:300px}
+#g6 .intro{top:6%}
+#g6 h2{font-size:clamp(32px,10vh,52px);margin-top:5px}
+#g6 .orb{height:44px}
+#g6 .hint{bottom:17%;font-size:1rem}
+#g6 .jump{bottom:1.8%;font-size:.91rem}
+#g6 .panel{display:flex;bottom:5%;gap:12px}
+#g6 .panel h3{font-size:clamp(27px,7.7vh,38px);margin-top:6px}
+#g6 .panel .desc{margin-top:7px;font-size:.91rem;line-height:1.38}
+#g6 .kicker{font-size:.7rem}
+#g6 .pending{margin-top:7px;font-size:.8rem}
+#g6 .replay{margin:0;padding:8px 12px;font-size:.85rem}
+#g6 .wash{background:linear-gradient(to bottom,#082b4100 16%,#082b4155 32%,#062236b3 52%,#021b2fee)}}
+@media(prefers-reduced-motion:reduce){#g6 *{transition:none!important}}
+/* site type and colours */
+#g6{font-family:var(--mono);color:#19394a;background:var(--paper);--pad:clamp(20px,6.6vw,124px)}
+#g6 em{font-style:normal}
+#g6 h1,#g6 h2,#g6 h3{font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;line-height:1.06}
+#g6 h1{margin:0;font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;line-height:1.06;font-size:clamp(34px,4.6vw,72px)}
+#g6 .panel h3{font-size:clamp(32px,4.2vw,68px)}
+#g6 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+#g6 .hint{font-family:var(--mono);font-size:15px;line-height:1.6;max-width:34ch}
+#g6 .jump{font-family:var(--mono);font-size:15px;text-decoration-thickness:1px}
+#g6 .panel .desc{font-family:var(--mono);font-size:15px;line-height:1.6;max-width:46ch}
+#g6 .pending{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#g6 .replay{font-family:var(--mono);font-size:14px}
+#g6 .touch{font-family:var(--mono)}
+@media(max-width:740px){
+ #g6 h1{font-size:32px;line-height:35px}
+ #g6 .panel h3{font-size:clamp(28px,8.4vw,44px)}
+ #g6 .panel .desc,#g6 .hint{font-size:14px;line-height:1.5}
+ #g6 .panel{bottom:calc(5.2% + 64px)}
+ #g6 .hint{bottom:calc(15% + 56px)}
+ #g6 .jump{bottom:calc(15% - 0px)}
+}
+
+#g6 .panel .more{margin-top:18px;min-height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:400 15px/1.5 var(--mono);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#g6 .panel .more:disabled{visibility:hidden}
+#g6 .panel .more:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* ===== The Sea · the commitment, an example, two questions ===== */
+#sea{background:var(--paper);color:var(--ink);font:400 17px/28px "Jost",var(--futura)}
+#sea *{box-sizing:border-box}
+#sea em{font-style:normal}
+#sea h2,#sea h3{margin:0;font-family:"Jost",var(--futura);font-weight:400;text-transform:none;letter-spacing:.005em}
+#sea h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1}
+#sea h3{font-size:24px;line-height:1.3}
+#sea p{margin:0}
+#sea .sea-k{font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+#seaCommit{background:#0A3B4B;color:#f4f3ef;padding:clamp(72px,12vh,140px) clamp(24px,8.5vw,145px)}
+#seaCommit .sea-in{max-width:65ch}
+#seaCommit .sea-k{display:inline-flex;align-items:center;gap:10px;color:#cfe0e4}
+#seaCommit .sea-k::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor}
+#seaCommit h2{margin-top:22px}
+#seaCommit h2:focus{outline:none}
+#seaCommit .sea-terms{margin-top:26px;font-size:clamp(20px,1.9vw,26px);line-height:1.45;text-wrap:pretty}
+#seaCommit .sea-note{margin-top:22px;color:#cfe0e4;font-size:15px;line-height:1.6}
+#seaEx{padding:clamp(72px,12vh,140px) clamp(24px,8.5vw,145px);display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px,7vw,120px);align-items:start;max-width:1700px;margin:0 auto}
+#seaEx .sea-k{color:var(--soft)}
+#seaEx h2{margin-top:14px}
+#seaEx .sea-sum{display:flex;align-items:center;gap:clamp(18px,3vw,44px);margin-top:34px;flex-wrap:wrap}
+#seaEx .sea-qty{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:999px;height:48px}
+#seaEx .sea-qty button{width:48px;height:46px;border:0;background:none;color:inherit;font:400 20px/1 var(--mono);cursor:pointer;border-radius:999px}
+#seaEx .sea-qty button:disabled{opacity:.3;cursor:default}
+#seaEx .sea-qty button:focus-visible,#sea a:focus-visible,#sea summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#seaEx .sea-qty output{min-width:34px;text-align:center;font:400 17px/1 var(--mono)}
+#seaEx .sea-what{font:400 15px/1.5 var(--mono);color:var(--soft)}
+#seaEx .sea-eq{font:400 15px/1 var(--mono);color:var(--soft)}
+#seaEx .sea-eur{font:300 clamp(48px,6vw,88px)/1 "Jost",var(--futura)}
+#seaEx .sea-small{margin-top:26px;color:var(--soft);max-width:44ch}
+#seaEx .sea-small+.sea-small{margin-top:8px}
+#seaEx details{border-top:1px solid var(--line)}
+#seaEx details:last-of-type{border-bottom:1px solid var(--line)}
+#seaEx summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:400 20px/1.3 "Jost",var(--futura);text-transform:none;letter-spacing:0;color:inherit}
+#seaEx summary::-webkit-details-marker{display:none}
+#seaEx summary::after{content:"+";font:400 20px/1 var(--mono)}
+#seaEx details[open] summary::after{content:"−"}
+#seaEx details p{padding:0 0 22px;color:var(--soft);max-width:52ch}
+#seaEx .sea-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:40px;color:inherit;text-decoration:none;font:400 15px/1.5 var(--mono);border-bottom:1px solid currentColor;padding-bottom:3px}
+@media(max-width:800px){
+ #sea h2{font-size:32px;line-height:35px}
+ #seaCommit{padding:72px 24px}
+ #seaEx{grid-template-columns:1fr;padding:72px 24px;gap:56px}
+}
+@media(max-width:330px){#seaCommit,#seaEx{padding-left:16px;padding-right:16px}}
+</style>
+
+<section class="gx" id="g6" aria-labelledby="g6Title">
+ <div class="scene" aria-hidden="true">
+   <div class="sea"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></div>
+   <div class="cream"><div class="base"></div><div class="stroke"></div></div>
+   <div class="veil"></div><div class="wash"></div>
+ </div>
+ <div class="intro resting"><p class="kicker" data-text="label"></p><h1 id="g6Title"></h1></div>
+ <button type="button" class="touch resting"><span class="trail"></span><span class="orb"><svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 12H3m10-10L3 12l10 10"/></svg></span><span class="hint" data-text="hint"></span></button>
+ <button type="button" class="jump resting" data-text="shortcut"></button>
+ <section class="panel" aria-hidden="true">
+   <div><p class="kicker" data-text="route"></p><h3 tabindex="-1"></h3><button type="button" class="more" data-text="shortcut"></button></div>
+   <button type="button" class="replay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4v6h6"/></svg><span data-text="replay"></span></button>
+ </section>
+</section>
+<script>
+/* Gesture 06 */
+
+(()=>{
+ 'use strict';
+ const S=document.getElementById('g6');if(!S)return;
+ const en=window.BZL!=='it';
+ const words=en?{
+  label:'The Sea',title:'From Varigotti <br>to Lampedusa',hint:'Swipe left across the cream or tap the arrow.',shortcut:'Our commitment',route:'Varigotti · Lampedusa',headline:'The same sea.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Play again',action:'Swipe the cream to reveal the sea'
+ }:{
+  label:'Il Mare',title:'Da Varigotti <br>a Lampedusa',hint:'Scorri verso sinistra sulla crema o tocca la freccia.',shortcut:'Il nostro impegno',route:'Varigotti · Lampedusa',headline:'Lo stesso mare.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
+ };
+ const $=s=>S.querySelector(s),stage=S,hit=$('.touch'),jump=$('.jump'),again=$('.replay'),panel=$('.panel'),stroke=$('.stroke'),cream=$('.cream'),ship=$('.sea img'),veil=$('.veil'),wash=$('.wash'),orb=$('.orb'),heading=$('.panel h3');
+ $('.intro h1').innerHTML=words.title;heading.innerHTML=words.headline;
+ S.querySelectorAll('[data-text]').forEach(x=>x.textContent=words[x.dataset.text]);
+ hit.setAttribute('aria-label',words.action);
+ const rm=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-aspect-ratio:9/10)');
+ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),sub=(t,a,b)=>ease((t-a)/(b-a));
+ let state='ready',hold=null,frame=0,last=0,ratio=1,slope=.192,zoom=2,endZoom=1.5,boat=.40,mark=.265;
+ function syncSize(){
+  ratio=stage.clientWidth/stage.clientHeight;
+  slope=.128*(mobile.matches?930/1420:1560/1040);
+  zoom=Math.max(2.33,1.70/ratio);
+  endZoom=Math.max(1.09,1.74/ratio);
+  boat=Math.max(.31,1.012-endZoom*.394);
+  mark=.265;
+  stage.style.setProperty('--oy',(100*(.407+(.81-mark)*slope))+'%');
+  stage.style.setProperty('--theta',(Math.atan(slope/ratio)*180/Math.PI)+'deg');
+  orb.style.transform='translate(-50%,-50%) rotate('+Math.atan(slope/ratio)+'rad)';
+  paint(last)
+ }
+ function groove(p){
+  if(p<=0){stroke.style.clipPath='inset(0 0 0 100%)';return}
+  if(p>=1){stroke.style.clipPath='none';return}
+  const x=1.10-p*.835, y=.407+(x-mark)*slope, rx=(mobile.matches?.10:.055)*(1.55-p*.74),ry=rx*(mobile.matches?930/1420:1.5);
+  const pts=['120% -25%','120% 125%',(x+.035)*100+'% 125%'];
+  for(let j=0;j<=24;j++){
+    const a=Math.PI*j/24;
+    pts.push((x-rx*Math.sin(a)+.03*Math.cos(a))*100+'% '+(y+ry*Math.cos(a))*100+'%');
+  }
+  pts.push((x-.03)*100+'% -25%');stroke.style.clipPath='polygon('+pts.join(',')+')';
+ }
+ function paint(t){
+  last=t;
+  const p=t<=820?sub(t,0,820):1, fade=sub(t,1010,2020), pull=sub(t,1540,3060),words=sub(t,2120,3020);
+  groove(p);
+  cream.style.opacity=1-fade;
+  veil.style.opacity=.38*Math.sin(fade*Math.PI);
+  veil.style.transform='rotate('+Math.atan(slope/ratio)+'rad) scale(1.6,'+(.35+fade)+')';
+  ship.style.setProperty('--zoom',((zoom+(endZoom-zoom)*pull)*100)+'%');
+  ship.style.setProperty('--ship',((mark+(boat-mark)*pull)*100)+'%');
+  const endTop=ratio<.87?.287:ratio>1.92?.282:.319;
+  ship.style.top=((.407+(endTop-.407)*pull)*100)+'%';
+  wash.style.opacity=sub(t,1800,2750);
+  panel.style.visibility=words>0?'visible':'hidden';
+  panel.style.opacity=words;
+  panel.style.transform='translateY('+((1-words)*14)+'px)';
+ }
+ function mode(next){
+   state=next;
+   stage.classList.toggle('showing',next==='showing');stage.classList.toggle('playing',next!=='ready'&&next!=='showing');
+   const done=next==='showing';
+   hit.disabled=done;$('.more').disabled=!done;
+   again.disabled=!done;
+   panel.setAttribute('aria-hidden',String(!done));
+   $('.intro').setAttribute('aria-hidden',String(done));
+ }
+ function finish(focus=false){
+  hold=null;cancelAnimationFrame(frame);paint(3100);mode('showing');
+  if(focus)heading.focus({preventScroll:true});
+ }
+ function play(focus=false){
+   if(state==='showing'||state==='playing')return;
+   if(rm.matches){finish(focus);return}
+   hold=null;mode('playing');const from=last,start=performance.now();
+   function step(now){
+    const t=from+Math.max(0,now-start);
+    if(t>=3100||rm.matches)return finish(focus);
+    paint(t);frame=requestAnimationFrame(step);
+   }
+   frame=requestAnimationFrame(step)
+ }
+ function reset(focus){
+  cancelAnimationFrame(frame);hold=null;mode('ready');paint(0);
+  if(focus)hit.focus({preventScroll:true});
+ }
+ hit.addEventListener('pointerdown',e=>{
+   if(state!=='ready'||!e.isPrimary||e.button!==0)return;
+   hold={id:e.pointerId,x:e.clientX,y:e.clientY};hit.setPointerCapture(e.pointerId)
+ });
+ hit.addEventListener('pointermove',e=>{
+   if(!hold||e.pointerId!==hold.id||rm.matches)return;
+   const move=hold.x-e.clientX;
+   if(state==='ready'&&(move<5||move<Math.abs(e.clientY-hold.y)))return;
+   if(state==='ready')mode('drag');
+   const pct=clamp(move/(stage.clientWidth*.55)),pos=.14+pct*.86;
+   let lo=0,hi=1;
+   for(let j=0;j<9;j++){let q=(lo+hi)/2;if(ease(q)<pos)lo=q;else hi=q}
+   paint(820*(lo+hi)/2);
+ });
+ hit.addEventListener('pointerup',e=>{if(hold&&e.pointerId===hold.id)play()});
+ hit.addEventListener('pointercancel',e=>{if(hold&&e.pointerId===hold.id)reset(false)});
+ hit.onclick=e=>play(e.detail===0);
+ /* "Our commitment" always goes straight to the blue panel */
+ const commit=e=>{const c=document.getElementById('seaCommit');if(!c)return;const h=document.getElementById('hdr').offsetHeight;scrollTo({top:c.getBoundingClientRect().top+scrollY-h,behavior:rm.matches?'auto':'smooth'});const t=c.querySelector('h2');if(t)t.focus({preventScroll:true})};
+ jump.onclick=commit;$('.more').onclick=commit;
+ again.onclick=e=>reset(e.detail===0);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&(state==='playing'||state==='drag'))finish(true)});
+ window.addEventListener('resize',syncSize,{passive:true});
+ if('ResizeObserver'in window)new ResizeObserver(syncSize).observe(stage);
+ mode('ready');syncSize()
+})();
+
+
+</script>
+
+<section id="seaCommit" aria-labelledby="seaCT">
+ <div class="sea-in">
+  <p class="sea-k" data-s="pending"></p>
+  <h2 id="seaCT" tabindex="-1" data-s="cTitle"></h2>
+  <p class="sea-terms" data-s="terms"></p>
+  <p class="sea-note" data-s="note"></p>
+ </div>
+</section>
+<section id="seaEx" aria-labelledby="seaET">
+ <div>
+  <p class="sea-k" data-s="exK"></p>
+  <h2 id="seaET" data-s="exTitle"></h2>
+  <div class="sea-sum">
+   <div><div class="sea-qty" role="group" data-sl="qty"><button type="button" id="seaMinus" data-sl="less">−</button><output id="seaN" aria-live="polite">2</output><button type="button" id="seaPlus" data-sl="more">+</button></div></div>
+   <span class="sea-what" id="seaWhat"></span><span class="sea-eq" aria-hidden="true">→</span><span class="sea-eur" id="seaEur" aria-live="polite"></span>
+  </div>
+  <p class="sea-small" data-s="exNote"></p>
+  <p class="sea-small" data-s="stays"></p>
+ </div>
+ <div>
+  <details><summary data-s="q1"></summary><p data-s="a1"></p></details>
+  <details><summary data-s="q2"></summary><p data-s="a2"></p></details>
+  <a class="sea-link" data-go="product"><span data-s="toCream"></span><span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<script>
+/* The Sea: words in both languages, and an example counter that never touches the cart */
+(()=>{
+ const S=document.getElementById('sea');if(!S)return;const it=window.BZL==='it';
+ const t=it?{pending:'Progetto in preparazione',cTitle:'Il nostro impegno',
+   terms:'Bozzolasco destinerebbe 1 € per ogni prodotto acquistato su bozzolasco.com alla cura delle tartarughe marine a Lampedusa. Chi acquista paga lo stesso prezzo.',
+   note:'Condizioni proposte, in revisione. Destinatario, data di inizio e condizioni saranno confermati prima del lancio.',
+   exK:'Un esempio',exTitle:'Due vasetti, due euro.',exNote:'Questo contatore è solo un esempio: non modifica il carrello.',stays:'I soggiorni non contano mai.',
+   q1:'Come si calcola?',a1:'1 € per ogni prodotto acquistato su bozzolasco.com. I soggiorni non sono inclusi.',
+   q2:'Dove troverò gli aggiornamenti?',a2:'In questa pagina compariranno soltanto i versamenti verificati, ciascuno con la sua data.',
+   toCream:'Crema mani',qty:'Quanti vasetti, nell’esempio',less:'Un vasetto in meno',more:'Un vasetto in più',jar:n=>n===1?'vasetto di Crema mani':'vasetti di Crema mani',eur:n=>n+' €'}
+  :{pending:'Project in preparation',cTitle:'Our commitment',
+   terms:'Bozzolasco would give €1 for each product purchased on bozzolasco.com towards the care of sea turtles on Lampedusa. The customer pays the same price.',
+   note:'Proposed terms, under review. The recipient, the start date and the terms will be confirmed before launch.',
+   exK:'An example',exTitle:'Two jars, two euros.',exNote:'This counter is only an example: it does not change your cart.',stays:'Stays never count.',
+   q1:'How is it calculated?',a1:'€1 for each product purchased on bozzolasco.com. Stays are not included.',
+   q2:'Where will I find updates?',a2:'Only verified transfers will appear on this page, each with its date.',
+   toCream:'Hand Cream',qty:'How many jars, in the example',less:'One jar fewer',more:'One more jar',jar:n=>n===1?'Hand Cream jar':'Hand Cream jars',eur:n=>'€'+n};
+ S.querySelectorAll('[data-s]').forEach(e=>e.textContent=t[e.dataset.s]);
+ S.querySelectorAll('[data-sl]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.sl]));
+ let n=2;const N=document.getElementById('seaN'),E=document.getElementById('seaEur'),W=document.getElementById('seaWhat'),m=document.getElementById('seaMinus'),p=document.getElementById('seaPlus');
+ const draw=()=>{N.textContent=n;E.textContent=t.eur(n);W.textContent=t.jar(n);m.disabled=n<=1;p.disabled=n>=10};
+ m.onclick=()=>{n=Math.max(1,n-1);draw();if(m.disabled)p.focus()};p.onclick=()=>{n=Math.min(10,n+1);draw();if(p.disabled)m.focus()};draw();
+})();
+</script>
+</section>
+<section id="stayPg" aria-labelledby="stTitle">
+<style>
+/* ===== The Stay · the house and the two apartments. Bookings are not open in the preview ===== */
+#stayPg{background:var(--paper);color:var(--ink);font:400 17px/28px "Jost",var(--futura)}
+#stayPg *,#stViewer *,#stBook *{box-sizing:border-box}
+#stayPg em{font-style:normal}
+#stayPg h1,#stayPg h2,#stayPg h3,#stBook h2{margin:0;font-family:"Jost",var(--futura);font-weight:400;text-transform:none;letter-spacing:.005em}
+#stayPg h1{font-size:clamp(34px,4.6vw,72px);line-height:1.06;text-wrap:balance}
+#stayPg h2,#stBook h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1}
+#stayPg h3{font-size:28px;line-height:1.2}
+#stayPg p,#stBook p{margin:0}
+#stayPg button,#stViewer button,#stBook button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
+#stayPg :focus-visible,#stViewer :focus-visible,#stBook :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#stayPg .st-k,#stBook .st-k{font:400 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.st-hero{position:relative;height:calc(100svh - var(--hh,77px));min-height:440px;max-height:1000px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+#stayPg .st-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2}
+.st-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,14,15,.68) 0%,rgba(10,14,15,.34) 34%,rgba(10,14,15,0) 62%)}
+.st-hero .st-in{padding:0 clamp(24px,8.5vw,145px) clamp(40px,8vh,88px);max-width:1700px;width:100%;margin:0 auto}
+.st-hero h1{margin-top:14px;max-width:16ch}
+.st-jumps{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:26px}
+#stayPg .st-jump{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font:400 15px/1.5 var(--mono);border-bottom:1px solid currentColor;padding-bottom:3px}
+.st-sec{padding:clamp(72px,12vh,140px) 0 0;max-width:1700px;margin:0 auto}
+.st-sec:focus{outline:none}
+.st-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 clamp(24px,8.5vw,145px)}
+.st-head .st-k{color:var(--soft);margin-bottom:12px}
+.st-arrows{display:flex;gap:10px}
+#stayPg .st-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center}
+#stayPg .st-arrows button:disabled{opacity:.3;cursor:default}
+.st-arrows svg{width:18px;height:18px;display:block}
+.st-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding:0 clamp(24px,8.5vw,145px) 6px;scroll-padding:0 clamp(24px,8.5vw,145px);scrollbar-width:thin;overscroll-behavior-x:contain}
+.st-rail figure{margin:0;flex:0 0 auto;scroll-snap-align:start;width:min(72vw,calc((100svh - 300px) * .8),560px);min-width:240px}
+#stayPg .st-rail .st-ph{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;background:#d9d7d0}
+#stayPg .st-rail img{display:block;width:100%;height:100%;object-fit:cover}
+.st-rail figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font:400 15px/1.5 "Jost",var(--futura);color:#6d6b64}
+.st-rail figcaption span:last-child{font-family:var(--mono);font-size:13px}
+.st-apts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);padding:0 clamp(24px,8.5vw,145px);margin-top:34px}
+.st-apt{border:1px solid var(--line);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px;min-height:300px}
+.st-apt .st-k{color:var(--soft)}
+.st-apt p{color:var(--soft);max-width:40ch}
+#stayPg .st-how{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:#121211;color:#f4f3ef;font:400 14px/1 var(--mono);letter-spacing:.02em}
+.st-end{padding:clamp(56px,9vh,110px) clamp(24px,8.5vw,145px) clamp(72px,12vh,140px);max-width:1700px;margin:0 auto;color:var(--soft)}
+#stViewer{position:fixed;inset:0;z-index:300;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 24px;border:0;background:#151513;color:#fafaf7;font:400 15px/1.5 "Jost",var(--futura)}
+#stViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#stViewer .st-vt,#stViewer .st-vb{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-family:var(--mono)}
+#stViewer .st-vb{font-family:"Jost",var(--futura)}
+#stViewer img{width:100%;height:100%;object-fit:contain;display:block}
+#stViewer .st-box{min-height:0;min-width:0}
+#stViewer button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:10px}
+#stViewer .st-nav{display:flex;gap:10px}
+#stViewer .st-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,250,247,.55);justify-content:center}
+#stViewer svg{width:18px;height:18px}
+#stBook{position:fixed;inset:0 0 0 auto;z-index:300;width:min(460px,100%);height:100%;max-height:none;margin:0;border:0;padding:28px clamp(24px,4vw,40px);background:#f4f3ef;color:#1c1c1a;font:400 17px/28px "Jost",var(--futura);box-shadow:-24px 0 80px rgba(0,0,0,.25)}
+#stBook::backdrop{background:rgba(24,25,24,.4)}
+#stBook .st-x{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1.5 var(--mono);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#stBook .st-k{color:#5d5c57;margin-top:36px;display:flex;align-items:center;gap:10px}
+#stBook .st-k::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor}
+#stBook h2{margin-top:12px}
+#stBook p{margin-top:18px;color:#5d5c57}
+#stBook .st-links{display:grid;gap:12px;margin-top:30px}
+#stBook .st-links button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:1px solid #d9d7d0;color:#8a8882;cursor:not-allowed;font:400 15px/1.4 var(--mono);text-align:left}
+#stBook .st-links small{font-size:12px}
+@media(max-width:800px){
+ #stayPg h1{font-size:32px;line-height:35px}#stayPg h2,#stBook h2{font-size:32px;line-height:35px}
+ .st-hero .st-in{padding:0 24px 40px}
+ #stayPg .st-hero img{object-position:42% 55%}
+ .st-head,.st-apts{padding:0 24px}.st-rail{padding:0 24px 6px;scroll-padding:0 24px}
+ .st-sec{padding-top:72px}
+ .st-apts{grid-template-columns:1fr}
+ .st-apt{min-height:0}
+ #stayPg .st-how{margin-top:10px}
+ .st-end{padding:56px 24px 72px}
+ .st-arrows{display:none}
+}
+@media(max-width:330px){.st-hero .st-in,.st-head,.st-apts,.st-end{padding-left:16px;padding-right:16px}.st-rail{padding:0 16px 6px}}
+@media(prefers-reduced-motion:reduce){.st-rail{scroll-behavior:auto}}
+</style>
+ <div class="st-hero">
+  <img src="p/gest/terrace.webp" width="1440" height="960" alt="" data-sa="heroAlt" loading="lazy">
+  <div class="st-in">
+   <p class="st-k">La Selva · Varigotti, Liguria</p>
+   <h1 id="stTitle" data-s="title"></h1>
+   <div class="st-jumps"><a class="st-jump" href="#stHouse" data-jump="stHouse"><span data-s="jHouse"></span><span aria-hidden="true">↓</span></a><a class="st-jump" href="#stApts" data-jump="stApts"><span data-s="jApts"></span><span aria-hidden="true">↓</span></a></div>
+  </div>
+ </div>
+ <section class="st-sec" id="stHouse" tabindex="-1" aria-labelledby="stHT">
+  <div class="st-head"><div><p class="st-k" data-s="visitK"></p><h2 id="stHT" data-s="visit"></h2></div>
+   <div class="st-arrows"><button type="button" id="stPrev" data-sl="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="stNext" data-sl="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="st-rail" id="stRail" tabindex="0" role="group" data-sl="gallery">
+   <figure><button type="button" class="st-ph" data-i="0"><img src="p/img2/casa3_d.jpg" width="2000" height="1333" alt="" loading="lazy" style="object-position:68% 50%"></button><figcaption><span data-s="c0"></span><span>1 / 4</span></figcaption></figure>
+   <figure><button type="button" class="st-ph" data-i="1"><img src="p/gest/stairs.webp" width="1260" height="1890" alt="" loading="lazy" style="object-position:50% 62%"></button><figcaption><span data-s="c1"></span><span>2 / 4</span></figcaption></figure>
+   <figure><button type="button" class="st-ph" data-i="2"><img src="p/img2/casa4_d.jpg" width="2000" height="1333" alt="" loading="lazy" style="object-position:62% 50%"></button><figcaption><span data-s="c2"></span><span>3 / 4</span></figcaption></figure>
+   <figure><button type="button" class="st-ph" data-i="3"><img src="p/gest/sky.webp" width="1120" height="1680" alt="" loading="lazy" style="object-position:40% 78%"></button><figcaption><span data-s="c3"></span><span>4 / 4</span></figcaption></figure>
+  </div>
+ </section>
+ <section class="st-sec" id="stApts" tabindex="-1" aria-labelledby="stAT">
+  <div class="st-head"><div><p class="st-k" data-s="aptK"></p><h2 id="stAT" data-s="apts"></h2></div></div>
+  <div class="st-apts">
+   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a1"></h3><p data-s="aText"></p><button type="button" class="st-how" data-apt="1" aria-haspopup="dialog"><span data-s="how"></span></button></article>
+   <article class="st-apt"><p class="st-k" data-s="soon"></p><h3 data-s="a2"></h3><p data-s="aText"></p><button type="button" class="st-how" data-apt="2" aria-haspopup="dialog"><span data-s="how"></span></button></article>
+  </div>
+ </section>
+ <p class="st-end" data-s="end"></p>
+</section>
   <section id="contact" aria-labelledby="cTitle">
     <div class="cpage-in">
-      <h1 id="cTitle" data-c="title">Contact</h1>
-      <p class="c-lead" data-c="place">Bozzolasco. Varigotti, Liguria.</p>
-      <p class="c-note" data-c="note">Preview: the address for writing to us will be added here before the shop opens.</p>
+      <h1 id="cTitle" data-c="title">Write to us</h1>
+      <div class="c-row"><p class="c-mail">info@bozzolasco.com</p><p class="c-lead" data-c="place">Varigotti, Liguria</p></div>
     </div>
   </section>
 </main>
 
-<footer class="wrap"><div class="in"><b style="font-family:var(--futura);font-weight:700;letter-spacing:.18em;color:#f4f3ef">BOZZOLASCO</b><span>Varigotti, Liguria</span><a class="ffoot" href="#en-hand-cream" data-go="product" data-k="foot">Hand Cream, 50 ml</a></div></footer>
+<footer class="wrap"><div class="fnav" role="navigation" aria-label="Footer"><a href="#en" data-go="house" data-k="nHouse">The House</a><a href="#en-zefferino" data-go="zef">Zefferino</a><a href="#en-origins" data-go="origins" data-xit="Le origini">The Origins</a><a href="#en-hand-cream" data-go="product" data-k="nHand">Hand Cream</a><a href="#en-sea" data-go="sea" data-xit="Il Mare">The Sea</a><a href="#en-stay" data-go="stay" data-xit="Soggiornare">The Stay</a><a href="#en-contact" data-go="contact" data-k="nContact">Contact</a></div><div class="in"><b style="font-family:var(--futura);font-weight:700;letter-spacing:.18em;color:#f4f3ef">BOZZOLASCO</b><span>Varigotti, Liguria</span><a class="ffoot" href="#en-hand-cream" data-go="product" data-k="foot">Hand Cream, 50 ml</a></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbg" in="SourceGraphic" stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>
 <div class="shade" id="shade"></div>
@@ -2323,7 +2718,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  </div>
 </dialog>
 <script>
-/* Gesture 01 */
+/* Zefferino's sky */
 (()=>{
  const P=document.getElementById('hp5'),D=document.getElementById('g1Dlg');if(!P||!D)return;
  const $=k=>P.querySelector('[data-g="'+k+'"]')||D.querySelector('[data-g="'+k+'"]');
@@ -2359,6 +2754,10 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const lang=window.BZL==='it'?'it':'en';let night=false;
 
  let pageUi=null;
+ /* by day the scene sits on warm paper, so the header turns solid while it is on screen; at night it goes back to white on dark */
+ const R=document.documentElement,H=document.getElementById('hdr');
+ function paper(){const on=R.classList.contains('house')&&!night&&Math.abs(P.getBoundingClientRect().top)<innerHeight*.5;R.classList.toggle('on-paper',on);if(on)H.classList.remove('over-img');else if(R.classList.contains('house')&&!R.classList.contains('at-foot')&&!document.getElementById('nav').classList.contains('open'))H.classList.add('over-img')}
+ addEventListener('scroll',paper,{passive:true});addEventListener('resize',paper,{passive:true});
  function words(){
   const t=T[lang],s=night?t.night:t.day;
   $('tEyebrow').textContent=t.eyebrow;
@@ -2460,7 +2859,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   raf=requestAnimationFrame(step);
  }
  function toggle(){
-  night=!night;P.classList.toggle('night',night);
+  night=!night;P.classList.toggle('night',night);paper();
   if(night)trace();else{cancelAnimationFrame(raf);clearT=setTimeout(wipe,700)}
   const st=$('story');
   if(still.matches)words();else{st.classList.add('swap');setTimeout(()=>{words();st.classList.remove('swap')},night?420:260)}
@@ -2534,10 +2933,163 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  book.addEventListener('pointerup',drop);book.addEventListener('pointercancel',drop);
 
  P.setAttribute('aria-label',lang==='it'?'Il cielo di Zefferino':'Zefferino’s sky');
- words();
+ words();paper();
 })();
 </script>
-<script>if(window.BZL==='it'){[['g2','Trent’anni in un gesto'],['g4','Il tappo che gira il tempo'],['g5','La casa in tasca'],['g6','La scia']].forEach(([i,n])=>{const e=document.getElementById(i);if(e&&i!=='g2')e.setAttribute('aria-label',n)})}</script>
+<style>
+#ogViewer .viewtop,#ogViewer .viewbottom{display:flex;align-items:center}
+#ogViewer{background:#151513;color:#fafaf7;height:100%;width:100%;padding:0 var(--pad)}
+#ogViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:og-view .4s ease}
+#ogViewer .viewtop,#ogViewer .viewbottom{justify-content:space-between;gap:16px;min-height:70px;font-size:.9375rem;padding:12px 0}
+#ogViewer .viewtop{font-family:var(--mono)}
+#ogViewer .imagebox{min-height:0;min-width:0;cursor:zoom-out}
+#ogViewer .imagebox img{height:100%;width:100%;object-fit:contain}
+#ogViewer .viewbottom button{flex:none}
+@media(max-width:800px){#ogViewer .viewbottom{flex-wrap:wrap;justify-content:center;text-align:center;gap:8px;padding:16px 0 24px}
+#ogViewer{padding:0}
+#ogViewer .viewtop,#ogViewer .viewbottom{padding-inline:var(--pad)}}
+#ogViewer .viewtop>span{display:flex;align-items:center;gap:1.25rem}
+#ogViewer .viewtop .line{font:400 .9375rem/1.4 var(--face)}
+#ogViewer .imagebox{scrollbar-width:thin;overflow:auto;overscroll-behavior:contain;cursor:zoom-in}
+#ogViewer .imagebox.detail{cursor:zoom-out}
+#ogViewer .imagebox.detail img{object-fit:fill;height:auto;max-width:none;width:max(165%,1000px)}
+#ogViewer .imagebox.detail img.portrait{width:max(118%,650px)}
+@media(max-width:480px){#ogViewer .viewtop>span{gap:0}
+#ogViewer .viewtop #viewlabel{display:none}}
+@media(max-height:500px) and (orientation:landscape){#ogViewer .viewtop,#ogViewer .viewbottom{min-height:44px;padding-block:2px}
+#ogViewer .viewtop .dismiss{min-height:38px}}
+</style>
+<dialog id="ogViewer">
+ <div class="viewtop"><span><span id="og-viewlabel" aria-live="polite"></span><button type="button" id="og-detail" class="line" aria-pressed="false"></button></span><button type="button" class="dismiss" id="og-vclose"><span aria-hidden="true">×</span><span data-vt="close"></span></button></div>
+ <div class="imagebox"><img id="og-large" alt=""></div>
+ <div class="viewbottom"><span id="og-viewcap"></span><button type="button" id="og-switch" class="line" hidden></button></div>
+</dialog>
+<script>
+/* Chapter II: words from Lorenzo's copy file, the jar that turns to show its label, and the photo viewer */
+(()=>{
+ const A=document.getElementById('og-story'),V=document.getElementById('ogViewer');if(!A||!V)return;
+ const copy={"it": {"detail": "Vedi dettaglio", "whole": "Foto intera", "chapter": "Capitolo II", "title": "Le origini di Bozzolasco", "subtitle": "Il gesto che non si vede.", "first": "Se volessimo contare i gesti che sono serviti a comporre questo mosaico, da dove cominceremmo?", "second": "Dalle pietre, probabilmente.", "third": "Noi siamo partiti dall’ultimo gesto. Quello che Zefferino faceva a lavoro finito.", "read": "Continua a leggere", "stoneCap": "Varigotti. Un dettaglio del mosaico.", "stoneAlt": "Una curva di pietre dorate abbraccia i ciottoli grigioazzurri del mosaico di Zefferino.", "oil": "Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.", "turn": "Di solito era lui a fare le domande. Questa volta ne è venuta in mente una a noi.", "question": "E se dedicassimo alle mani la stessa attenzione che lui dedicava a ogni singola pietra?", "birth": "Da quella domanda è nata Bozzolasco Cosmetics.", "formula": "Dal gesto alla formula", "chem": "La chimica, a cui Zefferino aveva dedicato la sua vita professionale, è tornata nella nostra storia quando abbiamo deciso di creare una crema per le mani.", "partner": "Per la formulazione e la produzione ci siamo rivolti a Selune, un laboratorio cosmetico italiano.", "choice": "Abbiamo provato diverse formule. Nell’elenco degli ingredienti di quella che abbiamo scelto, quattro parole ci riportano a Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olio d’oliva.", "oliveCap": "Un ramo d’ulivo a Varigotti.", "oliveAlt": "Olive scure fra le foglie argentate di un ramo a Varigotti.", "last": "La prima creazione", "jarcopy": "Per la nostra prima crema mani abbiamo voluto che anche il vasetto raccontasse da dove veniamo.", "lidCap": "La Crema mani Bozzolasco.", "lidAlt": "Il vasetto visto dall’alto, tra le pietre e le foglie d’ulivo, con il marchio sul tappo di bambù.", "sideCap": "La casa sul vasetto.", "sideAlt": "Sul vasetto, accanto a un veliero, si riconoscono i mosaici e la scala esterna della casa.", "showSide": "Guarda la casa sul vasetto", "showLid": "Torna alla vista dall’alto", "illustration": "In mezzo alle onde, accanto a un veliero, si riconosce la casa di Varigotti.", "closeLine": "Per ritrovare il gesto di Zefferino, invece, bisogna aprire il vasetto.", "cta": "Scopri la Crema mani", "close": "Chiudi", "zoom": "Ingrandisci", "region": "Varigotti, Liguria", "counter": "Foto"}, "en": {"detail": "See detail", "whole": "Full image", "chapter": "Chapter II", "title": "The Origins of Bozzolasco", "subtitle": "The gesture you can’t see.", "first": "If we tried to count every movement of Zefferino’s hands as he made this mosaic, where would we begin?", "second": "We’d probably start with the stones.", "third": "We began at the end, with something he did once the day’s work was done.", "read": "Read on", "stoneCap": "Varigotti. A detail of the mosaic.", "stoneAlt": "An arc of golden stone curves around the blue-grey pebbles in Zefferino’s mosaic.", "oil": "Once he’d put his tools away, Zefferino would rub a little olive oil into his hands.", "turn": "It was usually Zefferino who asked the questions. This time, we had one of our own.", "question": "What if we gave our hands the same care and attention he gave each stone?", "birth": "That question was the beginning of Bozzolasco Cosmetics.", "formula": "From gesture to formula", "chem": "Zefferino spent his working life in chemistry. It came back into our story when we decided to make a hand cream.", "partner": "We turned to Selune, an Italian cosmetics laboratory, to formulate and produce the cream.", "choice": "We tried several formulas. In the ingredient list of the one we chose, four words take us back to Varigotti.", "inci": "Olea Europaea Fruit Oil", "common": "Olive oil.", "oliveCap": "An olive branch in Varigotti.", "oliveAlt": "Dark olives among the silvery leaves of an olive tree in Varigotti.", "last": "Our first creation", "jarcopy": "When we made our first hand cream, we wanted the jar itself to tell the story of where we came from.", "lidCap": "Bozzolasco Hand Cream.", "lidAlt": "The hand cream jar seen from above, with the Bozzolasco mark on the bamboo lid, surrounded by stones and olive leaves.", "sideCap": "The house on the jar.", "sideAlt": "The house with its mosaics and outdoor staircase appears beside a sailing ship on the label.", "showSide": "See the house on the jar", "showLid": "View from above", "illustration": "Among the waves, beside a sailing ship, you can make out the house in Varigotti.", "closeLine": "To find Zefferino’s gesture, though, you have to open the jar.", "cta": "Discover the Hand Cream", "close": "Close", "zoom": "Enlarge", "region": "Varigotti, Liguria", "counter": "Photo"}};
+ const T=copy[window.BZL==='it'?'it':'en'],text=k=>T[k];
+ const one=s=>A.querySelector(s),all=s=>[...A.querySelectorAll(s)],v=id=>document.getElementById('og-'+id);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),mode=()=>motion.matches?'auto':'smooth';
+ let side=false,viewId='',opener=null;
+ const img=id=>one('[data-alt="'+id+'Alt"]');
+ const write=(n,k)=>{n.dataset.text=k;n.textContent=text(k)};
+ function zoomNames(){all('[data-zoom]').forEach(b=>b.setAttribute('aria-label',text('zoom')+' · '+text(b.dataset.zoom+'Cap')))}
+ function updateJar(){const cur=side?'side':'lid';
+  one('#og-jar img:first-child').setAttribute('aria-hidden',String(side));one('#og-jar img:last-child').setAttribute('aria-hidden',String(!side));
+  write(v('paircap'),cur+'Cap');write(v('toggle'),side?'showLid':'showSide');all('.pair [data-zoom]').forEach(b=>b.dataset.zoom=cur);zoomNames()}
+ all('[data-text]').forEach(el=>el.textContent=text(el.dataset.text));
+ all('[data-alt]').forEach(el=>el.alt=text(el.dataset.alt));
+ V.querySelector('[data-vt=close]').textContent=text('close');V.setAttribute('aria-label',text('zoom'));
+ updateJar();
+ /* the passages rise into view as they are reached, with the same 1.4 s fade and 1.6 s lift as Zefferino */
+ if('IntersectionObserver'in window&&!motion.matches){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add('seen');io.unobserve(e.target)}},{threshold:0,rootMargin:'0px 0px -3% 0px'});
+  A.classList.add('observe');all('.appear').forEach(e=>io.observe(e));
+ }
+ function magnify(on){const box=V.querySelector('.imagebox'),ph=v('large');box.classList.toggle('detail',on);v('detail').textContent=text(on?'whole':'detail');v('detail').setAttribute('aria-pressed',String(on));ph.classList.toggle('portrait',viewId==='stone');
+  const id=viewId;const centre=()=>{if(!on||id!==viewId||!box.classList.contains('detail'))return;const [x,y]=({side:[.44,.47],lid:[.5,.51],olive:[.5,.46],stone:[.425,.6]})[viewId]||[.5,.5];box.scrollLeft=box.scrollWidth*x-box.clientWidth/2;box.scrollTop=box.scrollHeight*y-box.clientHeight/2};
+  if(on){if(ph.complete)centre();else ph.onload=centre}else{box.scrollLeft=0;box.scrollTop=0}}
+ function lightbox(id,from){viewId=id;if(from)opener=from;const jar=id==='lid'||id==='side',large=v('large');
+  large.src=img(id).src;large.alt=text(id+'Alt');v('viewcap').textContent=text(id+'Cap');
+  v('viewlabel').textContent=jar?text('counter')+' '+(id==='lid'?'1':'2')+' / 2':text('region');
+  v('switch').hidden=!jar;v('switch').textContent=text(id==='lid'?'showSide':'showLid');
+  const zoomed=V.open?V.querySelector('.imagebox').classList.contains('detail'):innerWidth<650&&id!=='stone';
+  if(!V.open)V.showModal();magnify(zoomed)}
+ all('[data-zoom]').forEach(b=>b.onclick=()=>lightbox(b.dataset.zoom,b));
+ v('detail').onclick=()=>magnify(!V.querySelector('.imagebox').classList.contains('detail'));
+ V.querySelector('.imagebox').onclick=()=>v('detail').click();
+ v('switch').onclick=()=>lightbox(viewId==='lid'?'side':'lid');
+ v('vclose').onclick=()=>V.close();
+ V.addEventListener('keydown',e=>{e.stopPropagation();if(!v('switch').hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();v('switch').click()}});
+ V.addEventListener('close',()=>{if(['lid','side'].includes(viewId)){side=viewId==='side';updateJar()}v('large').removeAttribute('src');if(opener&&opener.isConnected)opener.focus({preventScroll:true})});
+ v('toggle').onclick=()=>{side=!side;updateJar();const b=v('jar').getBoundingClientRect();if(b.top<document.getElementById('hdr').getBoundingClientRect().bottom+8||b.bottom>innerHeight)one('.pair').scrollIntoView({block:'center',behavior:mode()})};
+ v('read').onclick=e=>{e.preventDefault();const q=v('question');q.focus({preventScroll:true});q.scrollIntoView({block:'center',behavior:mode()})};
+})();
+</script>
+<dialog id="stViewer">
+ <div class="st-vt"><span id="stVN" aria-live="polite"></span><button type="button" id="stVX"><span aria-hidden="true">×</span><span id="stVXT"></span></button></div>
+ <div class="st-box"><img id="stVI" alt=""></div>
+ <div class="st-vb"><span id="stVC"></span><span class="st-nav"><button type="button" id="stVP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="stVNx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></span></div>
+</dialog>
+<dialog id="stBook" aria-labelledby="stBT">
+ <button type="button" class="st-x" id="stBX"></button>
+ <p class="st-k" id="stBK"></p>
+ <h2 id="stBT"></h2>
+ <p id="stBP"></p>
+ <div class="st-links"><button type="button" disabled aria-disabled="true"><span>Airbnb</span><small id="stL1"></small></button><button type="button" disabled aria-disabled="true"><span>Booking.com</span><small id="stL2"></small></button></div>
+</dialog>
+<script>
+/* The Stay: a gallery that stays still until the visitor moves it, a full-photo viewer, and the "How to book" panel */
+(()=>{
+ const S=document.getElementById('stayPg'),V=document.getElementById('stViewer'),B=document.getElementById('stBook');if(!S||!V||!B)return;
+ const it=window.BZL==='it',$=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)');
+ const t=it?{title:'Certe storie si possono vivere.',jHouse:'Esplora la casa',jApts:'I due appartamenti',visitK:'La visita',visit:'La casa',
+   c0:'Gli archi',c1:'Gli oblò',c2:'Gli alberi',c3:'La poltrona blu',
+   alt:['Il portico in pietra con i due archi tra gli ulivi.','I due oblò azzurri nella parete a mosaico, sotto la scala.','Gli agrumi e gli ulivi sotto la terrazza, con il mare oltre.','La poltrona blu sotto il mosaico a spirale del portico.'],
+   heroAlt:'Due sedie bianche e un tavolino sulla terrazza, tra gli ulivi, davanti al mare.',
+   aptK:'Soggiornare',apts:'I due appartamenti',soon:'Dettagli in arrivo',a1:'Appartamento 01',a2:'Appartamento 02',
+   aText:'Fotografie delle stanze, posti letto e servizi saranno indicati qui dopo la verifica.',how:'Come prenotare',
+   end:'Anteprima: le prenotazioni non sono ancora aperte e questa pagina non raccoglie alcun dato.',
+   prev:'Fotografia precedente',next:'Fotografia successiva',gallery:'Fotografie della casa, scorri per vederle',enlarge:'Ingrandisci',close:'Chiudi',photo:'Foto',
+   bK:'Prenotazioni in apertura',bP:'Quando le prenotazioni apriranno, date, prezzi e pagamento saranno gestiti sulla piattaforma che sceglierai.',off:'non ancora attivo'}
+  :{title:'Some stories can be lived.',jHouse:'Explore the house',jApts:'The two apartments',visitK:'The visit',visit:'The house',
+   c0:'The arches',c1:'The portholes',c2:'The trees',c3:'The blue armchair',
+   alt:['The stone porch with its two arches among the olive trees.','The two blue portholes in the mosaic wall, under the stairs.','Citrus and olive trees below the terrace, with the sea beyond.','The blue armchair under the spiral mosaic on the porch.'],
+   heroAlt:'Two white chairs and a small table on the terrace, among the olive trees, facing the sea.',
+   aptK:'The stay',apts:'The two apartments',soon:'Details to come',a1:'Apartment 01',a2:'Apartment 02',
+   aText:'Room photographs, capacity, beds and amenities will be listed here once verified.',how:'How to book',
+   end:'Preview: bookings are not open yet, and this page collects no details.',
+   prev:'Previous photograph',next:'Next photograph',gallery:'Photographs of the house, scroll to see them',enlarge:'Enlarge',close:'Close',photo:'Photo',
+   bK:'Bookings opening soon',bP:'When bookings open, dates, prices and payment will be handled on the platform you choose.',off:'not active yet'};
+ S.querySelectorAll('[data-s]').forEach(e=>e.textContent=t[e.dataset.s]);
+ S.querySelectorAll('[data-sl]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.sl]));
+ S.querySelector('[data-sa]').alt=t.heroAlt;
+ const shots=[...S.querySelectorAll('.st-ph')];
+ shots.forEach((b,i)=>{b.querySelector('img').alt=t.alt[i];b.setAttribute('aria-label',t.enlarge+': '+t['c'+i])});
+ /* jump links inside the page */
+ S.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(a.dataset.jump),h=$('hdr').offsetHeight;scrollTo({top:s.getBoundingClientRect().top+scrollY-h+1,behavior:still.matches?'auto':'smooth'});s.focus({preventScroll:true})}));
+ /* gallery: swipe, arrows, or the keyboard */
+ const rail=$('stRail'),pv=$('stPrev'),nx=$('stNext');
+ const stepW=()=>{const f=rail.querySelector('figure');return f.getBoundingClientRect().width+16};
+ const ends=()=>{pv.disabled=rail.scrollLeft<8;nx.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
+ const move=d=>rail.scrollBy({left:d*stepW(),behavior:still.matches?'auto':'smooth'});
+ pv.onclick=()=>{move(-1);if(rail.scrollLeft-stepW()<8)nx.focus()};nx.onclick=()=>{move(1);if(rail.scrollLeft+stepW()>rail.scrollWidth-rail.clientWidth-8)pv.focus()};
+ rail.addEventListener('scroll',ends,{passive:true});rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){move(1);e.preventDefault()}else if(e.key==='ArrowLeft'){move(-1);e.preventDefault()}});
+ addEventListener('resize',ends,{passive:true});ends();
+ /* viewer: the whole photograph */
+ let cur=0,from=null;
+ const showV=i=>{cur=(i+4)%4;const im=shots[cur].querySelector('img');$('stVI').src=im.currentSrc||im.src;$('stVI').alt=im.alt;$('stVC').textContent=t['c'+cur];$('stVN').textContent=t.photo+' '+(cur+1)+' / 4'};
+ shots.forEach((b,i)=>b.onclick=()=>{from=b;showV(i);V.showModal()});
+ $('stVXT').textContent=t.close;$('stVP').setAttribute('aria-label',t.prev);$('stVNx').setAttribute('aria-label',t.next);V.setAttribute('aria-label',t.enlarge);
+ $('stVX').onclick=()=>V.close();$('stVP').onclick=()=>showV(cur-1);$('stVNx').onclick=()=>showV(cur+1);
+ V.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft'){showV(cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){showV(cur+1);e.preventDefault()}});
+ V.addEventListener('click',e=>{if(e.target===V||e.target.classList.contains('st-box'))V.close()});
+ V.addEventListener('close',()=>{$('stVI').removeAttribute('src');if(from&&from.isConnected)from.focus({preventScroll:true})});
+ /* how to book: the chosen apartment, "Bookings opening soon", and listing links that stay inactive in the preview */
+ let opener=null;
+ S.querySelectorAll('.st-how').forEach(b=>b.onclick=()=>{opener=b;$('stBT').textContent=t['a'+b.dataset.apt];B.showModal()});
+ $('stBX').textContent=t.close;$('stBK').textContent=t.bK;$('stBP').textContent=t.bP;$('stL1').textContent=$('stL2').textContent=t.off;
+ $('stBX').onclick=()=>B.close();B.addEventListener('click',e=>{if(e.target===B)B.close()});
+ B.addEventListener('keydown',e=>e.stopPropagation());
+ B.addEventListener('close',()=>{if(opener&&opener.isConnected)opener.focus({preventScroll:true})});
+})();
+</script>
+<script>
+/* Italian for the links added on 31 Dec, and Italian names for the new scenes and sections */
+if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.textContent=e.dataset.xit});
+ [['hp3','Sotto gli archi'],['hp2','Il vasetto nel tronco d’olivo'],['g4','Il tappo che gira il tempo'],['g5','La casa in tasca']].forEach(([i,n])=>{const e=document.getElementById(i);if(e)e.setAttribute('aria-label',n)});}
+/* switching IT / EN keeps the page and the reading position */
+(()=>{const K='bz_pos';
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(!a||a.dataset.l===window.BZL)return;
+  try{const max=document.documentElement.scrollHeight-innerHeight;sessionStorage.setItem(K,JSON.stringify({v:window.BZV,r:max>0?scrollY/max:0,t:Date.now()}))}catch(_){}},true);
+ let p=null;try{p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(_){}
+ if(!p||p.v!==window.BZV||Date.now()-p.t>15000||!(p.r>0))return;
+ const put=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(max>0)scrollTo(0,Math.round(p.r*max))};
+ [80,450,1100].forEach(ms=>setTimeout(put,ms));
+})();
+</script>
 <div class="suggest" id="suggest" hidden></div>
 
 <script>
@@ -2549,7 +3101,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
       nHouse:'The House', nHand:'Hand Cream', nZef:'Zefferino', nContact:'Contact', cart:'Cart', menu:'Menu', home:'Home', crumbProduct:'Hand Cream',
       fOlive:'Olive leaf', fMosaic:'Mosaic, La Selva', fBark:'Olive bark', fStone:'Stone', fTree:'Olive tree', fPebbles:'Pebbles', fJar:'In the olive tree', fJar2:'In the trunk',
       body:'Zefferino cared for his hands with olive oil. In our Hand Cream, we pair it with glycerin, urea and hyaluronic acid.',
-      offer:'50 ml · €38', add:'Add to cart', addShort:'Add',
+      offer:'50 ml', add:'Add to cart', addShort:'Add',
       fTitle:'The formula', fIntro:'A blend of hydrating ingredients, emollients and botanical extracts chosen for everyday hand care.',
       formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract',''],['Vitamin E','Known for its antioxidant properties.']],
       r1:'Take a small amount of cream.', r2:'Gently massage it into your hands.', r3:'Work from your wrists to your fingertips, paying special attention to your cuticles.', r4:'Reapply as needed.', rTitle:'The ritual', rText:'Gently massage a small amount of cream into your hands, working from your wrists to your fingertips. Pay special attention to your cuticles. Reapply as needed.',
@@ -2561,7 +3113,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
       nHouse:'La Casa', nHand:'Crema mani', nZef:'Zefferino', nContact:'Contatti', cart:'Carrello', menu:'Menu', home:'Home', crumbProduct:'Crema mani',
       fOlive:'Foglia d’olivo', fMosaic:'Mosaico, La Selva', fBark:'Corteccia d’olivo', fStone:'Pietra', fTree:'Olivo', fPebbles:'Ciottoli', fJar:'Nell’olivo', fJar2:'Nel tronco',
       body:'Per le sue mani Zefferino usava l’olio d’oliva. Nella nostra crema lo abbiniamo a glicerina, urea e acido ialuronico.',
-      offer:'50 ml · 38 €', add:'Aggiungi al carrello', addShort:'Aggiungi',
+      offer:'50 ml', add:'Aggiungi al carrello', addShort:'Aggiungi',
       fTitle:'La formula', fIntro:'Una combinazione di ingredienti idratanti, emollienti ed estratti botanici selezionati per la cura quotidiana delle mani.',
       formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto',''],['Vitamina E','Dalle proprietà antiossidanti.']],
       r1:'Prelevare una piccola quantità di crema.', r2:'Massaggiare delicatamente le mani.', r3:'Dal polso fino alla punta delle dita, soffermandosi sulle cuticole.', r4:'Ripetere il gesto secondo necessità.', rTitle:'Il rituale', rText:'Prelevare una piccola quantità di crema e massaggiare delicatamente le mani, dal polso fino alla punta delle dita, soffermandosi sulle cuticole. Ripetere il gesto secondo necessità.',
@@ -2641,8 +3193,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
       ${lastMsg ? `<small class="msg">${lastMsg}</small>` : ''}
       <div class="lc"><div class="qty sm"><button type="button" data-c="-" aria-label="−">−</button><output>${cart}</output><button type="button" data-c="+" aria-label="+">+</button></div>
       <button type="button" class="rm" data-c="x">${t.remove}</button></div>
-      <div class="lp"><span>${eur(PRICE)} ${t.unit}</span><span>${eur(cart*PRICE)}</span></div></div></div>
-      <div class="tot"><div class="sum"><span>${t.subtotal}</span><span>${eur(cart*PRICE)}</span></div><div class="note">${t.shipNote}</div></div>
+      </div></div>
       <button type="button" class="ck" disabled>${t.checkout}</button>`;
   };
   document.getElementById('lines').addEventListener('click', e => {
@@ -2754,12 +3305,12 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 <script>
 {
   const it=window.BZL==='it';
-  const t=it?{title:'La Casa',lead:'Varigotti, Liguria. Dove nascono l’olio d’oliva e la Crema mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
-            :{title:'The House',lead:'Varigotti, Liguria. Where the olive oil and the Hand Cream begin.',go:'Discover the Hand Cream',sOn:'Sound on',sOff:'Sound off',pause:'Pause',play:'Play'};
-  document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvPrice').textContent='38 €';document.getElementById('hvCta').textContent='Scopri la crema';document.getElementById('hvStripT').textContent='Crema mani · 50 ml · 38 €';document.getElementById('hvRail').setAttribute('aria-label','Scene');}
+  const t=it?{title:'La Casa',lead:'Per più di trent’anni, Zefferino ha costruito questa casa con le sue mani.',go:'Scopri la Crema mani',sOn:'Attiva audio',sOff:'Disattiva audio',pause:'Pausa',play:'Riproduci'}
+            :{title:'The House',lead:'For more than thirty years, Zefferino built this house with his hands.',go:'Discover the Hand Cream',sOn:'Sound on',sOff:'Sound off',pause:'Pause',play:'Play'};
+  document.getElementById('hvTitle').textContent=t.title;document.getElementById('hvLead').textContent=t.lead;if(it){document.getElementById('hvCe').textContent='Cura delle mani';document.getElementById('hvGoT').textContent='Crema mani';document.getElementById('hvCta').textContent='Scopri la crema';document.getElementById('hvStripT').textContent='Crema mani · 50 ml';document.getElementById('hvRail').setAttribute('aria-label','Scene');}
   // one accessible name per link: what it is, the size and the price
-  document.getElementById('hvGo').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml · 38 €':'Discover the Hand Cream · 50 ml · €38');
-  document.getElementById('hvStrip').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml · 38 €':'Discover the Hand Cream · 50 ml · €38');
+  document.getElementById('hvGo').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml':'Discover the Hand Cream · 50 ml');
+  document.getElementById('hvStrip').setAttribute('aria-label',it?'Scopri la Crema mani · 50 ml':'Discover the Hand Cream · 50 ml');
   const root=document.documentElement,v=document.getElementById('hvVid'),panels=[...document.querySelectorAll('#house .panel, #house .hfoot')];
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused=still,onVid=true;
@@ -2802,7 +3353,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     if(it){const L={news:'Iscriviti per le novità da Varigotti: nuovi prodotti, il lancio della Crema viso e l’apertura del negozio.',sub:'Iscriviti',h1:'Assistenza',c1:'Contatti',c2:'Spedizioni',c3:'Resi',c4:'Domande frequenti',b1:'La Casa',b2:'Crema mani',b3:'Crema viso, in arrivo',b4:'Storia',h3:'Note legali',l1:'Termini e condizioni',l2:'Privacy',l3:'Cookie',l4:'Note legali'};document.querySelectorAll('[data-hf]').forEach(x=>{if(L[x.dataset.hf])x.textContent=L[x.dataset.hf]});em.placeholder='Indirizzo email';}
   }
   const rail=document.getElementById('hvRail');
-  const SCENES=it?['Varigotti','L’olivo','Il portico','La vista sul mare','Il cielo di Zefferino','Il vasetto e il libro']:['Varigotti','The olive tree','The porch','The sea view','Zefferino’s sky','The jar and the book'];
+  const SCENES=it?['Varigotti','Sotto gli archi','Il cielo di Zefferino','Il vasetto']:['Varigotti','Under the arches','Zefferino’s sky','The jar'];
   const sceneName=i=>i<SCENES.length?(it?'Scena '+(i+1)+' di '+SCENES.length+': ':'Scene '+(i+1)+' of '+SCENES.length+': ')+SCENES[i]:(it?'Piè di pagina':'Footer');
   const dots=panels.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',sceneName(i));b.onclick=()=>goTo(i);rail.appendChild(b);return b;});
   let raf=0,last=-1;
@@ -2814,9 +3365,10 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn'),hdr=document.getElementById('hdr');
   const closeNav=()=>{if(nav.classList.contains('open'))mb.click();};
   const setCurrent=k=>document.querySelectorAll('#nav a[data-go]').forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  const curView=()=>root.classList.contains('house')?'house':root.classList.contains('zefpage')?'zef':root.classList.contains('contactpage')?'contact':'product';
-  const showHouse=(y)=>{closeNav();setCurrent('house');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage','contactpage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
-  const showProduct=()=>{closeNav();setCurrent('product');window.bzNav&&window.bzNav('product');root.classList.remove('house','zefpage','contactpage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
+  const PAGES={contact:'contactpage',origins:'originspage',sea:'seapage',stay:'staypage'};
+  const curView=()=>{if(root.classList.contains('house'))return 'house';if(root.classList.contains('zefpage'))return 'zef';for(const k in PAGES)if(root.classList.contains(PAGES[k]))return k;return 'product';};
+  const showHouse=(y)=>{closeNav();setCurrent('house');window.bzNav&&window.bzNav('house');root.classList.remove('zefpage','contactpage','originspage','seapage','staypage');const r=document.getElementById('rvid');if(r)r.pause();root.classList.add('house');try{sessionStorage.removeItem('bz_view')}catch(e){}scrollTo(0,y||0);onVid=!(y>innerHeight*.5);last=-1;pos();[60,400,1000].forEach(ms=>setTimeout(()=>{last=-1;pos();},ms));sync();if(!root.classList.contains('at-foot'))hdr.classList.add('over-img');};
+  const showProduct=()=>{closeNav();setCurrent('product');window.bzNav&&window.bzNav('product');root.classList.remove('house','zefpage','contactpage','originspage','seapage','staypage');v.pause();try{sessionStorage.setItem('bz_view','product')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
   // forward: the card photo grows into the Hand Cream hero (same photo, same framing), the landing steps back
   let busy=false,landY=0;
   const E='cubic-bezier(.77,0,.18,1)';
@@ -2829,7 +3381,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   const originRect=()=>(stripOn()?strip:document.querySelector('#hvGo .ci')).getBoundingClientRect();
   strip.addEventListener('click',e=>{e.preventDefault();document.getElementById('hvGo').click();});
   document.getElementById('hvGo').addEventListener('click',e=>{e.preventDefault();if(busy)return;
-    if(still){showProduct();return;}
+    if(1){showProduct();soft();return;}
     busy=true;landY=scrollY;const house=document.getElementById('house');
     window.bzNav&&window.bzNav('product');   // recorded now, while La Casa is on screen: Back returns to this scene
     const ci=originRect();
@@ -2842,8 +3394,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   });
   // reverse: the Hand Cream page shrinks back into the bottom-right corner, the landing comes forward
   const closeToHouse=()=>{if(busy)return;if(root.classList.contains('house')){goTo(0);return;}
-    root.classList.remove('zefpage','contactpage','card-min');landY=0;
-    if(still){showHouse(landY);return;}
+    root.classList.remove('zefpage','contactpage','originspage','seapage','staypage','card-min');landY=0;
+    if(1){showHouse(landY);return;}
     busy=true;closeNav();const r=document.getElementById('rvid');if(r)r.pause();
     scrollTo(0,0);const house=document.getElementById('house'),m=document.querySelector('main');
     house.style.top=(-landY)+'px';root.classList.add('opening','go');m.style.visibility='hidden';
@@ -2862,12 +3414,17 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 
   // ONE ROUTE MAP for the menu, the logo, both footers and every in-page link (data-go = house | product | zef | contact)
   const soft=()=>{const m=document.querySelector('main');if(still||!m)return;m.classList.remove('fadein');void m.offsetWidth;m.classList.add('fadein');setTimeout(()=>m.classList.remove('fadein'),420);};
-  window.openZef=()=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav('zef');window.__bzPop++;showProduct();window.__bzPop--;}root.classList.remove('contactpage');root.classList.add('zefpage');setCurrent('zef');window.bzNav&&window.bzNav('zef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
-  const openContact=()=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav('contact');window.__bzPop++;showProduct();window.__bzPop--;}root.classList.remove('zefpage');root.classList.add('contactpage');setCurrent('contact');window.bzNav&&window.bzNav('contact');try{sessionStorage.setItem('bz_view','contact')}catch(e){}scrollTo(0,0);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
+  window.openZef=()=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav('zef');window.__bzPop++;showProduct();window.__bzPop--;}root.classList.remove('contactpage','originspage','seapage','staypage');root.classList.add('zefpage');setCurrent('zef');window.bzNav&&window.bzNav('zef');try{sessionStorage.setItem('bz_view','zef')}catch(e){}const z=document.getElementById('zef');scrollTo(0,0);requestAnimationFrame(()=>{scrollTo(0,z.getBoundingClientRect().top+scrollY-76);dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));});};
+  // Contact, The Origins, The Sea and The Stay are plain pages: each has its own address in each language
+  const openPage=view=>{closeNav();if(root.classList.contains('house')){window.bzNav&&window.bzNav(view);window.__bzPop++;showProduct();window.__bzPop--;}
+    root.classList.remove('zefpage','contactpage','originspage','seapage','staypage');root.classList.add(PAGES[view]);setCurrent(view);window.bzNav&&window.bzNav(view);try{sessionStorage.setItem('bz_view',view)}catch(e){}
+    scrollTo(0,0);
+    if(view==='origins'&&still){const st=document.getElementById('og-story');if(st)scrollTo(0,st.getBoundingClientRect().top+scrollY-hdr.offsetHeight);}   // reduced motion: straight to the first paragraph
+    dispatchEvent(new Event('scroll'));dispatchEvent(new Event('resize'));};
   const go=(view,o)=>{o=o||{};if(busy)return;
     if(view==='house'){afterMenu(closeToHouse);return;}
     if(view==='zef'){afterMenu(()=>{const was=curView();openZef();if(was!=='zef')soft();});return;}
-    if(view==='contact'){afterMenu(()=>{const was=curView();openContact();if(was!=='contact')soft();});return;}
+    if(PAGES[view]){afterMenu(()=>{const was=curView();if(was===view){scrollTo({top:0,behavior:still?'auto':'smooth'});return;}openPage(view);soft();});return;}
     afterMenu(()=>{const was=curView();
       if(was==='house')document.getElementById('hvGo').click();
       else if(was==='product'){if(!o.ship)scrollTo({top:0,behavior:still?'auto':'smooth'});}
@@ -2878,9 +3435,9 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   document.querySelectorAll('a[data-go]').forEach(a=>a.setAttribute('href',window.bzHash(a.dataset.go)));
   document.getElementById('hvGo').setAttribute('href',window.bzHash('product'));strip.setAttribute('href',window.bzHash('product'));
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(!a||e.defaultPrevented)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();go(a.dataset.go,{ship:a.hasAttribute('data-ship')});});
-  const keep=()=>{if(root.classList.contains('at-foot')){if(hdr.classList.contains('over-img'))hdr.classList.remove('over-img');return;}if(root.classList.contains('house')&&!nav.classList.contains('open')&&!hdr.classList.contains('over-img'))hdr.classList.add('over-img');};
+  const keep=()=>{if(root.classList.contains('at-foot')||root.classList.contains('on-paper')){if(hdr.classList.contains('over-img'))hdr.classList.remove('over-img');return;}if(root.classList.contains('house')&&!nav.classList.contains('open')&&!hdr.classList.contains('over-img'))hdr.classList.add('over-img');};
   addEventListener('scroll',keep,{passive:true});new MutationObserver(keep).observe(hdr,{attributes:true,attributeFilter:['class']});
-  const render=(v,y)=>{if(v==='product')showProduct();else if(v==='zef')openZef();else if(v==='contact')openContact();else showHouse(y||0);};
+  const render=(v,y)=>{if(v==='product')showProduct();else if(v==='zef')openZef();else if(PAGES[v])openPage(v);else showHouse(y||0);};
   render(window.BZV);
   // Back, Forward and typed addresses: same map, same language, cart untouched
   const onRoute=e=>{const m=window.bzRX.exec(location.hash);if(!m)return;
@@ -3041,7 +3598,7 @@ const it=window.BZL==='it';lb.innerHTML='<img alt=""><button type="button">'+(it
 const im=lb.querySelector('img');const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow='';};
 lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
 const open=(src,alt)=>{im.src=src;im.alt=alt||'';lb.classList.add('on');document.documentElement.style.overflow='hidden';};
-document.getElementById('fNext')&&document.getElementById('fNext').addEventListener('click',e=>e.preventDefault());document.querySelectorAll('#zef .pic.full').forEach(f=>{const img=f.querySelector('img');const z=f.querySelector('.zoom');[img,z].forEach(el=>{if(!el)return;el.style.cursor='zoom-in';el.addEventListener('click',e=>{e.preventDefault();open(img.currentSrc||img.src,img.alt);});});
+document.querySelectorAll('#zef .pic.full').forEach(f=>{const img=f.querySelector('img');const z=f.querySelector('.zoom');[img,z].forEach(el=>{if(!el)return;el.style.cursor='zoom-in';el.addEventListener('click',e=>{e.preventDefault();open(img.currentSrc||img.src,img.alt);});});
   if(img){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(it?'Ingrandisci: ':'Enlarge: ')+(img.alt||''));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img.currentSrc||img.src,img.alt);}});}});
 })();
 </script>
@@ -3191,7 +3748,7 @@ nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,an
 </script>
 
 
-<script>if(window.BZL==='it'){const C={title:'Contatti',place:'Bozzolasco. Varigotti, Liguria.',note:'Anteprima: l’indirizzo a cui scriverci sarà aggiunto qui prima dell’apertura del negozio.'};document.querySelectorAll('#contact [data-c]').forEach(e=>{if(C[e.dataset.c])e.textContent=C[e.dataset.c];});}</script>
+<script>if(window.BZL==='it'){const C={title:'Scrivici',place:'Varigotti, Liguria'};document.querySelectorAll('#contact [data-c]').forEach(e=>{if(C[e.dataset.c])e.textContent=C[e.dataset.c];});}</script>
 <script>(()=>{const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);})();</script>
 <script>(()=>{const a=document.getElementById('zrA'),n=document.getElementById('zrNext'),b=document.getElementById('zrRev');if(!a||!n||!b)return;
 b.setAttribute('aria-controls','zrA');a.setAttribute('aria-live','polite');
