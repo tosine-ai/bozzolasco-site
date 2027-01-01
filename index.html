@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="review 2027-01-01 19:10 UTC">
+<meta name="build" content="review 2027-01-01 19:34 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
@@ -480,6 +480,17 @@ html.contactpage:has(.suggest:not([hidden])) #cTitle{margin-top:72px}
 #add.full,#add:disabled{opacity:.45;cursor:default}
 @media(max-width:560px){.dk-pre{white-space:normal;max-width:17ch}}
 </style>
+<style>
+html #zef #g2 .g2-pair{gap:2px}
+html #zef #g2 .g2-then{flex-basis:calc((100% - 2px) * var(--a) / 100)}
+html #zef #g2 .g2-handle{left:calc(var(--edge) + (100% - 2 * var(--edge) - 2px) * var(--a) / 100 + 1px)}
+html.zefpage #zef .eyebrow{display:none}
+/* two heading sizes only on the Zefferino page: the name, larger, and one size for every other heading */
+html.zefpage #zef h1{font-size:clamp(52px,4.6vw,64px)!important}
+html.zefpage #zef .fch-t,html.zefpage #zef .triad span,html.zefpage #zef .fline{font-size:44px!important;line-height:1.1!important}
+@media(max-width:800px){html.zefpage #zef h1{font-size:40px!important}html.zefpage #zef .fch-t,html.zefpage #zef .triad span,html.zefpage #zef .fline{font-size:32px!important}}
+</style>
+<style>#g4 .g4-now{display:none;margin-left:2px;padding-left:12px;border-left:1px solid currentColor;opacity:.85}#g4.g4-live .g4-now{display:inline}</style>
 <header id="hdr" class="over-img">
   <div class="bar wrap">
     <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button><div class="tn tn-a" role="navigation" aria-label="Main"><a href="#en" data-k="nHouse" data-go="house">The House</a><span class="tn-z" id="tnZ"><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a><button type="button" class="tn-more" id="tnMore" aria-expanded="false" aria-controls="tnDrop"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><span class="tn-drop" id="tnDrop"><a href="#en-origins" data-go="origins"><span class="nv-ii" aria-hidden="true">II</span><span data-xit="Le origini">The Origins</span></a></span></span><a href="#en-hand-cream" data-k="nHand" data-go="product">Hand Cream</a></div></div>
@@ -1583,7 +1594,7 @@ function update(value){
  if(changed!==shown||!$('h2').innerHTML){
    shown=changed;$('h2').innerHTML=label[shown?3:1];$('p').textContent=label[shown?4:2]
  }
- $('.run span').textContent=label[active?6:p>=.999?8:p>.01?7:5];
+ $('.run span').textContent=label[active?6:p>=.999?8:(p>.01&&!live)?7:5];
  render()
 }
 function stop(){active=false;cancelAnimationFrame(raf)}
@@ -1614,7 +1625,14 @@ dial.onpointermove=e=>{
 };
 dial.onpointerup=()=>{if(!origin)return;let o=origin;origin=null;if(o.travel<5&&!o.run)play();else if(o.travel>=5&&p>.915&&p<1)play();else update(p)};
 dial.onpointercancel=()=>{origin=null;update(p)};
-update(0);btn.disabled=true;
+/* the scene opens at the present time in Varigotti (06:00 to 20:30 is the day told here; at night it rests on the evening) and keeps pace with the clock until the lid, the slider or Play is used */
+let live=true;const nowP=()=>{let m;try{const f=localStorage.getItem('bz_now');if(f){const a=f.split(':');m=+a[0]*60+ +a[1]}}catch(_){}
+ if(m==null||isNaN(m)){try{const a=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');m=(+a[0]%24)*60+ +a[1]}catch(_){const d=new Date();m=d.getHours()*60+d.getMinutes()}}
+ return m<180?1:m<360?0:clamp((m-360)/870)};
+const own=()=>{live=false;S.classList.remove('g4-live')};
+slider.addEventListener('input',own);btn.addEventListener('click',own,true);dial.addEventListener('pointerdown',own,true);
+$('.location').insertAdjacentHTML('beforeend','<span class="g4-now">'+(en?'now':'adesso')+'</span>');S.classList.add('g4-live');
+update(nowP());setInterval(()=>{if(live&&!active&&!origin)update(nowP())},30000);btn.disabled=true;
 /* the photographs load only as the scene approaches the screen */
 let asked=false;
 const load=()=>{if(asked)return;asked=true;cap.src='p/gest/lid.webp';vista.src='p/gest/coast.webp';
@@ -3021,7 +3039,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 .g1-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(40,32,20,.16),rgba(40,32,20,0) 9%)}
 .g1-face.back{transform:rotateY(180deg)}
 .g1-face.back::after{background:linear-gradient(to left,rgba(40,32,20,.16),rgba(40,32,20,0) 9%)}
-.g1-face.cover{background:#d9cdbb url(p/gest/cover.jpg) center/cover no-repeat;padding:0}
+.g1-face.cover{background:#d9cdbb url(p/gest/cover.webp) center/cover no-repeat;padding:0}
 .g1-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .g1-face.cover::after{background:none}
 .g1-run{font-size:calc(var(--pw) * .028);letter-spacing:.1em;text-transform:uppercase;color:#6a6862;margin:0}
@@ -3583,6 +3601,7 @@ addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').for
 <script>(()=>{const b=document.getElementById('cCopy'),d=document.getElementById('cDone');if(!b)return;const it=window.BZL==='it',A='info@bozzolasco.com';
  b.addEventListener('click',()=>{const ok=()=>{d.textContent=it?'Indirizzo copiato':'Address copied';setTimeout(()=>{d.textContent=''},4000)},no=()=>{const a=b.previousElementSibling,r=document.createRange();r.selectNodeContents(a);const s=getSelection();s.removeAllRanges();s.addRange(r);d.textContent=it?'Indirizzo selezionato: premi Copia':'Address selected: press Copy'};
   try{navigator.clipboard.writeText(A).then(ok,no)}catch(_){no()}})})();</script>
+<script>(()=>{let done=false;const go=()=>{if(done||!/^#?(it|en)?$/.test(location.hash))return;done=true;const i=new Image();i.decoding='async';i.src='p/gest/cover.webp'};setTimeout(go,1200);['hashchange','popstate','click'].forEach(k=>addEventListener(k,()=>setTimeout(go,400),true))})();</script>
 <div class="suggest" id="suggest" hidden></div>
 
 <script>
