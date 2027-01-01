@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2026-12-31 22:17 UTC">
+<meta name="build" content="review 2027-01-01 19:10 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
@@ -331,6 +331,154 @@ html.tn-on #hdr .left{display:flex;align-items:center}
 html.tn-on #hdr .tools{gap:clamp(18px,1.9vw,30px)}
 @media (max-width:1359px){#hdr .tn,html.tn-on #hdr .tools{gap:16px}#hdr .tn a{font-size:13px;letter-spacing:.03em}html.tn-on #hdr .bar{column-gap:16px}}
 @media (prefers-reduced-motion:reduce){#hdr .tn a,#hdr .tn-drop,#hdr .tn-more svg{transition:none}}
+</style>
+<style>
+/* ===== Hand Cream: product information, one block of five rows (1 Jan) ===== */
+#pinfo{border-top:0;padding-top:clamp(40px,6vh,72px);padding-bottom:clamp(40px,6vh,72px)}
+#pinfo details{border-top:1px solid var(--line);border-bottom:0}
+#pinfo details:last-of-type{border-bottom:1px solid var(--line)}
+#pinfo summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:12px 0;margin:0;cursor:pointer;list-style:none;font-size:13px;font-weight:600;letter-spacing:.2em;line-height:1.5;text-transform:uppercase}
+#pinfo summary::after{flex:none;width:24px;text-align:center;font-weight:400;font-size:20px;line-height:1}
+#pinfo .pi-b{padding:4px 0 20px}
+#pinfo .pi-b p{margin:0 0 16px;max-width:62ch;font-size:16px;line-height:24px;color:#3c3b37}
+#pinfo .pi-b p:last-child{margin-bottom:0}
+#pinfo .labels{margin-top:4px}
+#pinfo .label,#pinfo .label :not(b){font-size:16px;line-height:24px}
+#pinfo .inci{padding-bottom:0;font-size:13px;line-height:1.7}
+@media(max-width:800px){#pinfo summary{min-height:54px;padding:10px 0}}
+</style>
+<style>
+/* ===== The Origins: the porthole emerges from the last O (1 Jan) ===== */
+#g3 .og-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:circle(0px at var(--ox,50%) var(--oy,40%))}
+#g3 .og-bg img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:62% 42%}
+#g3 .og-bg::after{content:"";position:absolute;inset:0;background:rgba(244,243,239,.82)}
+#g3.og-lit .og-bg{clip-path:circle(var(--or,150vmax) at var(--ox,50%) var(--oy,40%));transition:clip-path 2s cubic-bezier(.33,.08,.25,1)}
+#g3[data-state="placed"] .bz-touch{cursor:zoom-in}
+#g3 .bz-words .og-row{align-items:center}
+#g3 .bz-words .og-port{min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font:400 14px/1 var(--mono);letter-spacing:.02em}
+#g3 .bz-words .og-port:hover{background:#000;color:var(--paper)}
+#g3 .bz-after h2,#g3 .og-h1,#g3 .og-chap{position:relative}
+#g3 .og-chap{color:#4a4843}
+#ogPort{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 var(--pad,24px);border:0;background:#151513;color:#fafaf7}
+#ogPort[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#ogPort::backdrop{background:#151513}
+#ogPort .op-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;font:400 14px/1.4 var(--mono)}
+#ogPort .op-top p{margin:0}
+#ogPort button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#ogPort :focus-visible{outline:2px solid #fafaf7;outline-offset:4px}
+#ogPort .op-img{min-height:0;cursor:zoom-out}
+#ogPort .op-img img{display:block;width:100%;height:100%;object-fit:contain}
+#ogPort .op-cap{margin:0;padding:14px 0 20px;text-align:center;font:400 15px/24px "Jost",var(--futura);color:#d9d7d0}
+</style>
+<style>
+/* ===== The Stay: the album (1 Jan) ===== */
+#stayPg .st-head{padding-bottom:0}
+#stayPg .ab{margin-top:clamp(28px,5vh,56px);padding:0 clamp(16px,8.5vw,145px);outline-offset:6px}
+#stayPg .ab-stage{perspective:2400px;display:flex;justify-content:center}
+#stayPg .ab-book{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,calc((100svh - var(--hh,77px) - 150px)*1.6),1120px);aspect-ratio:8/5;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+#stayPg .ab.closed .ab-book{transform:translateX(-25%)}
+#stayPg .ab-page,#stayPg .ab-leaf{position:relative;background:#f3efe4;background-image:radial-gradient(rgba(120,100,70,.05) 1px,transparent 1.2px),radial-gradient(rgba(120,100,70,.04) 1px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;overflow:hidden;min-width:0;min-height:0}
+#stayPg .ab-page{box-shadow:0 1px 2px rgba(40,30,15,.12),0 18px 40px -22px rgba(40,30,15,.45)}
+#stayPg .ab-l:empty{visibility:hidden}
+#stayPg .ab-l::after,#stayPg .ab-leaf.l::after{content:"";position:absolute;inset:0 0 0 auto;width:9%;background:linear-gradient(90deg,transparent,rgba(60,45,20,.13));pointer-events:none}
+#stayPg .ab-r::after,#stayPg .ab-leaf.r::after{content:"";position:absolute;inset:0 auto 0 0;width:9%;background:linear-gradient(270deg,transparent,rgba(60,45,20,.13));pointer-events:none}
+#stayPg .ab.closed .ab-r::after{background:linear-gradient(270deg,transparent,rgba(60,45,20,.2));width:3%}
+#stayPg .ab-leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;backface-visibility:hidden;will-change:transform}
+#stayPg .ab-leaf.r{left:50%;transform-origin:0 50%}
+#stayPg .ab-leaf.l{left:0;transform-origin:100% 50%}
+#stayPg .ab-leaf.none{visibility:hidden}
+#stayPg .ab figure{position:absolute;inset:0;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stayPg .ab figure.inset{padding:9% 8% 0}
+#stayPg .ab figure.inset .ab-ph{align-self:center}
+#stayPg .ab-ph{display:block;min-height:0;padding:0;border:0;background:none;cursor:zoom-in}
+#stayPg .ab-ph img{display:block;width:100%;height:100%;max-width:none;pointer-events:none}
+#stayPg .ab figure.full .ab-ph img{object-fit:cover}
+#stayPg .ab figure.inset .ab-ph img{height:auto;aspect-ratio:3/2;object-fit:cover}
+#stayPg .ab figcaption{display:flex;gap:14px;align-items:baseline;padding:12px 8% 14px;font:400 12px/1.5 var(--mono);letter-spacing:.02em;color:#3d3a33}
+#stayPg .ab figure.inset figcaption{padding:12px 0 7%}
+#stayPg .ab figcaption span:first-child{color:#7a7468}
+#stayPg .ab-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10%;border:0;background:none;color:var(--ink);text-align:center;cursor:pointer;font:inherit}
+#stayPg .ab-mark{font:500 clamp(20px,2.4vw,30px)/1.2 "Jost",var(--futura);letter-spacing:.24em;margin-right:-.24em}
+#stayPg .ab-line{font:400 clamp(15px,1.5vw,19px)/1.45 "Jost",var(--futura);max-width:30ch;text-wrap:balance}
+#stayPg .ab-place{margin-top:6px;font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6d675b}
+#stayPg .ab-open{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,8%,56px);min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:999px;font:400 13px/1 var(--mono);letter-spacing:.02em}
+#stayPg .ab-cover:hover .ab-open{background:var(--ink);color:#f3efe4;border-color:var(--ink)}
+#stayPg .ab :focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+#stayPg .ab-bar{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:20px;font:400 13px/1 var(--mono);letter-spacing:.04em}
+#stayPg .ab-bar span{min-width:9ch;text-align:center}
+#stayPg .ab-bar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer}
+#stayPg .ab-bar button svg{width:18px;height:18px}
+#stayPg .ab-bar button:disabled{opacity:.3;cursor:default}
+#stayPg .ab-bar button:focus-visible{outline-offset:3px}
+#stViewer button:disabled{opacity:.3;cursor:default}
+@media(max-width:800px){
+ #stayPg .ab{padding:0 24px}
+ #stayPg .ab-book{grid-template-columns:1fr;width:min(100%,calc((100svh - var(--hh,65px) - 150px)*.8),440px);aspect-ratio:4/5}
+ #stayPg .ab.closed .ab-book{transform:none}
+ #stayPg .ab-l{display:none}
+ #stayPg .ab-leaf,#stayPg .ab-leaf.r{left:0;width:100%}
+ #stayPg .ab-r::after,#stayPg .ab-leaf.r::after{width:5%}
+}
+@media(prefers-reduced-motion:reduce){#stayPg .ab-book{transition:none}}
+</style>
+<style>
+/* ===== Turn the day (1 Jan): on phones the view stays in sight while the lid turns; a plain still if the photographs cannot load ===== */
+@media(max-width:740px) and (orientation:portrait),(max-width:540px){
+ #g4 figure{position:sticky;top:var(--hh,65px);z-index:3;height:clamp(150px,30svh,340px)}
+ #g4 .scene{padding-top:14px;padding-bottom:84px}
+ #g4 .dial{--sz:min(50vw,25svh)}
+ #g4 h2{font-size:clamp(24px,6.6vw,34px)}
+ #g4 p{font-size:15px;line-height:22px}
+}
+#g4.g4-still .dial,#g4.g4-still .controls{display:none}
+#g4.g4-still figure{background:linear-gradient(180deg,#9fb9c9 0%,#d9c7a8 45%,#5e7f8f 46%,#3f5f6e 100%)}
+</style>
+<style>.zr .zr-src{margin:18px 0 0!important;font:400 11px/1.5 var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--soft)!important}.zr .zr-src+.zr-row{margin-top:10px}</style>
+<style>.zr-cube{width:150px;height:150px}@media(max-width:800px){.zr-cube{width:116px;height:116px}.zr-row{align-items:flex-start}}</style>
+<style>
+/* ===== The Sea: from the fingertip to the wake (1 Jan) ===== */
+#g6 .peek,#g6 .peek-in{position:absolute;inset:0;overflow:hidden}
+#g6 .peek{opacity:0;will-change:opacity,filter}
+#g6 .peek-in{background:#406581;clip-path:inset(0 0 0 100%)}
+#g6 .dent{position:absolute;left:70%;top:50%;width:clamp(76px,9vw,124px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.55);opacity:0;background:radial-gradient(closest-side,rgba(96,88,70,.2),rgba(96,88,70,.09) 58%,rgba(255,255,255,.35) 82%,transparent);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+#g6 .dent.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#sea #g6 .trail{display:none}
+#sea #g6 .hint{left:var(--pad);right:var(--pad);bottom:calc(14% + 62px);text-align:left;font:400 clamp(20px,2vw,26px)/1.3 "Jost",var(--futura);letter-spacing:.005em}
+#sea #g6 .orb{left:var(--pad);top:auto;bottom:14%;transform:none;width:auto;white-space:nowrap;height:44px;aspect-ratio:auto;display:inline-flex;align-items:center;gap:10px;padding:0 18px;border-radius:999px;font:400 13px/1 var(--mono);letter-spacing:.02em;background:#faf9f0b0}
+#sea #g6 .orb:before{display:none}
+#sea #g6 .orb svg{width:18px;flex:none}
+#sea #g6 .jump{bottom:calc(14% - 54px)}
+@media(max-height:560px){#sea #g6 .hint{bottom:calc(9% + 58px)}#sea #g6 .orb{bottom:9%}#sea #g6 .jump{bottom:calc(9% - 48px)}}
+@media(prefers-reduced-motion:reduce){#g6 .dent{display:none}}
+</style>
+<style>
+/* ===== The Sea: the panoramic terrace (1 Jan) ===== */
+#seaTerr{position:relative;margin:0;background:var(--paper)}
+#seaTerr .tr-ph{overflow:hidden;width:100%;height:min(56.25vw,calc(100svh - var(--hh,77px)))}
+#seaTerr img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 88%;transform:scale(1.045) translateY(1.6%);transform-origin:50% 60%}
+#seaTerr.in img{transform:none;transition:transform 7s cubic-bezier(.2,.5,.2,1)}
+#seaTerr figcaption{position:absolute;left:44%;right:clamp(24px,8.5vw,145px);top:clamp(24px,7%,72px);max-width:34ch}
+#seaTerr figcaption p{margin:0;font:400 clamp(20px,2vw,30px)/1.25 "Jost",var(--futura);letter-spacing:.005em;color:#14242c;text-wrap:balance}
+@media(max-width:800px){
+ #seaTerr .tr-ph{height:auto;aspect-ratio:3/2}
+ #seaTerr img{object-position:50% 50%}
+ #seaTerr figcaption{position:static;max-width:none;padding:22px 24px 0}
+ #seaTerr figcaption p{font-size:22px;line-height:28px}
+}
+@media(prefers-reduced-motion:reduce){#seaTerr img,#seaTerr.in img{transform:none;transition:none}}
+</style>
+<style>
+/* ===== 1 Jan: contact, cart and preview notes ===== */
+#contact .c-mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;-webkit-user-select:text;user-select:text}
+#contact .c-mail a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#contact .c-copy{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:400 13px/1 var(--mono);letter-spacing:.02em;cursor:pointer}
+#contact .c-copy:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#contact .c-done{flex-basis:100%;min-height:20px;font:400 13px/1.5 var(--mono);color:var(--soft)}
+html.contactpage:has(.suggest:not([hidden])) #cTitle{margin-top:72px}
+@media(max-width:800px){html.contactpage:has(.suggest:not([hidden])) #cTitle{margin-top:128px}}
+.dk-pre{display:inline-block;margin-left:12px;font:400 10.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--soft);white-space:nowrap}
+#add.full,#add:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){.dk-pre{white-space:normal;max-width:17ch}}
 </style>
 <header id="hdr" class="over-img">
   <div class="bar wrap">
@@ -1196,7 +1344,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 
   <div class="dock at-top" id="dock">
     <div class="dockbar">
-      <span class="dk-offer"><span class="dk-n" data-k="title">Hand Cream</span><span class="dk-s" data-k="offer">50 ml</span></span>
+      <span class="dk-offer"><span class="dk-n" data-k="title">Hand Cream</span><span class="dk-s" data-k="offer">50 ml</span><span class="dk-pre" data-xit="Anteprima · Ordini non ancora aperti">Preview · Orders are not open yet</span></span>
       <button class="pillbtn" id="add" type="button"><img class="th" src="p/img/thumb_cream.jpg" alt=""><span class="lb-full" data-k="add">Add to cart</span><span class="lb-short" data-k="addShort" aria-hidden="true">Add</span></button>
     </div>
     <span class="sr-only" id="dkLive" role="status" aria-live="polite"></span>
@@ -1324,11 +1472,11 @@ const S=document.getElementById('g4');if(!S)return;
 const $=s=>S.querySelector(s),root=S,en=window.BZL!=='it',P=Math.PI;
 const label=en?['Hand cream  /  50 ml','Turn the day.','Turn the bamboo lid to take Varigotti from dawn to dusk.','At day’s end.','When the work was done, Zefferino rubbed a little olive oil into his hands.','Turn the lid','Pause','Continue','Back to dawn','Time of day',['Dawn','Morning','Midday','Afternoon','Sunset','Twilight']]:['Crema mani  /  50 ml','Gira il giorno.','Ruota il tappo di bambù. A Varigotti passa una giornata.','A fine giornata.','Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.','Gira il tappo','Pausa','Continua','Torna all’alba','Ora del giorno',['Alba','Mattino','Mezzogiorno','Pomeriggio','Tramonto','Crepuscolo']];
 const dial=$('.dial'),btn=$('.run'),slider=$('input'),lid=$('.lid'),clock=$('.clock strong'),view=$('#view'),g=view.getContext('2d',{alpha:false});
-const clamp=x=>Math.min(1,Math.max(0,x)),smo=x=>(x=clamp(x),x*x*(3-2*x));
+const DAY=.93,clamp=x=>Math.min(1,Math.max(0,x)),smo=x=>(x=clamp(x),x*x*(3-2*x));
 const cap=new Image(),vista=new Image(),W=1200,H=800;
 const make=()=>{let c=document.createElement('canvas');c.width=W;c.height=H;return c};
 
-const film=[],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const film=[],ridge=[],shore=[],reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let p=0,raf=0,active=false,origin=null,shown=false,ready=false;
 $('.sub').textContent=label[0];slider.setAttribute('aria-label',label[9]);
 $('#ticks').innerHTML=Array.from({length:72},(_,i)=>'<path d="M150 17v'+(i%6?6:15)+'" transform="rotate('+5*i+' 150 150)" stroke-width="'+(i%6?.55:1.55)+'"/>').join('');
@@ -1369,6 +1517,13 @@ function grades(){
   }
   c.putImageData(f,0,0);film.push(frame)
  }
+  /* the outline of the land against the sky, and where the water ends below the horizon, read from the photograph (800 x 533 scene units) */
+  const lum=(x,y)=>{const i=(y*W+x)*4;return (image.data[i]*.26+image.data[i+1]*.6+image.data[i+2]*.14)/255},wet=(x,y)=>{const i=(y*W+x)*4;return image.data[i+2]-image.data[i]>6&&lum(x,y)>.3};
+  const HZ=Math.round(.458*H);
+  for(let sx=0;sx<=800;sx+=2){const x=Math.min(W-1,Math.round(sx*1.5));let y=0,run=0;
+   for(;y<HZ;y++){if(lum(x,y)<.36){if(++run>=4){y-=3;break}}else run=0}
+   ridge.push([sx,Math.min(244,y/1.5)]);
+   let w=HZ+3;for(;w<H;w++)if(!wet(x,w))break;shore.push([sx,w/1.5])}
 }
 function resize(){
  let {width:w,height:h}=$('figure').getBoundingClientRect();
@@ -1380,19 +1535,26 @@ function render(){
  g.setTransform(z,0,0,z,(w-800*z)*.55,(h-533*z)*.415);
  let seg=p<.38?0:p<.82?1:2,steps=[0,.38,.82,1];g.globalAlpha=1;
  g.drawImage(film[seg],0,0,800,533);g.globalAlpha=smo((p-steps[seg])/(steps[seg+1]-steps[seg]));g.drawImage(film[seg+1],0,0,800,533);g.globalAlpha=1;
- const X=481+67*p,Y=226-168*Math.sin(p*P)+37*p,glare=clamp((246-Y)/8),y0=244;
+ /* one clock for everything: t runs from dawn (0) to the moment the disk sets (1); what is left of the day is twilight */
+ const t=clamp(p/DAY),y0=244,vx0=-(w-800*z)*.55/z,vw=w/z,vy0=-(h-533*z)*.415/z;
+ const xl=Math.max(0,vx0)+vw*.07,xr=Math.min(800,vx0+vw)-vw*.09,cx=(xl+xr)/2,rx=(xr-xl)/2,ry=Math.min(rx*.8,(y0-Math.max(0,vy0))*.8-14);
+ const X=cx-rx*Math.cos(P*t),Y=y0+3-(ry+3)*Math.sin(P*t)+(p>DAY?(p-DAY)/(1-DAY)*26:0);
+ const at=(a,x)=>{const i=Math.min(a.length-1,Math.max(0,Math.round(x/2)));return a[i][1]},top=at(ridge,X),glare=clamp((top-Y+5)/9);
  g.globalCompositeOperation='screen';
- if(glare>0){
+ if(Y<y0+12){
+  /* the disk and its glow are drawn only in the sky: land and sea hide them */
+  g.save();g.beginPath();g.moveTo(-40,-400);ridge.forEach(([x,y])=>g.lineTo(x,y));g.lineTo(840,244);g.lineTo(840,-400);g.closePath();g.clip();
   let grd=g.createRadialGradient(X,Y,0,X,Y,139);
   ['#fffdf2','#ffe8a3','#ffbd6275','#ffa44325','#ffb96a00'].forEach((col,i)=>grd.addColorStop([0,.045,.089,.37,1][i],col));
-  g.globalAlpha=glare;g.fillStyle=grd;g.fillRect(X-143,Y-143,286,286);
-  g.fillStyle='#fffbda';g.beginPath();g.arc(X,Y,7,0,P*2);g.fill();
+  g.globalAlpha=clamp((y0+12-Y)/14);g.fillStyle=grd;g.fillRect(X-143,Y-143,286,286);
+  g.fillStyle='#fffbda';g.beginPath();g.arc(X,Y,7,0,P*2);g.fill();g.restore();
  }
- g.fillStyle='#ffdf95';
- for(let i=0;i<520;i++){
+ /* the reflection stays under the sun and only where there is water */
+ g.fillStyle='#ffdf95';const sea=x=>at(ridge,x)>=243?at(shore,x):y0,reach=sea(X)-y0;
+ if(glare>0&&reach>6)for(let i=0;i<520;i++){
   const dy=104*((i*83%521)/521)**2,xx=X+Math.sin(61.21*i+.77*p)*(3+dy*.43)*(Math.cos(i*3.13)*.5+.52);
-  if(xx<465&&dy>41)continue;
-  g.globalAlpha=.6*glare*(.46+.47*Math.cos(i+p*29))*(1-dy/105)*(1-.55*Math.sin(P*p));
+  if(y0+2+dy>sea(xx)-1)continue;
+  g.globalAlpha=.6*glare*(.46+.47*Math.cos(i+p*29))*(1-dy/105)*(1-.55*Math.sin(P*t));
   g.fillRect(xx-4,y0+2+dy,1+(i%13),.35+i%4*.10)
  }
  if(p>.85){
@@ -1411,7 +1573,7 @@ function update(value){
  p=clamp(value);let open=smo((p-.905)/.095);
  const spin=-360*Math.min(1,p/.92),hours=Math.round(360+p*870),time=String(Math.floor(hours/60)).padStart(2,'0')+':'+String(hours%60).padStart(2,'0');
  root.style.setProperty('--open',open);root.style.setProperty('--day',p);root.style.setProperty('--p',p*100+'%');
- let sw=(.5-p)*36;
+ let sw=18*Math.cos(P*clamp(p/DAY));
  $('.jar').style.filter='drop-shadow('+sw+'px '+(8+Math.abs(sw)*.6)+'px '+(11+Math.abs(sw))+'px #5c371c45)';
  lid.style.transform='translate('+41*open+'%,'+(-13*open)+'%) rotate('+(spin+open*10)+'deg) scale('+(1+.037*open)+')';
  $('#pointer').setAttribute('transform','rotate('+spin+' 150 150)');
@@ -1456,7 +1618,7 @@ update(0);btn.disabled=true;
 /* the photographs load only as the scene approaches the screen */
 let asked=false;
 const load=()=>{if(asked)return;asked=true;cap.src='p/gest/lid.webp';vista.src='p/gest/coast.webp';
- Promise.all([cap.decode(),vista.decode()]).then(()=>{texture();grades();ready=true;resize();new ResizeObserver(resize).observe($('figure'));btn.disabled=false}).catch(()=>{})};
+ Promise.all([cap.decode(),vista.decode()]).then(()=>{texture();grades();ready=true;resize();new ResizeObserver(resize).observe($('figure'));btn.disabled=false}).catch(()=>{S.classList.add('g4-still')})};
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'900px 0px'});io.observe(S)}else load();
 })();
 
@@ -1472,25 +1634,24 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     </div>
   </section>
 
-  <section class="sec wrap" id="howto" aria-labelledby="howT">
-    <h3 id="howT" data-xit="Modo d’uso">How to use</h3>
-    <p class="intro" data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p>
-  </section>
-  <section class="sec wrap" id="formula">
-    <h3 data-k="fTitle"></h3>
-    <p class="intro" data-k="fIntro"></p>
-    <div class="labels" id="labels"></div>
-  </section>
-
-  <section class="sec wrap" id="inbox" aria-labelledby="boxT">
-    <h3 id="boxT" data-xit="Cosa contiene l’astuccio">What’s in the box</h3>
-    <p class="intro" data-xit="L’astuccio illustrato contiene un vasetto in vetro da 50 ml di Crema mani con tappo rivestito in bambù.">One 50 ml glass jar of Hand Cream with a bamboo-covered lid, presented in an illustrated box.</p>
-  </section>
-  <section class="sec wrap det">
-    <details><summary data-k="iTitle"></summary>
-      <div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div>
-    </details>
-    <details id="shipping"><summary data-k="sTitle"></summary><p data-k="sText"></p></details>
+  <section class="sec wrap" id="pinfo">
+    <details id="howto"><summary><span data-xit="Modo d’uso">How to use</span></summary>
+      <div class="pi-b"><p data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p></div></details>
+    <details id="formula"><summary><span data-k="fTitle"></span></summary>
+      <div class="pi-b"><p data-k="fIntro"></p><div class="labels" id="labels"></div></div></details>
+    <details id="inbox"><summary><span data-xit="Cosa contiene l’astuccio">What’s in the box</span></summary>
+      <div class="pi-b"><p data-xit="L’astuccio illustrato contiene un vasetto in vetro da 50 ml di Crema mani con tappo rivestito in bambù.">One 50 ml glass jar of Hand Cream with a bamboo-covered lid, presented in an illustrated box.</p></div></details>
+    <details id="inci"><summary><span data-k="iTitle"></span></summary>
+      <div class="pi-b"><div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div></div></details>
+    <details id="shipping"><summary><span data-k="sTitle"></span></summary>
+      <div class="pi-b"><p data-k="sText"></p></div></details>
+    <script>
+    /* a language switch keeps the same rows open */
+    (()=>{const K='bz_open',P=document.getElementById('pinfo');
+     document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(!a)return;try{sessionStorage.setItem(K,JSON.stringify({o:[...P.querySelectorAll('details[open]')].map(d=>d.id),t:Date.now()}))}catch(_){}},true);
+     try{const p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(p&&Date.now()-p.t<15000)p.o.forEach(i=>{const d=document.getElementById(i);if(d&&P.contains(d))d.open=true})}catch(_){}
+    })();
+    </script>
   </section>
 <style>
 /* ===== Gesture 05 · A house in your pocket (Hand Cream, into The Stay) ===== */
@@ -1735,6 +1896,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     <button type="button" class="zr-open" id="zrOpen" aria-expanded="false" aria-controls="zr" data-it="Prova a risolvere l’indovinello">Try Zefferino’s riddle</button>
       <div class="zr" id="zr" aria-hidden="true"><div class="zr-in">
       <p class="zr-ask" data-it="Posso farti un indovinello?">May I ask you a riddle?</p>
+      <p class="zr-src"></p>
       <div class="zr-row"><svg class="zr-cube" id="zrCube" viewBox="0 0 150 150" aria-hidden="true"></svg>
         <p class="zr-q" data-it="Quanta acqua contiene un decimetro cubo?">How much water does one cubic decimetre hold?</p></div>
       <button type="button" class="zr-rev" id="zrRev" data-it="Scopri la risposta">Reveal the answer</button>
@@ -1992,6 +2154,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media (max-width:800px){#g3 .bz-words h2{font-size:32px;line-height:35px}#g3.bz-o{min-height:calc(100svh - var(--hh,65px))}}
 </style>
 <section class="bz-o gx" id="g3" data-state="ready" aria-label="L’ultima pietra">
+  <div class="og-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="p/origins/fra05060_tall.webp"><img src="p/origins/fra05060_wide.webp" alt="" width="1800" height="1116" loading="lazy" decoding="async"></picture></div>
   <p class="og-chap" data-bz="chap">Capitolo II</p>
   <h1 class="og-h1" id="og-title" data-bz="chapName">Le origini di Bozzolasco</h1>
   <div class="bz-art">
@@ -2031,10 +2194,10 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
     <div class="bz-after" hidden>
       <h2 data-bz="answer">Ora guarda le tue mani.</h2>
       <p data-bz="ending"></p>
-      <div class="og-row"><a class="og-read" href="#og-story" data-bz="read">Continua a leggere</a><button type="button" class="bz-replay og-quiet" data-bz="restart">Rivedi il gesto</button></div>
+      <div class="og-row"><button type="button" class="og-port" id="ogPortBtn" aria-haspopup="dialog" data-xit="Scopri l’oblò originale">See the original porthole</button><a class="og-read og-quiet" href="#og-story" data-bz="read">Continua a leggere</a><button type="button" class="bz-replay og-quiet" data-bz="restart">Rivedi il gesto</button></div>
     </div>
   </div>
-  <div class="bz-bottom">
+  <div class="bz-bottom" hidden>
     <button type="button" class="bz-photo" data-bz="photo" aria-pressed="false">L’oblò originale</button>
   </div>
   <span class="bz-announce" role="status" aria-atomic="true"></span>
@@ -2108,11 +2271,23 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const toStory=e=>{e.preventDefault();const s=document.getElementById('og-story');if(!s)return;const h=document.getElementById('hdr').offsetHeight;
    scrollTo({top:s.getBoundingClientRect().top+scrollY-h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})};
  block.querySelectorAll('.og-skip,.og-read').forEach(a=>a.addEventListener('click',toStory));
- /* after "Now look at your hands." the page moves on by itself to "The gesture you can't see", unless the reader has taken over */
- let onward=0;const halt=()=>{clearTimeout(onward);onward=0};
- block.querySelector('.bz-place').addEventListener('click',()=>{halt();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   onward=setTimeout(()=>{onward=0;if(block.dataset.state!=='placed'||!document.documentElement.classList.contains('originspage'))return;const s=document.getElementById('og-story'),h=document.getElementById('hdr').offsetHeight;if(Math.abs(block.getBoundingClientRect().top-h)>innerHeight*.35)return;scrollTo({top:s.getBoundingClientRect().top+scrollY-h,behavior:'smooth'})},4700)});
- ['wheel','touchstart','keydown','pointerdown'].forEach(k=>addEventListener(k,e=>{if(onward&&!(e.target.closest&&e.target.closest('.bz-place,.bz-touch')))halt()},{passive:true,capture:true}));
+/* no automatic advance: only "Read on" moves to the story */
+ (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)'),btn=document.getElementById('ogPortBtn'),it=window.BZL==='it';let timer=0,from=null,V=null;
+  const light=()=>{const w=block.querySelector('.bz-wheel').getBoundingClientRect(),b=block.getBoundingClientRect(),x=w.left+w.width/2-b.left,y=w.top+w.height/2-b.top;
+    block.style.setProperty('--ox',x+'px');block.style.setProperty('--oy',y+'px');block.style.setProperty('--or',Math.ceil(Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y)))+'px');block.classList.add('og-lit')};
+  const watch=()=>{clearTimeout(timer);const st=block.dataset.state;
+    if(st==='placed'){tile.disabled=false;tile.removeAttribute('aria-hidden');tile.setAttribute('aria-label',it?'Scopri l’oblò originale':'See the original porthole');if(!block.classList.contains('og-lit'))timer=setTimeout(light,R.matches?0:1850)}
+    else block.classList.remove('og-lit')};
+  new MutationObserver(watch).observe(block,{attributes:true,attributeFilter:['data-state']});
+  const open=e=>{from=e.currentTarget;if(!V){V=document.getElementById('ogPort');
+    V.querySelector('button').addEventListener('click',()=>V.close());
+    V.addEventListener('click',e=>{if(e.target===V||e.target.tagName==='IMG')V.close()});
+    V.addEventListener('close',()=>{if(from&&document.contains(from))from.focus({preventScroll:true})})}
+   V.showModal()};
+  btn.addEventListener('click',open);
+  tile.addEventListener('click',e=>{if(block.dataset.state==='placed'){e.stopImmediatePropagation();open(e)}},true);
+  addEventListener('resize',()=>{if(block.classList.contains('og-lit'))light()},{passive:true});
+ })();
  block.addEventListener('keydown',e=>{if(showPhoto&&e.key==='Escape'){e.preventDefault();togglePhoto()}});
  if('ResizeObserver'in window){new ResizeObserver(measure).observe(art)}else window.addEventListener('resize',measure);
  sync();measure();
@@ -2262,7 +2437,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
    <h2 class="og-h2" id="og-h2" data-text="subtitle"></h2>
   </div>
   <figure class="stone" data-figure="stone">
-   <button class="photo" data-zoom="stone"><img width="1440" height="2160" data-alt="stoneAlt" src="p/origins/FRA05136.webp" loading="lazy"></button>
+   <button class="photo" data-zoom="stone"><img width="1440" height="2160" data-alt="stoneAlt" src="p/origins/fra05136.webp" loading="lazy"></button>
    <figcaption><span data-text="stoneCap"></span><button class="plus" data-zoom="stone"><span data-text="zoom"></span></button></figcaption>
   </figure>
   <div class="introbody">
@@ -2279,7 +2454,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  <section class="formula" aria-labelledby="og-formtitle">
   <h2 class="appear" data-text="formula" id="og-formtitle"></h2>
   <figure class="olive appear" data-figure="olive">
-   <button class="photo" data-zoom="olive"><img src="p/origins/DSC_9194.webp" width="1800" height="1200" data-alt="oliveAlt" loading="lazy"></button>
+   <button class="photo" data-zoom="olive"><img src="p/origins/dsc_9194.webp" width="1800" height="1200" data-alt="oliveAlt" loading="lazy"></button>
    <figcaption><span data-text="oliveCap"></span><button class="plus" data-zoom="olive"><span data-text="zoom"></span></button></figcaption>
   </figure>
   <div class="narration">
@@ -2296,8 +2471,8 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   <p data-text="jarcopy"></p></div>
   <figure class="pair appear" data-figure="jar">
    <button class="photo" data-zoom="lid" id="og-jar">
-    <img width="2080" height="1387" src="p/origins/DSC_9109.webp" data-alt="lidAlt" loading="lazy">
-    <img width="1920" height="1280" src="p/origins/DSC_9143.webp" data-alt="sideAlt" loading="lazy" aria-hidden="true">
+    <img width="2080" height="1387" src="p/origins/dsc_9109.webp" data-alt="lidAlt" loading="lazy">
+    <img width="1920" height="1280" src="p/origins/dsc_9143.webp" data-alt="sideAlt" loading="lazy" aria-hidden="true">
    </button>
    <figcaption><span id="og-paircap" aria-live="polite" data-text="lidCap"></span>
     <button class="line" id="og-toggle" aria-controls="og-jar" data-text="showSide"></button>
@@ -2330,7 +2505,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 @media(max-aspect-ratio:9/10){#g6 .base{background-image:url(p/gest/cream_m.webp)}
 #g6 .stroke{background-image:url(p/gest/groove_m.webp)}}
 #g6 .sea{background:#406581}
-#g6 .sea img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(calc(-1 * var(--ax,60.37%)),calc(-1 * var(--ay,37.06%)))}
+#g6 .sea img,#g6 .peek img{position:absolute;display:block;width:var(--zoom,230%);max-width:none;height:auto;left:var(--ship,26.5%);top:40.7%;transform:translate(calc(-1 * var(--ax,60.37%)),calc(-1 * var(--ay,37.06%)))}
 #g6 .wash{background:linear-gradient(to bottom,#082b4100 38%,#072d4540 52%,#092a40bd 83%,#062232e0);opacity:0}
 #g6 .veil{opacity:0;background:linear-gradient(to bottom,#ffffff11 0%,#ffffff16 22%,#ffffffb9 42%,#c2e6ef33 55%,#ffffff00 76%);transform-origin:26.5% 40.7%}
 #g6 .kicker{margin:0;font:400 clamp(11px,1vw,14px)/1.45 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em}
@@ -2470,12 +2645,14 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 
 <section class="gx" id="g6" aria-labelledby="g6Title">
  <div class="scene" aria-hidden="true">
-   <div class="sea"><picture><source media="(max-aspect-ratio:9/10)" srcset="p/sea/FRA05086.webp"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></picture></div>
+   <div class="sea"><picture><source media="(max-aspect-ratio:9/10)" srcset="p/sea/fra05086.webp"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></picture></div>
    <div class="cream"><div class="base"></div><div class="stroke"></div></div>
+   <div class="peek"><div class="peek-in"><picture><source media="(max-aspect-ratio:9/10)" srcset="p/sea/fra05086.webp"><img src="p/gest/sea.webp" loading="lazy" alt="" width="2280" height="1520"></picture></div></div>
+   <div class="dent"></div>
    <div class="veil"></div><div class="wash"></div>
  </div>
  <div class="intro resting"><p class="kicker" data-text="label"></p><h1 id="g6Title"></h1></div>
- <button type="button" class="touch resting"><span class="trail"></span><span class="orb"><svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 12H3m10-10L3 12l10 10"/></svg></span><span class="hint" data-text="hint"></span></button>
+ <button type="button" class="touch resting"><span class="trail"></span><span class="orb"><svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 12H3m10-10L3 12l10 10"/></svg><span data-text="tap"></span></span><span class="hint" data-text="hint"></span></button>
  <button type="button" class="jump resting" data-text="shortcut"></button>
  <section class="panel" aria-hidden="true">
    <div><p class="kicker" data-text="route"></p><h3 tabindex="-1"></h3><button type="button" class="more" data-text="shortcut"></button></div>
@@ -2490,11 +2667,11 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const S=document.getElementById('g6');if(!S)return;
  const en=window.BZL!=='it';
  const words=en?{
-  label:'The Sea',title:'From Varigotti <br>to Lampedusa',hint:'Swipe left across the cream or tap the arrow.',shortcut:'Our commitment',route:'The Sea',headline:'From Varigotti <br>to Lampedusa',alt:'A small boat draws a white wake across the blue sea off Varigotti.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Play again',action:'Swipe the cream to reveal the sea'
+  label:'The Sea',title:'From Varigotti <br>to Lampedusa',hint:'Touch the cream.',tap:'Show the wake',shortcut:'Our commitment',route:'The Sea',headline:'From Varigotti <br>to Lampedusa',alt:'A small boat draws a white wake across the blue sea off Varigotti.',desc:'For each product purchased on our website, Bozzolasco will give €1 to help care for sea turtles in Lampedusa.',pending:'Initiative in preparation',replay:'Replay the wake',action:'Touch the cream to reveal the sea'
  }:{
-  label:'Il Mare',title:'Da Varigotti <br>a Lampedusa',hint:'Scorri verso sinistra sulla crema o tocca la freccia.',shortcut:'Il nostro impegno',route:'Il Mare',headline:'Da Varigotti <br>a Lampedusa',alt:'Una piccola barca lascia una scia bianca sul mare blu davanti a Varigotti.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
+  label:'Il Mare',title:'Da Varigotti <br>a Lampedusa',hint:'Sfiora la crema.',tap:'Mostra la scia',shortcut:'Il nostro impegno',route:'Il Mare',headline:'Da Varigotti <br>a Lampedusa',alt:'Una piccola barca lascia una scia bianca sul mare blu davanti a Varigotti.',desc:'Per ogni prodotto acquistato sul nostro sito, Bozzolasco destinerà 1 € alla cura delle tartarughe marine a Lampedusa.',pending:'Iniziativa in preparazione',replay:'Rivedi la scia',action:'Sfiora la crema per scoprire il mare'
  };
- const $=s=>S.querySelector(s),stage=S,hit=$('.touch'),jump=$('.jump'),again=$('.replay'),panel=$('.panel'),stroke=$('.stroke'),cream=$('.cream'),ship=$('.sea img'),veil=$('.veil'),wash=$('.wash'),orb=$('.orb'),heading=$('.panel h3');
+ const $=s=>S.querySelector(s),stage=S,hit=$('.touch'),jump=$('.jump'),again=$('.replay'),panel=$('.panel'),stroke=$('.stroke'),cream=$('.cream'),ship=$('.sea img'),veil=$('.veil'),wash=$('.wash'),orb=$('.orb'),heading=$('.panel h3'),peek=$('.peek'),peekIn=$('.peek-in'),ship2=$('.peek img'),dent=$('.dent');
  $('.intro h1').innerHTML=words.title;heading.innerHTML=words.headline;
  S.querySelectorAll('[data-text]').forEach(x=>x.textContent=words[x.dataset.text]);
  hit.setAttribute('aria-label',words.action);$('.sea img').alt=words.alt;
@@ -2513,7 +2690,6 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   else{ship.style.removeProperty('--ax');ship.style.removeProperty('--ay')}
   stage.style.setProperty('--oy',(100*(.407+(.81-mark)*slope))+'%');
   stage.style.setProperty('--theta',(Math.atan(slope/ratio)*180/Math.PI)+'deg');
-  orb.style.transform='translate(-50%,-50%) rotate('+Math.atan(slope/ratio)+'rad)';
   paint(last)
  }
  function groove(p){
@@ -2527,12 +2703,26 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   }
   pts.push((x-.03)*100+'% -25%');stroke.style.clipPath='polygon('+pts.join(',')+')';
  }
+ /* the blue channel inside the groove: it follows the fingertip, then opens until the sea fills the view */
+ const mid=x=>.407+(x-mark)*slope,half=x=>Math.max(.05,mobile.matches?.075+(x-.3)*.095:.083+(x-.3)*.105);
+ function channel(p,open){
+  if(p<=0){peekIn.style.clipPath='inset(0 0 0 100%)';return}
+  if(open>=1){peekIn.style.clipPath='none';return}
+  const fx=Math.max(mark+.02,1.10-p*.835),k=.5+open*open*34,up=[],down=[],lift=.2*(1-open),c=x=>mid(x)-lift*half(x);
+  for(let j=0;j<=10;j++){const x=1.06-(1.06-fx)*j/10,w=half(x)*k*(1+.07*Math.sin(j*2.3+1)*(1-open));up.push((x*100).toFixed(2)+'% '+((c(x)-w)*100).toFixed(2)+'%');down.unshift((x*100).toFixed(2)+'% '+((c(x)+w*(1+.05*Math.cos(j*1.7)*(1-open)))*100).toFixed(2)+'%')}
+  const cap=[],ry=half(fx)*k,rx=ry/ratio;
+  for(let j=1;j<12;j++){const a=Math.PI*j/12;cap.push(((fx-rx*Math.sin(a))*100).toFixed(2)+'% '+((c(fx)-ry*Math.cos(a))*100).toFixed(2)+'%')}
+  peekIn.style.clipPath='polygon('+up.concat(cap,down).join(',')+')';
+ }
  function paint(t){
   last=t;
-  const p=t<=820?sub(t,0,820):1, fade=sub(t,1010,2020), pull=sub(t,1540,3060),words=sub(t,2120,3020);
-  groove(p);
-  cream.style.opacity=1-fade;
-  veil.style.opacity=.38*Math.sin(fade*Math.PI);
+  const p=t<=820?sub(t,0,820):1, open=sub(t,880,2050), fade=sub(t,1100,2050), pull=sub(t,1540,3060),words=sub(t,2120,3020);
+  groove(p);channel(p,open);
+  peek.style.opacity=p<=0?0:Math.min(1,p*1.7)*(1-sub(t,2100,2600));
+  peek.style.filter=open<1&&p>0?'blur('+(5.5*(1-open)).toFixed(1)+'px)':'none';
+  if(hold&&hold.moved&&t<=820){const fx=Math.max(mark+.02,1.10-p*.835);dent.style.left=fx*100+'%';dent.style.top=mid(fx)*100+'%'}
+  cream.style.opacity=1-sub(t,1500,2150);
+  veil.style.opacity=.2*Math.sin(fade*Math.PI);
   veil.style.transform='rotate('+Math.atan(slope/ratio)+'rad) scale(1.6,'+(.35+fade)+')';
   ship.style.setProperty('--zoom',((zoom+(endZoom-zoom)*pull)*100)+'%');
   ship.style.setProperty('--ship',((mark+(boat-mark)*pull)*100)+'%');
@@ -2542,6 +2732,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   panel.style.visibility=words>0?'visible':'hidden';
   panel.style.opacity=words;
   panel.style.transform='translateY('+((1-words)*14)+'px)';
+  ship2.style.cssText=ship.style.cssText;
  }
  function mode(next){
    state=next;
@@ -2571,23 +2762,29 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   cancelAnimationFrame(frame);hold=null;mode('ready');paint(0);
   if(focus)hit.focus({preventScroll:true});
  }
+ /* a drag let go early, or cancelled, settles back gently */
+ function settle(){hold=null;dent.classList.remove('on');cancelAnimationFrame(frame);if(rm.matches||last<=0){mode('ready');paint(0);return}
+  const from=last,start=performance.now();mode('playing');
+  (function back(now){const f=clamp((now-start)/420);paint(from*(1-ease(f)));if(f<1)frame=requestAnimationFrame(back);else mode('ready')})(start)}
  hit.addEventListener('pointerdown',e=>{
    if(state!=='ready'||!e.isPrimary||e.button!==0)return;
-   hold={id:e.pointerId,x:e.clientX,y:e.clientY};hit.setPointerCapture(e.pointerId)
+   hold={id:e.pointerId,x:e.clientX,y:e.clientY};hit.setPointerCapture(e.pointerId);
+   /* on contact the cream gives a little under the finger */
+   const r=stage.getBoundingClientRect();dent.style.left=(e.clientX-r.left)/r.width*100+'%';dent.style.top=(e.clientY-r.top)/r.height*100+'%';if(!rm.matches)dent.classList.add('on')
  });
  hit.addEventListener('pointermove',e=>{
    if(!hold||e.pointerId!==hold.id||rm.matches)return;
    const move=hold.x-e.clientX;
    if(state==='ready'&&(move<5||move<Math.abs(e.clientY-hold.y)))return;
-   if(state==='ready')mode('drag');
+   if(state==='ready')mode('drag');hold.moved=true;
    const pct=clamp(move/(stage.clientWidth*.55)),pos=.14+pct*.86;
    let lo=0,hi=1;
    for(let j=0;j<9;j++){let q=(lo+hi)/2;if(ease(q)<pos)lo=q;else hi=q}
    paint(820*(lo+hi)/2);
  });
- hit.addEventListener('pointerup',e=>{if(hold&&e.pointerId===hold.id)play()});
- hit.addEventListener('pointercancel',e=>{if(hold&&e.pointerId===hold.id)reset(false)});
- hit.onclick=e=>play(e.detail===0);
+ hit.addEventListener('pointerup',e=>{if(!hold||e.pointerId!==hold.id)return;dent.classList.remove('on');if(state==='drag'&&last<820*.4)settle();else play()});
+ hit.addEventListener('pointercancel',e=>{if(hold&&e.pointerId===hold.id)settle()});
+ hit.onclick=e=>{dent.classList.remove('on');if(state==='ready')play(e.detail===0)};
  /* "Our commitment" always goes straight to the blue panel */
  const commit=e=>{const c=document.getElementById('seaCommit');if(!c)return;const h=document.getElementById('hdr').offsetHeight;scrollTo({top:c.getBoundingClientRect().top+scrollY-h,behavior:rm.matches?'auto':'smooth'});const t=c.querySelector('h2');if(t)t.focus({preventScroll:true})};
  jump.onclick=commit;$('.more').onclick=commit;
@@ -2601,8 +2798,9 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 
 </script>
 
+<figure id="seaTerr"><div class="tr-ph"><img src="p/sea/fra05167.webp" width="1000" height="666" alt="" data-sa="terrAlt" loading="lazy" decoding="async"></div><figcaption><p data-s="p1"></p></figcaption></figure>
 <section id="seaSame" aria-labelledby="seaST">
- <div class="sea-txt"><h2 id="seaST" data-s="same"></h2><p class="sea-story" data-s="p1"></p><p class="sea-story" data-s="p2"></p></div>
+ <div class="sea-txt"><h2 id="seaST" data-s="same"></h2><p class="sea-story" data-s="p2"></p></div>
  <figure><img src="p/sea/turtle.jpg" width="1060" height="707" alt="" data-sa="turtleAlt" loading="lazy"><figcaption>Caretta caretta</figcaption></figure>
 </section>
 <section id="seaCommit" aria-labelledby="seaCT">
@@ -2635,7 +2833,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  const t=it?{same:'Lo stesso mare',
    p1:'Dalla terrazza di Varigotti, basta alzare gli occhi dalle pietre del mosaico per incontrare il mare.',
    p2:'A Lampedusa ci aspetta un tirocinio al centro di recupero delle tartarughe marine. Lì affiancheremo chi le accoglie, le cura e le accompagna nel ritorno in mare.',
-   turtleAlt:'Illustrazione di una tartaruga marina Caretta caretta, in blu.',
+   turtleAlt:'Illustrazione di una tartaruga marina Caretta caretta, in blu.',terrAlt:'La terrazza panoramica: il muretto curvo in pietra, la ringhiera lavorata, un tavolino al centro e il mare fino all’orizzonte.',
    pending:'Iniziativa in preparazione',cTitle:'Un euro per ogni prodotto',
    terms:'Per ogni prodotto acquistato su bozzolasco.com, Bozzolasco intende destinare 1 € alla cura delle tartarughe marine a Lampedusa.',
    who:'Il contributo sarà interamente a carico di Bozzolasco. Pubblicheremo qui la data di avvio.',
@@ -2647,7 +2845,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   :{same:'The same sea',
    p1:'On the terrace in Varigotti, look up from the mosaic and there is the sea.',
    p2:'Soon we’ll begin a placement at the sea turtle rescue centre on Lampedusa. We’ll work alongside the people who care for the turtles and help them return to the sea.',
-   turtleAlt:'Illustration of a loggerhead sea turtle, Caretta caretta, in blue.',
+   turtleAlt:'Illustration of a loggerhead sea turtle, Caretta caretta, in blue.',terrAlt:'The panoramic terrace: the curved stone wall, the wrought-iron railing, a small table at the centre and the sea out to the horizon.',
    pending:'Project in preparation',cTitle:'One euro per product',
    terms:'Bozzolasco plans to contribute €1 towards the care of sea turtles on Lampedusa for every product purchased on bozzolasco.com.',
    who:'Bozzolasco will cover the full contribution. We’ll announce the start date here.',
@@ -2764,17 +2962,15 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  </div>
  <section class="st-sec" id="stHouse" tabindex="-1" aria-labelledby="stHT">
   <div class="st-head"><div><h2 id="stHT" data-s="visit"></h2><p class="st-lead" data-s="v1"></p><p class="st-lead" data-s="v2"></p></div>
-   <div class="st-arrows"><button type="button" id="stPrev" data-sl="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="stNext" data-sl="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="st-rail" id="stRail" tabindex="0" role="group" data-sl="gallery">
-   <figure><button type="button" class="st-ph" data-i="0"><img src="p/gest/now.webp" width="1780" height="1187" alt="" loading="lazy" style="object-position:40% 50%"></button><figcaption><span data-s="c0"></span><span>1 / 4</span></figcaption></figure>
-   <figure><button type="button" class="st-ph" data-i="1"><img src="p/gest/stairs.webp" width="1260" height="1890" alt="" loading="lazy" style="object-position:50% 62%"></button><figcaption><span data-s="c1"></span><span>2 / 4</span></figcaption></figure>
-   <figure><button type="button" class="st-ph" data-i="2"><img src="p/img2/casa4_d.jpg" width="2000" height="1333" alt="" loading="lazy" style="object-position:62% 50%"></button><figcaption><span data-s="c2"></span><span>3 / 4</span></figcaption></figure>
-   <figure><button type="button" class="st-ph" data-i="3"><img src="p/gest/sky.webp" width="1120" height="1680" alt="" loading="lazy" style="object-position:40% 78%"></button><figcaption><span data-s="c3"></span><span>4 / 4</span></figcaption></figure>
+  <div class="ab" id="stAlbum" role="group" tabindex="0">
+   <div class="ab-stage"><div class="ab-book" id="abBook"><div class="ab-page ab-l" id="abL"></div><div class="ab-page ab-r" id="abR"></div><div class="ab-leaf" id="abLeaf" hidden></div></div></div>
+   <div class="ab-bar"><button type="button" id="abPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="abCount" aria-live="polite"></span><button type="button" id="abNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
   </div>
  </section>
+
  <section class="st-sec st-day" id="stDay" aria-labelledby="stDT">
-  <figure class="st-dayph"><img src="p/stay/FRA05174.webp" width="1650" height="1100" alt="" data-sa2="dayAlt" loading="lazy"></figure>
+  <figure class="st-dayph"><img src="p/stay/fra05174.webp" width="1650" height="1100" alt="" data-sa2="dayAlt" loading="lazy"></figure>
   <div class="st-daytx">
    <h2 id="stDT" data-s="day"></h2>
    <dl>
@@ -2795,7 +2991,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
   <section id="contact" aria-labelledby="cTitle">
     <div class="cpage-in">
       <h1 id="cTitle" data-c="title">Write to us</h1>
-      <div class="c-row"><p class="c-mail">info@bozzolasco.com</p><p class="c-lead" data-c="place">Varigotti, Liguria</p></div>
+      <div class="c-row"><p class="c-mail"><a href="mailto:info@bozzolasco.com">info@bozzolasco.com</a><button type="button" class="c-copy" id="cCopy" data-xit="Copia email">Copy email</button><span class="c-done" id="cDone" role="status" aria-live="polite"></span></p><p class="c-lead" data-c="place">Varigotti, Liguria</p></div>
     </div>
   </section>
 </main>
@@ -3245,27 +3441,92 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  S.querySelectorAll('[data-s]').forEach(e=>e.textContent=t[e.dataset.s]);
  S.querySelectorAll('[data-sl]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.sl]));
  S.querySelector('[data-sa]').alt=t.heroAlt;S.querySelector('[data-sa2]').alt=t.dayAlt;
- const shots=[...S.querySelectorAll('.st-ph')];
- shots.forEach((b,i)=>{b.querySelector('img').alt=t.alt[i];b.setAttribute('aria-label',t.enlarge+': '+t['c'+i])});
  /* jump links inside the page */
  S.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(a.dataset.jump),h=$('hdr').offsetHeight;scrollTo({top:s.getBoundingClientRect().top+scrollY-h+1,behavior:still.matches?'auto':'smooth'});s.focus({preventScroll:true})}));
- /* gallery: swipe, arrows, or the keyboard */
- const rail=$('stRail'),pv=$('stPrev'),nx=$('stNext');
- const stepW=()=>{const f=rail.querySelector('figure');return f.getBoundingClientRect().width+16};
- const ends=()=>{pv.disabled=rail.scrollLeft<8;nx.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
- const move=d=>rail.scrollBy({left:d*stepW(),behavior:still.matches?'auto':'smooth'});
- pv.onclick=()=>{move(-1);if(rail.scrollLeft-stepW()<8)nx.focus()};nx.onclick=()=>{move(1);if(rail.scrollLeft+stepW()>rail.scrollWidth-rail.clientWidth-8)pv.focus()};
- rail.addEventListener('scroll',ends,{passive:true});rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){move(1);e.preventDefault()}else if(e.key==='ArrowLeft'){move(-1);e.preventDefault()}});
- addEventListener('resize',ends,{passive:true});ends();
- /* viewer: the whole photograph */
- let cur=0,from=null;
- const showV=i=>{cur=(i+4)%4;const im=shots[cur].querySelector('img');$('stVI').src=im.currentSrc||im.src;$('stVI').alt=im.alt;$('stVC').textContent=t['c'+cur];$('stVN').textContent=t.photo+' '+(cur+1)+' / 4'};
- shots.forEach((b,i)=>b.onclick=()=>{from=b;showV(i);V.showModal()});
+ /* ---------- the album: a cover and twenty photographs, two to a spread on a computer, one at a time on a phone. Numbers and captions come from this list ---------- */
+ const PH=[
+  [1600,1067,'La casa tra gli alberi','House among the trees','La casa in pietra tra gli alberi d’autunno, con il prato coperto di foglie gialle.','The stone house among autumn trees, the grass covered in yellow leaves.'],
+  [1000,667,'Il vasetto sotto gli archi','Jar under the arches','Il vasetto di crema appoggiato su una pietra, con gli archi del portico sfocati alle spalle.','The jar of cream resting on a stone, with the arches of the portico out of focus behind it.'],
+  [1600,1067,'Il portico','The portico','Il portico in pietra con i suoi archi e il pavimento in cotto, tra gli ulivi.','The stone portico with its arches and terracotta floor, among the olive trees.'],
+  [1600,1067,'Pietre del muro','Stones in the wall','Blocchi di pietra grigia e arancio nel muro curvo della casa.','Grey and orange stone blocks in the curved wall of the house.'],
+  [1067,1600,'Gli oblò della scala','Staircase portholes','Due oblò rotondi nel muro di ciottoli colorati, sotto i gradini della scala.','Two round portholes in the wall of coloured pebbles, under the steps of the staircase.'],
+  [1000,667,'Il tappo del vasetto','The jar lid','Il tappo in bambù del vasetto con il marchio Bozzolasco inciso, accanto a un muro di pietra.','The bamboo lid of the jar engraved with the Bozzolasco mark, beside a stone wall.'],
+  [1067,1600,'La scala tra gli ulivi','Stairs among the olives','La scala in pietra che sale tra gli ulivi, con la ringhiera in ferro lavorato.','The stone staircase climbing among the olive trees, with its wrought-iron railing.'],
+  [1000,667,'Il tappo sulla scala','Lid on the steps','Il vasetto con il tappo in bambù su un gradino di pietra, dietro la ringhiera lavorata.','The jar with its bamboo lid on a stone step, behind the wrought-iron railing.'],
+  [1600,1067,'Il mosaico del portico','The portico mosaic','La porta con la tenda verde e, accanto, il grande mosaico di ciottoli sul muro del portico.','The door with its green curtain and, beside it, the large pebble mosaic on the portico wall.'],
+  [1600,1067,'La spirale','The spiral','Il mosaico visto da vicino: una spirale di ciottoli chiari sopra una doppia elica.','The mosaic up close: a spiral of pale pebbles above a double helix.'],
+  [1067,1600,'La poltrona blu','The blue armchair','La poltrona blu sotto il mosaico a spirale del portico.','The blue armchair under the spiral mosaic on the portico.'],
+  [1600,1067,'La casa sul vetro','House on glass','Il vasetto su una pietra: sull’etichetta è disegnata la casa sul mare.','The jar on a stone: its label shows the house by the sea.'],
+  [1600,1067,'Un cerchio nel muro','A circle in the wall','Un’apertura rotonda in un muro di pietra grigia, con il prato oltre.','A round opening in a grey stone wall, with grass beyond.'],
+  [1600,1067,'Tra le foglie','Among the leaves','Il tappo in bambù del vasetto tra foglie d’ulivo e pietre grigie.','The bamboo lid of the jar among olive leaves and grey stones.'],
+  [1580,1053,'Due sedie sul mare','Two chairs by the sea','Due sedie bianche e un tavolino sulla terrazza, tra gli alberi, davanti al mare.','Two white chairs and a small table on the terrace, among the trees, facing the sea.'],
+  [1000,667,'Nel tronco d’ulivo','Inside the olive tree','Il vasetto di crema nell’incavo di un vecchio tronco d’ulivo.','The jar of cream in the hollow of an old olive trunk.'],
+  [1600,1067,'Il promontorio','The headland','La costa di Varigotti vista dalla collina: il borgo, la spiaggia e il promontorio sul mare.','The Varigotti coastline seen from the hill: the village, the beach and the headland over the sea.'],
+  [1000,667,'Il mare sullo sfondo','The sea beyond','Il vasetto su un muretto, con il mare e il cielo chiari sullo sfondo.','The jar on a low wall, with the pale sea and sky beyond.'],
+  [1600,1067,'Una scia bianca','A white wake','Una piccola barca lascia una scia bianca sul mare blu.','A small boat leaves a white wake on the blue sea.'],
+  [1600,1066,'Il vasetto e il mare','Jar by the sea','Il vasetto in una ciotola di pietra con sassi e un ramo d’ulivo, sull’acqua turchese.','The jar in a stone bowl with pebbles and an olive branch, on turquoise water.']
+ ].map((p,i)=>({n:i+1,src:'p/album/'+String(i+1).padStart(2,'0')+'.webp',w:p[0],h:p[1],cap:p[it?2:3],alt:p[it?4:5]}));
+ const N=PH.length,two2=n=>String(n).padStart(2,'0');
+ const A=$('stAlbum'),book=$('abBook'),pl=$('abL'),pr=$('abR'),leaf=$('abLeaf'),pv=$('abPrev'),nx=$('abNext'),cnt=$('abCount'),wide=matchMedia('(min-width:801px)');
+ const ta=it?{cover:'Copertina',open:'Sfoglia l’album',line:'La casa, la materia, il mare.',album:'Album della casa e della crema. Usa le frecce per sfogliare.',of:'di'}:{cover:'Cover',open:'Open the album',line:'The house, the materials, the sea.',album:'Album of the house and the cream. Use the arrows to turn the pages.',of:'of'};
+ A.setAttribute('aria-label',ta.album);pv.setAttribute('aria-label',t.prev);nx.setAttribute('aria-label',t.next);
+ let k=0,busy=false;
+ try{const s=JSON.parse(sessionStorage.getItem('bz_album')||'null');sessionStorage.removeItem('bz_album');if(s&&Date.now()-s.t<15000&&s.k>=0&&s.k<=N)k=s.k}catch(_){}
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(a)try{sessionStorage.setItem('bz_album',JSON.stringify({k,t:Date.now()}))}catch(_){}},true);
+ const html=n=>{
+  if(n===0)return '<button type="button" class="ab-cover" data-open><span class="ab-mark">BOZZOLASCO</span><span class="ab-line">'+ta.line+'</span><span class="ab-place">Varigotti · Liguria</span><span class="ab-open">'+ta.open+'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>';
+  const p=PH[n-1];if(!p)return '';
+  return '<figure class="'+(p.h>p.w?'full':'inset')+'"><button type="button" class="ab-ph" data-k="'+n+'" aria-label="'+t.enlarge+': '+p.cap+'"><img src="'+p.src+'" width="'+p.w+'" height="'+p.h+'" alt="'+p.alt.replace(/"/g,'&quot;')+'" decoding="async"></button><figcaption><span>'+two2(n)+'</span><span>'+p.cap+'</span></figcaption></figure>'};
+ const sides=n=>wide.matches?(n===0?[-1,0]:[n-((n+1)%2),n-((n+1)%2)+1]):[-1,n];   /* left and right page for photo n (-1 = no page) */
+ const pos=()=>wide.matches?Math.ceil(k/2):k,last=()=>wide.matches?N/2:N;
+ const label=()=>{const [a,b]=sides(k);cnt.textContent=k===0?ta.cover:wide.matches?two2(a)+'–'+two2(b)+' / '+N:two2(k)+' / '+N;pv.disabled=pos()<=0;nx.disabled=pos()>=last();A.classList.toggle('closed',k===0)};
+ const near=()=>{const s=wide.matches?2:1;[k-s,k-s+1,k+s,k+s+1,k+1].forEach(n=>{const p=PH[n-1];if(p&&!p.pre){p.pre=new Image();p.pre.src=p.src}})};
+ let seen=false;if('IntersectionObserver'in window)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){seen=true;near();o.disconnect()}},{rootMargin:'300px'}).observe(A);else seen=true;
+ const set=()=>{const [a,b]=sides(k);pl.innerHTML=a<0?'':html(a);pr.innerHTML=html(b);label();if(seen)near()};
+ const spin=(el,from,to,ms,ease)=>el.animate([{transform:'rotateY('+from+'deg)'},{transform:'rotateY('+to+'deg)'}],{duration:ms,easing:ease,fill:'forwards'}).finished;
+ async function turn(d){
+  if(busy)return;const p=pos()+d;if(p<0||p>last())return;
+  const nk=wide.matches?(p===0?0:2*p-1):p,hadFocus=A.contains(document.activeElement)&&document.activeElement!==pv&&document.activeElement!==nx;
+  if(still.matches||!leaf.animate){k=nk;set()}
+  else{busy=true;const [a,b]=sides(nk),fw=d>0;
+   try{
+    if(wide.matches){
+     leaf.className='ab-leaf '+(fw?'r':'l');leaf.innerHTML=(fw?pr:pl).innerHTML;leaf.hidden=false;
+     if(fw)pr.innerHTML=html(b);else pl.innerHTML=a<0?'':html(a);
+     if(nk===0||k===0)A.classList.toggle('closed',nk===0);
+     await spin(leaf,0,fw?-90:90,250,'cubic-bezier(.5,0,.9,.6)');
+     leaf.className='ab-leaf '+(fw?'l':'r');leaf.innerHTML=fw?(a<0?'':html(a)):html(b);leaf.classList.toggle('none',!leaf.innerHTML);
+     await spin(leaf,fw?90:-90,0,270,'cubic-bezier(.1,.4,.4,1)');
+    }else{
+     leaf.className='ab-leaf r';leaf.hidden=false;
+     if(fw){leaf.innerHTML=pr.innerHTML;pr.innerHTML=html(b);await spin(leaf,0,-90,320,'cubic-bezier(.45,0,.8,.7)')}
+     else{leaf.innerHTML=html(b);await spin(leaf,-90,0,320,'cubic-bezier(.1,.4,.4,1)')}
+    }
+   }catch(_){}
+   leaf.getAnimations&&leaf.getAnimations().forEach(x=>x.cancel());leaf.hidden=true;leaf.innerHTML='';k=nk;set();busy=false}
+  if(hadFocus){const f=A.querySelector('.ab-ph,.ab-cover');if(f)f.focus({preventScroll:true})}
+  if(pv.disabled&&document.activeElement===pv)nx.focus();if(nx.disabled&&document.activeElement===nx)pv.focus();
+ }
+ pv.onclick=()=>turn(-1);nx.onclick=()=>turn(1);
+ A.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){turn(1);e.preventDefault()}else if(e.key==='ArrowLeft'){turn(-1);e.preventDefault()}});
+ /* drag or swipe sideways to turn; up and down still scrolls the page */
+ let sx=0,sy=0,down=false,dragged=false;
+ book.addEventListener('pointerdown',e=>{down=true;dragged=false;sx=e.clientX;sy=e.clientY});
+ addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4){dragged=true;turn(dx<0?1:-1)}});
+ addEventListener('pointercancel',()=>{down=false});
+ book.addEventListener('dragstart',e=>e.preventDefault());
+ /* viewer: the whole photograph; closing it returns to the same photograph in the album */
+ let cur=1,from=null;
+ const showV=n=>{cur=Math.min(N,Math.max(1,n));const p=PH[cur-1];$('stVI').src=p.src;$('stVI').alt=p.alt;$('stVC').textContent=p.cap;$('stVN').textContent=t.photo+' '+cur+' / '+N;$('stVP').disabled=cur<=1;$('stVNx').disabled=cur>=N;
+  if($('stVP').disabled&&document.activeElement===$('stVP'))$('stVNx').focus();if($('stVNx').disabled&&document.activeElement===$('stVNx'))$('stVP').focus()};
+ book.addEventListener('click',e=>{if(dragged){dragged=false;return}if(e.target.closest('[data-open]')){turn(1);return}const b=e.target.closest('.ab-ph');if(!b||busy)return;from=+b.dataset.k;showV(from);V.showModal()});
  $('stVXT').textContent=t.close;$('stVP').setAttribute('aria-label',t.prev);$('stVNx').setAttribute('aria-label',t.next);V.setAttribute('aria-label',t.enlarge);
  $('stVX').onclick=()=>V.close();$('stVP').onclick=()=>showV(cur-1);$('stVNx').onclick=()=>showV(cur+1);
  V.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft'){showV(cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){showV(cur+1);e.preventDefault()}});
  V.addEventListener('click',e=>{if(e.target===V||e.target.classList.contains('st-box'))V.close()});
- V.addEventListener('close',()=>{$('stVI').removeAttribute('src');if(from&&from.isConnected)from.focus({preventScroll:true})});
+ V.addEventListener('close',()=>{$('stVI').removeAttribute('src');if(k!==0||from){k=cur;set()}const b=A.querySelector('.ab-ph[data-k="'+cur+'"]');if(b&&S.offsetParent!==null)b.focus({preventScroll:true})});
+ (wide.addEventListener?wide.addEventListener('change',set):wide.addListener(set));set();
+
  /* how to book: the chosen apartment, "Bookings opening soon", and listing links that stay inactive in the preview */
  let opener=null;
  S.querySelectorAll('.st-how').forEach(b=>b.onclick=()=>{opener=b;$('stBT').textContent=t['a'+b.dataset.apt];B.showModal()});
@@ -3312,6 +3573,16 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
+<dialog id="ogPort" aria-labelledby="ogPortT"><div class="op-top"><p id="ogPortT" data-xit="Sotto la scala di Varigotti">Under the stairs in Varigotti</p><button type="button" autofocus><span data-xit="Chiudi">Close</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="op-img"><img src="p/origins/fra05060_porthole.webp" width="1500" height="1500" loading="lazy" alt="A round porthole framed by a ring of coloured stones in the pebble wall under the stairs." data-xalt="Un oblò rotondo incorniciato da una corona di pietre colorate nel muro di ciottoli sotto la scala."></div>
+<p class="op-cap" data-xit="Questa corona di pietre circonda uno degli oblò della casa di Zefferino.">This ring of stones frames one of the portholes in Zefferino’s house.</p></dialog>
+<script>if(window.BZL==='it'){document.querySelectorAll('[data-xalt]').forEach(e=>e.alt=e.dataset.xalt);document.querySelectorAll('#ogPort [data-xit]').forEach(e=>e.textContent=e.dataset.xit);
+ document.querySelectorAll('#hdr .tn-a').forEach(e=>e.setAttribute('aria-label','Principale'));document.querySelectorAll('#hdr .tn-b').forEach(e=>e.setAttribute('aria-label','Principale, seguito'))}
+addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>{try{d.close()}catch(_){}});document.documentElement.style.overflow='';document.body.style.overflow=''});</script>
+<script>(()=>{const f=document.getElementById('seaTerr');if(!f||!('IntersectionObserver'in window)){f&&f.classList.add('in');return}new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){f.classList.add('in');o.disconnect()}},{threshold:.25}).observe(f)})();</script>
+<script>(()=>{const b=document.getElementById('cCopy'),d=document.getElementById('cDone');if(!b)return;const it=window.BZL==='it',A='info@bozzolasco.com';
+ b.addEventListener('click',()=>{const ok=()=>{d.textContent=it?'Indirizzo copiato':'Address copied';setTimeout(()=>{d.textContent=''},4000)},no=()=>{const a=b.previousElementSibling,r=document.createRange();r.selectNodeContents(a);const s=getSelection();s.removeAllRanges();s.addRange(r);d.textContent=it?'Indirizzo selezionato: premi Copia':'Address selected: press Copy'};
+  try{navigator.clipboard.writeText(A).then(ok,no)}catch(_){no()}})})();</script>
 <div class="suggest" id="suggest" hidden></div>
 
 <script>
@@ -3323,7 +3594,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
       nHouse:'The House', nHand:'Hand Cream', nZef:'Zefferino', nContact:'Contact', cart:'Cart', menu:'Menu', home:'Home', crumbProduct:'Hand Cream',
       fOlive:'Olive leaf', fMosaic:'Mosaic, La Selva', fBark:'Olive bark', fStone:'Stone', fTree:'Olive tree', fPebbles:'Pebbles', fJar:'In the olive tree', fJar2:'In the trunk',
       body:'Zefferino cared for his hands with olive oil. In our Hand Cream, we pair it with glycerin, urea and hyaluronic acid.',
-      offer:'50 ml', add:'Add to cart', addShort:'Add',
+      offer:'50 ml', add:'Try the cart', addShort:'Try the cart',
       fTitle:'The formula', fIntro:'A blend of hydrating ingredients, emollients and botanical extracts chosen for everyday hand care.',
       formula:[['Olive oil','Softens and nourishes the skin.'],['Glycerin and urea','Help keep skin hydrated.'],['Hyaluronic acid','Helps skin retain moisture.'],['Aloe vera and Centella asiatica','Known for their soothing properties.'],['Lotus flower extract','Valued for its softening properties.'],['Vitamin E','Known for its antioxidant properties.']],
       r1:'Take a small amount of cream.', r2:'Gently massage it into your hands.', r3:'Work from your wrists to your fingertips, paying special attention to your cuticles.', r4:'Reapply as needed.', rTitle:'The ritual', rText:'Gently massage a small amount of cream into your hands, working from your wrists to your fingertips. Pay special attention to your cuticles. Reapply as needed.',
@@ -3335,7 +3606,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
       nHouse:'La Casa', nHand:'Crema mani', nZef:'Zefferino', nContact:'Contatti', cart:'Carrello', menu:'Menu', home:'Home', crumbProduct:'Crema mani',
       fOlive:'Foglia d’olivo', fMosaic:'Mosaico, La Selva', fBark:'Corteccia d’olivo', fStone:'Pietra', fTree:'Olivo', fPebbles:'Ciottoli', fJar:'Nell’olivo', fJar2:'Nel tronco',
       body:'Per le sue mani Zefferino usava l’olio d’oliva. Nella nostra crema lo abbiniamo a glicerina, urea e acido ialuronico.',
-      offer:'50 ml', add:'Aggiungi al carrello', addShort:'Aggiungi',
+      offer:'50 ml', add:'Prova il carrello', addShort:'Prova il carrello',
       fTitle:'La formula', fIntro:'Una combinazione di ingredienti idratanti, emollienti ed estratti botanici selezionati per la cura quotidiana delle mani.',
       formula:[['Olio d’oliva','Emolliente e nutriente.'],['Glicerina e urea','Contribuiscono a mantenere l’idratazione cutanea.'],['Acido ialuronico','Aiuta a trattenere l’umidità.'],['Aloe vera e centella asiatica','Dalle proprietà lenitive.'],['Estratto di fiori di loto','Apprezzato per le sue proprietà addolcenti.'],['Vitamina E','Dalle proprietà antiossidanti.']],
       r1:'Prelevare una piccola quantità di crema.', r2:'Massaggiare delicatamente le mani.', r3:'Dal polso fino alla punta delle dita, soffermandosi sulle cuticole.', r4:'Ripetere il gesto secondo necessità.', rTitle:'Il rituale', rText:'Prelevare una piccola quantità di crema e massaggiare delicatamente le mani, dal polso fino alla punta delle dita, soffermandosi sulle cuticole. Ripetere il gesto secondo necessità.',
@@ -3413,7 +3684,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
     L.innerHTML = `<div class="line"><div class="t"><img src="p/img/thumb_cream.jpg" alt=""></div><div class="li">
       <div class="lt"><b>${t.lineName}</b><span class="mono">50 ml</span></div>
       ${lastMsg ? `<small class="msg">${lastMsg}</small>` : ''}
-      <div class="lc"><div class="qty sm"><button type="button" data-c="-" aria-label="−">−</button><output>${cart}</output><button type="button" data-c="+" aria-label="+">+</button></div>
+      <div class="lc"><div class="qty sm"><button type="button" data-c="-" aria-label="${LIM.less}">−</button><output>${cart}</output><button type="button" data-c="+" aria-label="${LIM.more}" ${cart>=20?'disabled':''}>+</button></div>
       <button type="button" class="rm" data-c="x">${t.remove}</button></div>
       </div></div>
       <button type="button" class="ck" disabled>${t.checkout}</button>`;
@@ -3421,11 +3692,11 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
   document.getElementById('lines').addEventListener('click', e => {
     const c = e.target.closest('[data-c]'); if (!c) return;
     e.stopPropagation(); lastMsg = '';
-    if (c.dataset.c === '+') cart = Math.min(20, cart + 1);
+    if (c.dataset.c === '+') { if (cart >= 20) lastMsg = LIM.full; else { cart += 1; if (cart >= 20) lastMsg = LIM.full; } }
     if (c.dataset.c === '-') cart = Math.max(0, cart - 1);
     if (c.dataset.c === 'x') cart = 0;
-    const k = c.dataset.c; draw(); renderCart();
-    const L = document.getElementById('lines'); const again = cart > 0 && L.querySelector(`[data-c="${k}"]`);
+    const k = c.dataset.c; draw(); limit(); renderCart(); { const lv = document.getElementById('dkLive'); if (lv) lv.textContent = (lastMsg ? lastMsg + ' ' : '') + t.cart + ': ' + cart; }
+    const L = document.getElementById('lines'); const again = cart > 0 && (L.querySelector(`[data-c="${k}"]:not(:disabled)`) || L.querySelector('[data-c="-"]'));
     (again || document.getElementById('close')).focus({preventScroll:true});
   });
   const openCart = (msg) => {
@@ -3456,8 +3727,11 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
   const blurOut = () => blurTo([[0, 0, 380]], () => document.body.classList.remove('mb'));
   const closeCart = () => { drawer.classList.remove('open'); shade.classList.remove('on'); blurOut(); };
   // the button adds exactly one jar, then shows the cart with the new count and a short confirmation
-  document.getElementById('add').onclick = () => { cart = Math.min(20, cart + 1); draw(); openCart(t.added);
-    const lv = document.getElementById('dkLive'); if (lv) lv.textContent = t.added + '. ' + t.cart + ': ' + cart; };
+  const LIM = LANG==='it' ? {full:'Hai raggiunto il limite di 20 vasetti per ordine.', less:'Un vasetto in meno', more:'Un vasetto in più', try:'Prova il carrello'} : {full:'You have reached the limit of 20 jars per order.', less:'One jar fewer', more:'One more jar', try:'Try the cart'};
+  const addB = document.getElementById('add'), limit = () => { const f = cart >= 20; addB.disabled = f; addB.setAttribute('aria-disabled', String(f)); addB.classList.toggle('full', f); };
+  addB.onclick = () => { const lv = document.getElementById('dkLive'); if (cart >= 20) { limit(); openCart(LIM.full); if (lv) lv.textContent = LIM.full; return; }
+    cart += 1; draw(); limit(); openCart(cart >= 20 ? LIM.full : t.added); if (lv) lv.textContent = (cart >= 20 ? LIM.full : t.added) + ' ' + t.cart + ': ' + cart; };
+  limit();
   document.getElementById('cartBtn').onclick = () => openCart('');
   (()=>{const d=document.getElementById('dock'),dark=[document.getElementById('ritv'),document.querySelector('body > footer')].filter(Boolean);
     const chk=()=>{const r=d.querySelector('.dockbar').getBoundingClientRect(),y=(r.top+r.bottom)/2;
@@ -3544,7 +3818,7 @@ if(window.BZL==='it'){document.querySelectorAll('[data-xit]').forEach(e=>{e.text
   v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
   v.addEventListener('waiting',()=>{ready=false;});v.addEventListener('canplay',()=>{ready=true;sync();});
   const direct=()=>{v.src=vsrc;v.addEventListener('canplaythrough',()=>{ready=true;sync();},{once:true});v.load();};
-  try{fetch(vsrc).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>{v.src=URL.createObjectURL(b);v.addEventListener('canplaythrough',()=>{ready=true;sync();},{once:true});v.load();}).catch(direct);}catch(e){direct();}
+  {let asked=false;const film=()=>{if(asked||!/^#?(it|en)?$/.test(location.hash))return;asked=true;direct()},later=()=>setTimeout(film,250);film();['hashchange','popstate','click'].forEach(k=>addEventListener(k,later,true))}
   // card appears after a short pause on the landing, with its own entrance
   {const card=document.getElementById('hvGo');if(root.classList.contains('card-wait')){setTimeout(()=>{card.classList.add('card-intro');requestAnimationFrame(()=>root.classList.remove('card-wait'));setTimeout(()=>card.classList.remove('card-intro'),1800);},2600);}}
   const snd=document.getElementById('hvSnd'),pp=document.getElementById('hvPP');
@@ -3851,7 +4125,7 @@ const ph=document.getElementById('fPhoto'),ln=document.getElementById('fLine'),v
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 let loaded=false,tp=0,cpz=0;
-function src(){if(loaded)return;loaded=true;v.src=matchMedia('(max-width:900px)').matches?'p/zef/house_final_m.mp4':'p/zef/house_final_d.mp4';v.load();}
+function src(){if(loaded||!/-zefferino$/.test(location.hash))return;loaded=true;v.src=matchMedia('(max-width:900px)').matches?'p/zef/house_final_m.mp4':'p/zef/house_final_d.mp4';v.load();}
 function frame(){
  if(document.documentElement.classList.contains('house')){requestAnimationFrame(frame);return;}
  const r=F.getBoundingClientRect(),H=F.offsetHeight-(innerHeight-76);
@@ -3902,15 +4176,17 @@ const arm=()=>{const q=R.querySelector('.q');if(!q||q.dataset.armed)return;q.dat
  q.addEventListener('click',t);q.addEventListener('mouseenter',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'hover'})));q.addEventListener('mouseleave',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'unhover'})));q.addEventListener('focus',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'hover'})));q.addEventListener('blur',()=>dispatchEvent(new CustomEvent('zefRiddle',{detail:'unhover'})));q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});};
 new MutationObserver(arm).observe(R,{childList:true,subtree:true});arm();
 // riddles: his real one first, then a different one each visit
-const RID=[{"k": "cube", "q": "How much water does one cubic decimetre hold?", "a": "One litre.", "qi": "Quanta acqua contiene un decimetro cubo?", "ai": "Un litro."}, {"k": "scales", "q": "What weighs more: a kilo of feathers or a kilo of lead?", "a": "They weigh the same.", "qi": "Pesa di più un chilo di piume o un chilo di piombo?", "ai": "Pesano uguale."}, {"k": "thermo", "q": "At what temperature do Celsius and Fahrenheit show the same number?", "a": "Minus forty.", "qi": "A quale temperatura Celsius e Fahrenheit segnano lo stesso numero?", "ai": "Meno quaranta."}, {"k": "oil", "q": "Which is heavier: a litre of water or a litre of olive oil?", "a": "The water. That is why oil floats.", "qi": "È più pesante un litro d’acqua o un litro d’olio d’oliva?", "ai": "L’acqua. Per questo l’olio galleggia."}, {"k": "ice", "q": "An ice cube floats in a glass filled to the brim. When it melts, does the water overflow?", "a": "No. The level stays exactly the same.", "qi": "Un cubetto di ghiaccio galleggia in un bicchiere pieno fino all’orlo. Quando si scioglie, l’acqua trabocca?", "ai": "No. Il livello resta identico."}, {"k": "mountain", "q": "On a mountain, does water boil at a higher or lower temperature?", "a": "Lower. There is less air pressing on it.", "qi": "In montagna l’acqua bolle a una temperatura più alta o più bassa?", "ai": "Più bassa. C’è meno aria a premere."}, {"k": "fall", "q": "In a vacuum, which falls faster: a hammer or a feather?", "a": "Neither. They land together.", "qi": "Nel vuoto cade prima un martello o una piuma?", "ai": "Nessuno dei due. Arrivano insieme."}, {"k": "bottle", "q": "What has a neck but no head?", "a": "A bottle.", "qi": "Cosa ha il collo ma non la testa?", "ai": "La bottiglia."}, {"k": "steps", "q": "The more you take, the more you leave behind. What are they?", "a": "Footsteps.", "qi": "Più ne fai, più ne lasci dietro di te. Cosa sono?", "ai": "I passi."}];
+const RID=[{"k": "cube", "q": "How much water does one cubic decimetre hold?", "a": "One litre.", "qi": "Quanta acqua contiene un decimetro cubo?", "ai": "Un litro."}, {"k": "layers", "q": "Why do oil and water separate after shaking?", "a": "Water is polar. Oil is mostly nonpolar. They mix poorly.", "qi": "Perché acqua e olio si separano dopo averli agitati?", "ai": "L’acqua è polare. L’olio è in gran parte apolare. Si mescolano poco."}, {"k": "emulsifier", "q": "My head sits in water and my tail in oil. What am I?", "a": "An emulsifier. I help keep the droplets apart.", "qi": "Tengo la testa nell’acqua e la coda nell’olio. Chi sono?", "ai": "Un emulsionante. Aiuto le goccioline a restare separate."}, {"k": "emulsion", "q": "I look uniform but hide tiny islands of oil in a sea of water. What am I?", "a": "An oil-in-water emulsion.", "qi": "Sembro uniforme, ma nascondo mille isole d’olio in un mare d’acqua. Chi sono?", "ai": "Un’emulsione olio in acqua."}, {"k": "honey", "q": "Tilt two spoons. Why does honey flow more slowly than water?", "a": "It has a higher viscosity. It resists flowing more than water does.", "qi": "Inclini due cucchiaini. Perché il miele scende più lentamente dell’acqua?", "ai": "Ha una viscosità maggiore. Oppone più resistenza allo scorrimento."}, {"k": "sphere", "q": "Why does a free drop tend to become a sphere in weightlessness?", "a": "Surface tension tends to minimise its surface area at a fixed volume.", "qi": "Perché una goccia libera in assenza di peso tende a diventare una sfera?", "ai": "La tensione superficiale tende a ridurre la superficie a parità di volume."}, {"k": "glycerin", "q": "I am thick, mix with water and attract moisture. My name starts with G. What am I?", "a": "Glycerin, a humectant.", "qi": "Sono viscosa, mi mescolo con l’acqua e attiro umidità. Il mio nome inizia per G. Chi sono?", "ai": "La glicerina, un umettante."}, {"k": "eight", "q": "Split a spherical drop into eight equal spheres with the same total volume. How does their combined area change?", "a": "It doubles. Each has half the radius and a quarter of the original area.", "qi": "Dividi una goccia sferica in otto sfere uguali. A volume totale costante, come cambia la superficie?", "ai": "Raddoppia. Ogni goccia ha metà raggio e un quarto della superficie iniziale."}, {"k": "evap", "q": "Why do you feel cool when you step out of the sea with wet skin?", "a": "As it evaporates, water takes heat from your skin.", "qi": "Perché senti fresco quando esci dal mare con la pelle bagnata?", "ai": "Evaporando, l’acqua assorbe calore dalla pelle."}];
 const qEl=P.querySelector('.zr-q'),nextB=document.getElementById('zrNext');
 const nextB_t=IT?'Un altro indovinello?':'Another riddle?';nextB.textContent=nextB_t;
 let order=[],pos=0;
-try{const st=JSON.parse(localStorage.getItem('bz_riddles')||'null');if(st&&Array.isArray(st.o)&&st.o.length===RID.length){order=st.o;pos=st.s?(st.p+1)%RID.length:st.p;}}catch(e){}
+let keep=false;try{const kq=+sessionStorage.getItem('bz_rkeep');sessionStorage.removeItem('bz_rkeep');keep=Date.now()-kq<15000}catch(e){}
+ try{localStorage.removeItem('bz_riddles');const st=JSON.parse(localStorage.getItem('bz_riddles2')||'null');if(st&&Array.isArray(st.o)&&st.o.length===RID.length){order=st.o;pos=st.s&&!keep?(st.p+1)%RID.length:st.p;}}catch(e){}
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-langswitch] a[data-l]'))try{sessionStorage.setItem('bz_rkeep',Date.now())}catch(_){}},true);
 if(!order.length){const rest=RID.map((_,i)=>i).slice(1);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}order=[0].concat(rest);pos=0;}
-let seen=0;const save=()=>{try{localStorage.setItem('bz_riddles',JSON.stringify({o:order,p:pos,s:seen}))}catch(e){}};save();addEventListener('zefRiddle',e=>{if(e.detail==='open'&&!seen){seen=1;save();}});
+let seen=0;const save=()=>{try{localStorage.setItem('bz_riddles2',JSON.stringify({o:order,p:pos,s:seen}))}catch(e){}};save();addEventListener('zefRiddle',e=>{if(e.detail==='open'&&!seen){seen=1;save();}});
 let cur=RID[order[pos]];
-function setRiddle(r){cur=r;qEl.textContent=IT?r.qi:r.q;ans.textContent=IT?r.ai:r.a;ans.classList.remove('on');btn.disabled=false;nextB.classList.remove('on');wt=0;water=0;prog=0;ptarget=0;draw();}
+function setRiddle(r){cur=r;const sr=P.querySelector('.zr-src');if(sr)sr.textContent=r.k==='cube'?(IT?'L’indovinello di Zefferino':'Zefferino’s own riddle'):(IT?'Ispirato alla curiosità di Zefferino':'Inspired by Zefferino’s curiosity');qEl.textContent=IT?r.qi:r.q;ans.textContent=IT?r.ai:r.a;ans.classList.remove('on');btn.disabled=false;nextB.classList.remove('on');wt=0;water=0;prog=0;ptarget=0;draw();}
 // drawings, all in ink
 const NS='http://www.w3.org/2000/svg';const ink='#1c1c1a',soft='#6d6b64',wat='rgba(74,112,128,.25)',watS='rgba(74,112,128,.7)';
 let prog=0,ptarget=0;
@@ -3921,7 +4197,49 @@ const hull=pts=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a
 const L=(x1,y1,x2,y2,ex)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+ink+'" stroke-width="1.1" '+(ex||'')+'/>';
 const T=(x,y,t,an)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(an||'middle')+'" font-family="IBM Plex Mono, monospace" font-size="11" fill="'+soft+'">'+t+'</text>';
 const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const c01=x=>Math.min(1,Math.max(0,x)),gl=()=>c01(prog/.3),ph=()=>ez(c01((prog-.22)/.78));
+const peb=(x,y,rx,ry,rot,lit,op)=>'<ellipse cx="'+(+x).toFixed(1)+'" cy="'+(+y).toFixed(1)+'" rx="'+(+rx+3).toFixed(1)+'" ry="'+(+ry+3).toFixed(1)+'" fill="rgba(255,214,140,'+(.38*lit*op).toFixed(2)+')"/><ellipse cx="'+(+x).toFixed(1)+'" cy="'+(+y).toFixed(1)+'" rx="'+(+rx).toFixed(1)+'" ry="'+(+ry).toFixed(1)+'" transform="rotate('+rot+' '+(+x).toFixed(1)+' '+(+y).toFixed(1)+')" fill="rgba(243,226,190,'+(.15+.8*lit).toFixed(2)+')" stroke="'+ink+'" stroke-width="1" opacity="'+(+op).toFixed(2)+'"/>';
 const D={
+ /* eight scenes drawn in ink for the riddles inspired by Zefferino's curiosity: a few pale stones light up first, then the phenomenon appears */
+ layers(){const g=gl(),v=ph();let h='<path d="M45 20 L45 130 Q45 138 53 138 L97 138 Q105 138 105 130 L105 20" fill="none" stroke="'+ink+'" stroke-width="1.1"/>';
+  h+='<rect x="46" y="50" width="58" height="87" fill="rgba(74,112,128,'+(.12+.13*v).toFixed(2)+')"/><rect x="46" y="50" width="58" height="'+(30*v).toFixed(1)+'" fill="rgba(200,165,60,.45)"/>';
+  if(v>.02)h+=L(46,50+30*v,104,50+30*v,'stroke="'+watS+'"');
+  [[58,118],[72,100],[90,124],[64,84],[84,92],[96,108],[54,102]].forEach(([x,y],k)=>{const yy=y+(64-y)*v;h+=peb(x,yy,6-2*v,4.4-1.4*v,k*37,g,1-v)});
+  return h+(v>.6?T(110,68,IT?'olio':'oil','start')+T(110,112,IT?'acqua':'water','start'):'');},
+ emulsifier(){const g=gl(),v=ph();let h='<rect x="15" y="22" width="120" height="53" fill="rgba(200,165,60,.2)"/><rect x="15" y="75" width="120" height="53" fill="'+wat+'"/>'+L(15,75,135,75);
+  for(let k=0;k<5;k++){const x=27+24*k;h+=peb(x,75,7,5,k*29,g,1-v);
+   h+='<g opacity="'+v.toFixed(2)+'"><circle cx="'+x+'" cy="'+(83).toFixed(1)+'" r="4.6" fill="'+ink+'"/><path d="M'+x+' 78 l3 -5 l-6 -5 l6 -5 l-6 -5 l3 -5" fill="none" stroke="'+ink+'" stroke-width="1.1"/></g>';}
+  h+=T(20,36,IT?'olio':'oil','start')+T(20,122,IT?'acqua':'water','start');
+  return h+(v>.6?T(132,46,IT?'coda':'tail','end')+T(132,104,IT?'testa':'head','end'):'');},
+ emulsion(){const g=gl(),v=ph();let h='<circle cx="75" cy="70" r="56" fill="rgba(74,112,128,'+(.26*v).toFixed(2)+')" stroke="'+ink+'" stroke-width="1.1"/>';
+  [[52,48,11],[88,40,8],[104,70,10],[80,78,13],[48,86,9],[70,108,8],[98,100,7]].forEach(([x,y,r],k)=>{
+   h+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*(1.18-.18*v)).toFixed(1)+'" ry="'+(r*(.8+.2*v)).toFixed(1)+'" transform="rotate('+(k*41*(1-v)).toFixed(0)+' '+x+' '+y+')" fill="rgba('+Math.round(243-40*v)+','+Math.round(226-56*v)+','+Math.round(190-120*v)+','+(.25+.55*Math.max(g,v)).toFixed(2)+')" stroke="'+ink+'" stroke-width="1"/>';
+   if(v>.05)for(let a=0;a<8;a++){const c=Math.cos(a*Math.PI/4+k),s=Math.sin(a*Math.PI/4+k);h+=L(x+c*(r+1.5),y+s*(r+1.5),x+c*(r+5),y+s*(r+5),'opacity="'+v.toFixed(2)+'"')}});
+  return h+(v>.6?T(75,146,IT?'olio in acqua':'oil in water'):'');},
+ honey(){const g=gl(),v=ph();let h=L(18,132,132,132,'opacity=".35"');
+  [[45,1],[105,-1]].forEach(([x,sg])=>{h+='<path d="M'+(x-13)+' 22 q13 13 26 0" fill="none" stroke="'+ink+'" stroke-width="1.1"/>'+L(x+sg*13,22,x+sg*30,10)});
+  const w=30+v*100,m=30+v*42;
+  h+='<line x1="45" y1="30" x2="45" y2="'+Math.min(131,w).toFixed(1)+'" stroke="'+watS+'" stroke-width="2" stroke-linecap="round"/>'+peb(45,Math.min(128,w),4.5,3.4,0,g,1);
+  h+='<line x1="105" y1="30" x2="105" y2="'+m.toFixed(1)+'" stroke="rgba(176,128,36,.9)" stroke-width="5" stroke-linecap="round"/>'+peb(105,m+3,6,5,0,g,1);
+  return h+T(45,147,IT?'acqua':'water')+T(105,147,IT?'miele':'honey');},
+ sphere(){const g=gl(),v=ph();let d='';for(let i=0;i<=72;i++){const a=i*Math.PI/36,r=38*(1+(1-v)*(.2*Math.sin(3*a+.6)+.11*Math.sin(5*a)+.08*Math.cos(2*a)));d+=(i?'L':'M')+(75+r*Math.cos(a)).toFixed(1)+' '+(70+r*Math.sin(a)).toFixed(1)}
+  let h='<path d="'+d+'Z" fill="rgba('+Math.round(243-120*v)+','+Math.round(226-70*v)+','+Math.round(190-30*v)+','+(.2+.4*Math.max(g,v)*(1-.45*v)).toFixed(2)+')" stroke="'+ink+'" stroke-width="1.1" stroke-linejoin="round"/>';
+  if(v>.05&&v<.98)[0,90,180,270].forEach(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);h+=L(75+c*60,70+s*60,75+c*50,70+s*50,'opacity="'+(1-v).toFixed(2)+'"')});
+  return h+(v>.6?T(75,146,IT?'sfera':'sphere'):'');},
+ glycerin(){const g=gl(),v=ph();let h='';
+  for(let k=0;k<6;k++){const a=(k*60+20)*Math.PI/180,R=60-28*v,x=75+R*Math.cos(a),y=70+R*Math.sin(a)*.88;
+   h+=L(75+34*Math.cos(a),70+30*Math.sin(a),75+(R-7)*Math.cos(a),70+(R-7)*Math.sin(a)*.88,'stroke-dasharray="2 3" opacity="'+(.7*v).toFixed(2)+'"');
+   h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.6" fill="'+wat+'" stroke="'+watS+'" stroke-width="1"/>';}
+  h+=peb(75,70,21-2*v,16+3*v,-12*(1-v),Math.max(g,.6*v),1)+'<text x="75" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="'+ink+'">G</text>';
+  return h+(v>.6?T(75,146,IT?'attira l’acqua':'draws water in'):'');},
+ eight(){const g=gl(),v=ph();let h='';
+  for(let k=0;k<8;k++){const tx=27+32*(k%4),ty=k<4?50:86,x=75+(tx-75)*v,y=68+(ty-68)*v,r=32-16*v;
+   h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="rgba(243,226,190,'+((k?.0:.25+.5*g)*(1-v)+.5*v).toFixed(2)+')" stroke="'+ink+'" stroke-width="1.1"'+(k&&v<.03?' opacity="0"':'')+'/>';}
+  return h+(v>.6?T(75,132,'1 → 8')+T(75,147,IT?'superficie × 2':'surface area × 2'):'');},
+ evap(){const g=gl(),v=ph();let h=L(15,106,135,106)+T(20,124,IT?'pelle':'skin','start');
+  for(let k=0;k<5;k++){const x=31+22*k;h+='<g opacity="'+v.toFixed(2)+'"><path d="M'+x+' 92 q5 -7 0 -14 q-5 -7 0 -14'+(v>.5?' q5 -7 0 -14':'')+'" fill="none" stroke="'+watS+'" stroke-width="1.1" stroke-linecap="round" transform="translate(0 '+(-10*v).toFixed(1)+')"/></g>';
+   h+='<ellipse cx="'+x+'" cy="'+(101+2*v).toFixed(1)+'" rx="'+(8.5*(1-.72*v)).toFixed(1)+'" ry="'+(5*(1-.72*v)).toFixed(1)+'" fill="rgba('+Math.round(243-150*(1-g))+','+Math.round(226-100*(1-g))+','+Math.round(190-50*(1-g))+','+(.35+.4*g).toFixed(2)+')" stroke="'+ink+'" stroke-width="1"/>';}
+  return h+(v>.6?T(75,24,IT?'calore ↑':'heat ↑'):'');},
  cube(){const P2=V.map(v=>proj(v,ang));let h='';
   if(water>0){const wl=-.5+water;const W=[];for(const x of[-.5,.5])for(const y of[-.5,wl])for(const z of[-.5,.5])W.push(proj([x,y,z],ang));
    h+='<polygon points="'+hull(W).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="'+wat+'"/>';
@@ -3964,7 +4282,7 @@ function draw(){svg.innerHTML=(D[cur.k]||D.cube)();}
 function tick(n){const dt=Math.min(.05,(n-(last||n))/1000);last=n;if(!still)ang+=dt*.35;water+=(wt-water)*(still?1:Math.min(1,dt*1.6));if(Math.abs(wt-water)<.002)water=wt;prog+=(ptarget-prog)*(still?1:Math.min(1,dt*1.6));if(Math.abs(ptarget-prog)<.002)prog=ptarget;draw();if(open||Math.abs(wt-water)>.002||Math.abs(ptarget-prog)>.002)raf=requestAnimationFrame(tick);else raf=0;}
 function start(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
 setRiddle(cur);
-btn.addEventListener('click',()=>{btn.disabled=true;wt=.999;ptarget=1;start();setTimeout(()=>{ans.classList.add('on');nextB.classList.add('on');dispatchEvent(new CustomEvent('zefRiddle',{detail:'answer'}));},still?0:1400);});
+btn.addEventListener('click',()=>{btn.disabled=true;wt=.999;ptarget=1;start();ans.classList.add('on');nextB.classList.add('on');dispatchEvent(new CustomEvent('zefRiddle',{detail:'answer'}));});
 nextB.addEventListener('click',()=>{const box=P.querySelector('.zr-row');[box,ans].forEach(e=>e.classList.add('zr-swap','out'));setTimeout(()=>{pos=(pos+1)%RID.length;save();setRiddle(RID[order[pos]]);[box,ans].forEach(e=>e.classList.remove('out'));dispatchEvent(new CustomEvent('zefRiddle',{detail:'open'}));start();const zq=P.querySelector('.zr-q');if(zq){zq.tabIndex=-1;zq.focus({preventScroll:true});}},450);});
 })();
 </script>
