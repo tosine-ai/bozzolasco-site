@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="review 2027-01-01 19:34 UTC">
+<meta name="build" content="review 2027-01-02 11:36 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
@@ -398,10 +398,14 @@ html.tn-on #hdr .tools{gap:clamp(18px,1.9vw,30px)}
 #stayPg .ab figure.inset figcaption{padding:12px 0 7%}
 #stayPg .ab figcaption span:first-child{color:#7a7468}
 #stayPg .ab-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10%;border:0;background:none;color:var(--ink);text-align:center;cursor:pointer;font:inherit}
+/* the cover carries the porthole under the stairs, round like the last O of the name */
+#stayPg .ab-cimg{display:block;width:min(46%,240px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin-bottom:clamp(14px,6%,34px);box-shadow:0 0 0 1px rgba(60,45,20,.18),0 10px 24px -14px rgba(40,30,15,.55)}
+#stayPg .ab-cimg img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.32)}
+#stayPg .ab-cover{gap:8px;padding:7% 10%}
 #stayPg .ab-mark{font:500 clamp(20px,2.4vw,30px)/1.2 "Jost",var(--futura);letter-spacing:.24em;margin-right:-.24em}
 #stayPg .ab-line{font:400 clamp(15px,1.5vw,19px)/1.45 "Jost",var(--futura);max-width:30ch;text-wrap:balance}
 #stayPg .ab-place{margin-top:6px;font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6d675b}
-#stayPg .ab-open{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,8%,56px);min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:999px;font:400 13px/1 var(--mono);letter-spacing:.02em}
+#stayPg .ab-open{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(14px,5%,34px);min-height:44px;padding:0 20px;border:1px solid currentColor;border-radius:999px;font:400 13px/1 var(--mono);letter-spacing:.02em}
 #stayPg .ab-cover:hover .ab-open{background:var(--ink);color:#f3efe4;border-color:var(--ink)}
 #stayPg .ab :focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 #stayPg .ab-bar{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:20px;font:400 13px/1 var(--mono);letter-spacing:.04em}
@@ -3492,7 +3496,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
  try{const s=JSON.parse(sessionStorage.getItem('bz_album')||'null');sessionStorage.removeItem('bz_album');if(s&&Date.now()-s.t<15000&&s.k>=0&&s.k<=N)k=s.k}catch(_){}
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(a)try{sessionStorage.setItem('bz_album',JSON.stringify({k,t:Date.now()}))}catch(_){}},true);
  const html=n=>{
-  if(n===0)return '<button type="button" class="ab-cover" data-open><span class="ab-mark">BOZZOLASCO</span><span class="ab-line">'+ta.line+'</span><span class="ab-place">Varigotti · Liguria</span><span class="ab-open">'+ta.open+'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>';
+  if(n===0)return '<button type="button" class="ab-cover" data-open><span class="ab-cimg"><img src="p/origins/fra05060_porthole.webp" width="1500" height="1500" alt="" decoding="async"></span><span class="ab-mark">BOZZOLASCO</span><span class="ab-line">'+ta.line+'</span><span class="ab-place">Varigotti · Liguria</span><span class="ab-open">'+ta.open+'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>';
   const p=PH[n-1];if(!p)return '';
   return '<figure class="'+(p.h>p.w?'full':'inset')+'"><button type="button" class="ab-ph" data-k="'+n+'" aria-label="'+t.enlarge+': '+p.cap+'"><img src="'+p.src+'" width="'+p.w+'" height="'+p.h+'" alt="'+p.alt.replace(/"/g,'&quot;')+'" decoding="async"></button><figcaption><span>'+two2(n)+'</span><span>'+p.cap+'</span></figcaption></figure>'};
  const sides=n=>wide.matches?(n===0?[-1,0]:[n-((n+1)%2),n-((n+1)%2)+1]):[-1,n];   /* left and right page for photo n (-1 = no page) */
