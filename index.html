@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bozzolasco</title>
-<meta name="build" content="2027-01-02 13:09 UTC">
+<meta name="build" content="2027-01-02 15:55 UTC">
 <meta name="robots" content="noindex, nofollow">
 <script>(function(){var RX=/^#(it|en)(?:-(crema-mani|hand-cream|zefferino|contatti|contact|origini|origins|mare|sea|soggiornare|stay))?$/,m=RX.exec(location.hash),sv=null,V=null;
 try{sv=localStorage.getItem('bz_lang')}catch(e){}
@@ -500,7 +500,7 @@ html.zefpage #zef .fch-t,html.zefpage #zef .triad span,html.zefpage #zef .fline{
     <div class="left"><button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span><span data-k="menu"></span></button><div class="tn tn-a" role="navigation" aria-label="Main"><a href="#en" data-k="nHouse" data-go="house">The House</a><span class="tn-z" id="tnZ"><a href="#en-zefferino" data-k="nZef" data-go="zef">Zefferino</a><button type="button" class="tn-more" id="tnMore" aria-expanded="false" aria-controls="tnDrop"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><span class="tn-drop" id="tnDrop"><a href="#en-origins" data-go="origins"><span class="nv-ii" aria-hidden="true">II</span><span data-xit="Le origini">The Origins</span></a></span></span><a href="#en-hand-cream" data-k="nHand" data-go="product">Hand Cream</a></div></div>
     <a class="mark" href="#en" data-go="house">Bozzolasco</a>
     <div class="tools">
-      <div class="tn tn-b" role="navigation" aria-label="Main, continued"><a href="#en-sea" data-go="sea" data-xit="Il Mare">The Sea</a><a href="#en-stay" data-go="stay" data-xit="Soggiornare">The Stay</a><a href="#en-contact" data-k="nContact" data-go="contact">Contact</a></div>
+      <div class="tn tn-b" role="navigation" aria-label="Main, continued"><a class="tn-ic" href="#en-sea" data-go="sea"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.6c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 1 .9 1.5 0"/><path d="M1.5 11.4c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 1 .9 1.5 0"/></svg><span class="tn-tip" data-xit="Il Mare">The Sea</span></a><a class="tn-ic" href="#en-stay" data-go="stay"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8.3 9 3l6.2 5.3V15.2H2.8z"/><path d="M7.4 15.2v-4.1h3.2v4.1"/></svg><span class="tn-tip" data-xit="Soggiornare">The Stay</span></a><a href="#en-contact" data-k="nContact" data-go="contact">Contact</a></div>
       <div class="lang" data-langswitch></div>
       <button class="cart" id="cartBtn" type="button" aria-label="Cart"><span class="ctext"><span data-k="cart"></span> (</span><svg class="cicon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 6.5h11l-.8 9h-9.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="count">0</span><span class="ctext">)</span></button>
     </div>
@@ -1342,7 +1342,57 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
   </footer>
 </div>
 <main>
-  <section class="board" aria-label="Hand Cream">
+  <!-- ===== Hand Cream page, Lorenzo's brief of 2 Jan 2027 (sections 01 opening, 02 ritual, 03 formula). Content order and interactions follow his preview file; type follows Tosin's scale. ===== -->
+<section id="hcHero" class="hc" aria-labelledby="hcTitle">
+  <div class="hc-gal" id="hcGal">
+    <div class="hc-shot"><img id="hcFront" src="p/hc/dsc_9181.webp" srcset="p/hc/dsc_9181_900.webp 900w, p/hc/dsc_9181.webp 1800w" sizes="(max-width:860px) 100vw, 55vw" width="1800" height="1200" alt="The illustrated jar on a sunlit stone in front of flowering rosemary." fetchpriority="high"></div>
+    <div class="hc-bar"><div class="hc-thumbs" id="hcThumbs" role="group" aria-label="Photographs"></div><span class="hc-cap" id="hcCap" aria-live="polite"></span></div>
+  </div>
+  <div class="hc-prod"><div class="hc-stack">
+    <p class="hc-k" data-xit="Varigotti, Liguria">Varigotti, Liguria</p>
+    <h1 id="hcTitle" data-xit="Crema mani">Hand Cream</h1>
+    <p class="hc-lead" data-xit="Idratazione intensa. Tocco asciutto.">Intense hydration. A dry touch.</p>
+    <p class="hc-p" data-xit="A fine giornata, Zefferino si passava sulle mani un po’ d’olio d’oliva. Da quel gesto è nata la nostra prima crema.">At the end of the day, Zefferino would rub a little olive oil into his hands. That simple gesture inspired our first hand cream.</p>
+    <div class="hc-size"><span data-xit="Vasetto in vetro">Glass jar</span><span>50 ml</span></div>
+    <a class="hc-primary" id="hcOrder" href="#en-contact" data-go="contact" data-xit="Contattaci">Contact us</a>
+    <p class="hc-status" data-xit="Anteprima · Ordini non ancora aperti">Preview · Orders are not open yet</p>
+    <div class="hc-links"><button type="button" class="hc-line" data-hc-to="hcRit" data-xit="Guarda il gesto">Watch the ritual</button><button type="button" class="hc-line" data-hc-to="hcForm" data-xit="Scopri la formula">Explore the formula</button></div>
+  </div></div>
+  <div class="hc-sticky" id="hcSticky" hidden><img src="p/hc/dsc_9165_t.webp" width="40" height="40" alt=""><span class="hc-sn"><b data-xit="Crema mani">Hand Cream</b><small>50 ml</small></span><a class="hc-primary" href="#en-contact" data-go="contact" data-xit="Contattaci">Contact us</a></div>
+</section>
+
+<section id="hcRit" class="hc hc-pad" aria-labelledby="hcRitT">
+  <div class="hc-text">
+    <p class="hc-k" data-xit="Il rituale">The ritual</p>
+    <h2 id="hcRitT" data-xit="Fino alla punta delle dita.">All the way to your fingertips.</h2>
+    <p class="hc-p" data-xit="Per più di trent’anni, le mani di Zefferino hanno scelto, tagliato e posato pietre. A fine giornata, per prendersene cura, gli bastava qualche goccia d’olio d’oliva. Abbiamo voluto conservare quel gesto, dandogli una nuova consistenza. Nasce così la prima crema mani Bozzolasco.">For more than thirty years, Zefferino’s hands chose, cut and laid stones. At the end of the day, a few drops of olive oil were all he needed to care for them. We wanted to keep that gesture and give it a new texture. That is how the first Bozzolasco hand cream came to be.</p>
+    <p class="hc-p hc-use" data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount of cream to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p>
+    <button type="button" class="hc-line" id="hcWatch" data-xit="Guarda il gesto · 15 s">Watch the ritual · 15 s</button>
+  </div>
+  <div class="hc-film"><video id="hcFilm" playsinline controls muted preload="none" poster="p/hc/ritual_poster.webp" width="1280" height="720" aria-label="How to apply the hand cream"><source src="p/hc/ritual.mp4" type="video/mp4"></video>
+    <button type="button" id="hcPlay" class="hc-circle" aria-label="Play"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M11 7l14 9-14 9z" fill="currentColor"/></svg></button></div>
+</section>
+
+<section id="hcForm" class="hc" aria-labelledby="hcFormT">
+  <div class="hc-fin">
+    <div class="hc-about">
+      <p class="hc-k" data-xit="La formula">The formula</p>
+      <h2 id="hcFormT" data-xit="Tutto comincia dall’olio d’oliva.">It starts with olive oil.</h2>
+      <p class="hc-p" data-xit="Nella crema lo abbiamo abbinato a glicerina, urea e acido ialuronico. Scopri il ruolo di ciascun ingrediente.">We paired it with glycerin, urea and hyaluronic acid. Find out what each brings to the formula.</p>
+    </div>
+    <div class="hc-ing">
+      <div class="hc-ingb" id="hcIngB" role="group" aria-label="Ingredients"></div>
+      <div class="hc-ingc" aria-live="polite"><p class="hc-k" id="hcIngN"></p><p class="hc-p" id="hcIngD"></p></div>
+      <button type="button" class="hc-line" id="hcInci" data-xit="Leggi l’INCI completo">Read the full INCI</button>
+    </div>
+  </div>
+  <div class="hc-rid">
+    <button type="button" id="hcRid" aria-expanded="false" aria-controls="hcAns"><span class="hc-k" data-xit="Ispirato alla curiosità di Zefferino">Inspired by Zefferino’s curiosity</span><span class="hc-q" data-xit="Come fanno acqua e olio a stare nello stesso vasetto?">How can oil and water share the same jar?</span><b class="hc-plus" aria-hidden="true"></b></button>
+    <div id="hcAns" hidden><div class="hc-drops" aria-hidden="true"><svg viewBox="0 0 130 90" width="130" height="90"><g fill="#bd8835"><circle cx="31" cy="33" r="17"/><circle cx="79" cy="55" r="22"/><circle cx="107" cy="20" r="11"/><circle cx="30" cy="70" r="8"/><circle cx="65" cy="15" r="6"/></g><g fill="none" stroke="#82602b" stroke-dasharray="2 4" stroke-width="2"><circle cx="31" cy="33" r="20"/><circle cx="79" cy="55" r="25"/><circle cx="107" cy="20" r="14"/><circle cx="30" cy="70" r="11"/><circle cx="65" cy="15" r="9"/></g></svg></div>
+      <p class="hc-p" data-xit="In un’emulsione, uno dei due liquidi si disperde nell’altro in gocce minuscole. Gli emulsionanti si dispongono al confine tra acqua e olio e aiutano a tenere separate le gocce.">In an emulsion, one liquid is dispersed in the other as tiny droplets. Emulsifiers sit at the boundary between oil and water and help keep the droplets apart.</p></div>
+  </div>
+</section>
+<section class="board" aria-label="Hand Cream">
     <div class="single">
       <img src="p/img/jar_bowl_sea.jpg" alt="Bozzolasco Hand Cream" loading="eager">
       <div class="over wrap">
@@ -1459,6 +1509,114 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
  #g4 .scene{padding-bottom:96px}
 }
 </style>
+<section class="ritv" id="ritv" aria-label="The ritual, video">
+    <video id="rvid" src="p/vid/hands.mp4" poster="p/vid/hands_poster.jpg" muted loop playsinline preload="metadata" aria-label="Hands applying the hand cream"></video>
+    <div class="rv-bar">
+      <button type="button" id="rvPlay" class="rv-i" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-play" d="M6 4l10 6-10 6z"/><g class="ic-pause"><rect x="5" y="4" width="3" height="12"/><rect x="12" y="4" width="3" height="12"/></g></svg></button>
+      <div class="rv-track" id="rvTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rv-fill" id="rvFill"></span></div>
+      <span class="rv-time" id="rvTime">00:00 / 00:00</span>
+      <button type="button" id="rvSound" hidden class="rv-i" aria-label="Sound on"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h3l4-3v10l-4-3H3z" stroke-linejoin="round"/><g class="ic-on"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15 5.5a6 6 0 0 1 0 9"/></g><g class="ic-off"><path d="M13.5 8l4 4M17.5 8l-4 4"/></g></svg></button>
+      <button type="button" id="rvFull" class="rv-i" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="pinfo">
+    <details id="howto"><summary><span data-xit="Modo d’uso">How to use</span></summary>
+      <div class="pi-b"><p data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p></div></details>
+    <details id="formula"><summary><span data-k="fTitle"></span></summary>
+      <div class="pi-b"><p data-k="fIntro"></p><div class="labels" id="labels"></div></div></details>
+    <details id="inbox" open><summary><span data-xit="Cosa contiene l’astuccio">Inside the box</span></summary>
+      <div class="pi-b"><p data-xit="Un vasetto illustrato in vetro con 50 ml di crema mani e un tappo rivestito in bambù.">An illustrated glass jar containing 50 ml of hand cream, with a lid finished in bamboo.</p></div></details>
+    <details id="inci"><summary><span data-k="iTitle"></span></summary>
+      <div class="pi-b"><div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div></div></details>
+    <details id="shipping"><summary><span data-k="sTitle"></span></summary>
+      <div class="pi-b"><p data-k="sText"></p></div></details>
+    <script>
+    /* a language switch keeps the same rows open */
+    (()=>{const K='bz_open',P=document.getElementById('pinfo');
+     document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(!a)return;try{sessionStorage.setItem(K,JSON.stringify({o:[...P.querySelectorAll('details[open]')].map(d=>d.id),t:Date.now()}))}catch(_){}},true);
+     try{const p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(p&&Date.now()-p.t<15000)p.o.forEach(i=>{const d=document.getElementById(i);if(d&&P.contains(d))d.open=true})}catch(_){}
+    })();
+    </script>
+  </section>
+<style>
+/* ===== Gesture 05 · A house in your pocket (Hand Cream, into The Stay) ===== */
+#g5 *{box-sizing:border-box}
+#g5{color:#222824;background:#f4f3ef;font-family:"Segoe UI",sans-serif;font-size:16px;--bronze:#794f29;--line:#c3bdb3;--f:clamp(2rem,4.4vw,5rem)}
+#g5{margin:0}
+#g5 button{color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;font:inherit;touch-action:manipulation}
+#g5 button:focus-visible{outline:2px solid #896033;outline-offset:6px}
+#g5 [hidden]{display:none!important}
+#g5{width:100%;margin:auto;min-height:min(calc(100svh - var(--hh,77px)),920px);display:grid;grid-template-columns:56fr 44fr;align-items:stretch}
+#g5 .scene{position:relative;display:grid;isolation:isolate;overflow:hidden;background:#d6cec1;min-width:0;min-height:370px}
+#g5 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:1}
+#g5 #g5-real{opacity:0}
+#g5 #g5-enter{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:manipulation;cursor:zoom-in}
+#g5 #g5-enter:focus-visible{outline:2px solid #fff;background:#ffffff08;outline-offset:-7px}
+#g5 #g5-enter .target{--dot:46px;position:absolute;left:var(--x);top:var(--y);width:var(--dot);height:var(--dot);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #fff9e2;box-shadow:0 0 0 4px #fcfbf41c,0 1px 5px #12120d5e;transition:opacity .2s,transform .52s}
+#g5 #g5-enter .target:after{content:"";position:absolute;inset:-6px;border:1px solid #fff9e260;border-radius:50%}
+@media (hover:hover){#g5 #g5-enter:hover .target,#g5:has(#g5-go:hover) #g5-enter .target{transform:translate(-50%,-50%) scale(1.14)}}
+#g5 .panel{display:flex;align-items:center;padding:clamp(26px,5vw,110px);position:relative;min-width:0;overflow-wrap:break-word}
+#g5 .copy{max-width:38rem}
+#g5 .chapter,#g5 .status{font:400 clamp(.73rem,.98vw,.89rem)/1.5 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em;color:var(--bronze);margin:0}
+#g5 h2{font:400 var(--f)/1.045 Georgia,serif;letter-spacing:-.052em;text-wrap:balance;margin:clamp(19px,3.8vh,44px) 0}
+#g5 h2 em{font-weight:400}
+#g5 .detail{max-width:34ch;font-size:clamp(1.03rem,1.35vw,1.27rem);color:#4d534f;line-height:1.55;text-wrap:pretty;margin:0}
+#g5 .actions{display:flex;align-items:center;gap:12px clamp(16px,2.1vw,38px);flex-wrap:wrap;margin-top:clamp(26px,5vh,52px)}
+#g5 .actions button{display:inline-flex;align-items:center;gap:15px;position:relative;line-height:1.35;font-size:1.05rem}
+#g5 #g5-go{font-weight:500;min-width:0}
+#g5 #g5-go:after{content:'';position:absolute;inset:auto 0 2px 0;height:1px;background:currentColor}
+#g5 #g5-go svg{display:block;transition:transform .28s}
+#g5 #g5-go:hover svg{transform:translateX(4px)}
+#g5 #g5-again{color:#575a51;font-size:.96rem;text-underline-offset:.36em}
+#g5 #g5-again:hover{text-decoration:underline}
+#g5 .status{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:.68rem}
+#g5 .status:before{content:'';width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--bronze)}
+#g5 .copy{opacity:1;transition:opacity .45s,transform .52s cubic-bezier(.15,.72,.26,1);transform:none}
+#g5 .pending .copy{transition:opacity .24s,transform .33s;opacity:0;transform:translateY(-7px)}
+@media(max-width:740px) and (orientation:portrait),(max-width:560px){#g5{display:flex;flex-direction:column;justify-content:center}
+#g5 .scene{height:clamp(254px,53svh,117vw);min-height:0;flex-shrink:0}
+#g5 .panel{padding:clamp(20px,4.6vh,36px) 7vw clamp(18px,4vh,40px);flex:1}
+#g5 .chapter,#g5 .status{font-size:.73rem}
+#g5 .copy{width:100%}
+#g5 h2{font-size:clamp(2.07rem,8.35vw,3.1rem);margin:.42em 0;line-height:1.06}
+#g5 h2 br{display:none}
+#g5 .detail{font-size:1rem;line-height:1.45;max-width:40ch}
+#g5 .actions{margin-top:18px;gap:6px 21px}
+#g5 .actions button{font-size:.98rem;gap:9px}
+#g5 #g5-again{font-size:.9rem}
+#g5 .status{margin-top:15px;padding-top:12px}}
+@media(min-width:561px) and (max-height:520px) and (orientation:landscape){#g5{grid-template-columns:50fr 50fr}
+#g5 .scene{min-height:300px}
+#g5 .chapter,#g5 .status{font-size:.7rem}
+#g5 .panel{padding:20px 4vw}
+#g5 h2{font-size:clamp(1.7rem,4vw,2.55rem);margin:12px 0}
+#g5 .detail{font-size:.96rem;line-height:1.4}
+#g5 .actions{margin-top:12px;gap:5px 16px}
+#g5 .actions button{font-size:.96rem}
+#g5 #g5-again{font-size:.85rem}
+#g5 .status{margin-top:11px;padding-top:9px}}
+@media(prefers-reduced-motion:reduce){#g5 *{transition:none!important}}
+/* site type and colours */
+#g5{--bronze:var(--soft);--line:var(--line);font-family:var(--mono);color:var(--ink);background:var(--paper);border-top:1px solid #d9d7d0}
+#g5 em{font-style:normal}
+#g5 h2{font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;font-size:clamp(30px,3.8vw,58px);line-height:1.08}
+#g5 .chapter,#g5 .status{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--soft)}
+#g5 .status{border-top:1px solid #d9d7d0}
+#g5 .status:before{background:var(--soft)}
+#g5 .detail{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:36ch}
+#g5 .actions button{font-family:var(--mono);font-size:15px}
+#g5 #g5-go{font-weight:400}
+#g5 #g5-again{font-size:14px;color:var(--soft)}
+#g5 button:focus-visible{outline:2px solid #1c1c1a;outline-offset:6px}
+#g5 #g5-enter:focus-visible{outline:2px solid #fff;outline-offset:-7px}
+@media(max-width:740px) and (orientation:portrait),(max-width:560px){
+ #g5{min-height:0}
+ #g5 h2{font-size:clamp(26px,7.4vw,40px)}
+ #g5 .detail{font-size:16px;line-height:24px}
+ #g5 .panel{padding-bottom:96px}
+}
+</style>
 <section class="gx" id="g4" aria-label="The lid that turns time">
 <figure><div id="coast"><canvas id="view"></canvas></div><div class="location">Varigotti · Liguria</div><div class="clock"><strong>06:00</strong><span class="time"></span></div></figure>
 <section class="scene">
@@ -1485,7 +1643,7 @@ html #zef #riddle .q:focus-visible{outline:1.5px solid var(--ink)!important;outl
 (()=>{
 const S=document.getElementById('g4');if(!S)return;
 const $=s=>S.querySelector(s),root=S,en=window.BZL!=='it',P=Math.PI;
-const label=en?['Hand cream  /  50 ml','Turn the day.','Turn the bamboo lid to take Varigotti from dawn to dusk.','At day’s end.','When the work was done, Zefferino rubbed a little olive oil into his hands.','Turn the lid','Pause','Continue','Back to dawn','Time of day',['Dawn','Morning','Midday','Afternoon','Sunset','Twilight']]:['Crema mani  /  50 ml','Gira il giorno.','Ruota il tappo di bambù. A Varigotti passa una giornata.','A fine giornata.','Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.','Gira il tappo','Pausa','Continua','Torna all’alba','Ora del giorno',['Alba','Mattino','Mezzogiorno','Pomeriggio','Tramonto','Crepuscolo']];
+const label=en?['Hand cream  /  50 ml','Turn the day.','Turn the lid and watch a day pass in Varigotti.','At day’s end.','When the work was done, Zefferino rubbed a little olive oil into his hands.','Turn the lid','Pause','Continue','Back to dawn','Time of day',['Dawn','Morning','Midday','Afternoon','Sunset','Twilight']]:['Crema mani  /  50 ml','Gira il giorno.','Ruota il tappo. A Varigotti passa una giornata.','A fine giornata.','Posati gli attrezzi, Zefferino si passava sulle mani un po’ d’olio d’oliva.','Gira il tappo','Pausa','Continua','Torna all’alba','Ora del giorno',['Alba','Mattino','Mezzogiorno','Pomeriggio','Tramonto','Crepuscolo']];
 const dial=$('.dial'),btn=$('.run'),slider=$('input'),lid=$('.lid'),clock=$('.clock strong'),view=$('#view'),g=view.getContext('2d',{alpha:false});
 const DAY=.93,clamp=x=>Math.min(1,Math.max(0,x)),smo=x=>(x=clamp(x),x*x*(3-2*x));
 const cap=new Image(),vista=new Image(),W=1200,H=800;
@@ -1635,8 +1793,8 @@ let live=true;const nowP=()=>{let m;try{const f=localStorage.getItem('bz_now');i
  return m<180?1:m<360?0:clamp((m-360)/870)};
 const own=()=>{live=false;S.classList.remove('g4-live')};
 slider.addEventListener('input',own);btn.addEventListener('click',own,true);dial.addEventListener('pointerdown',own,true);
-$('.location').insertAdjacentHTML('beforeend','<span class="g4-now">'+(en?'now':'adesso')+'</span>');S.classList.add('g4-live');
-update(nowP());setInterval(()=>{if(live&&!active&&!origin)update(nowP())},30000);btn.disabled=true;
+$('.location').insertAdjacentHTML('beforeend','<span class="g4-now">'+(en?'now':'adesso')+'</span>');
+update(.822);btn.disabled=true;
 /* the photographs load only as the scene approaches the screen */
 let asked=false;
 const load=()=>{if(asked)return;asked=true;cap.src='p/gest/lid.webp';vista.src='p/gest/coast.webp';
@@ -1645,115 +1803,7 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 })();
 
 </script>
-  <section class="ritv" id="ritv" aria-label="The ritual, video">
-    <video id="rvid" src="p/vid/hands.mp4" poster="p/vid/hands_poster.jpg" muted loop playsinline preload="metadata" aria-label="Hands applying the hand cream"></video>
-    <div class="rv-bar">
-      <button type="button" id="rvPlay" class="rv-i" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-play" d="M6 4l10 6-10 6z"/><g class="ic-pause"><rect x="5" y="4" width="3" height="12"/><rect x="12" y="4" width="3" height="12"/></g></svg></button>
-      <div class="rv-track" id="rvTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rv-fill" id="rvFill"></span></div>
-      <span class="rv-time" id="rvTime">00:00 / 00:00</span>
-      <button type="button" id="rvSound" hidden class="rv-i" aria-label="Sound on"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h3l4-3v10l-4-3H3z" stroke-linejoin="round"/><g class="ic-on"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15 5.5a6 6 0 0 1 0 9"/></g><g class="ic-off"><path d="M13.5 8l4 4M17.5 8l-4 4"/></g></svg></button>
-      <button type="button" id="rvFull" class="rv-i" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="pinfo">
-    <details id="howto"><summary><span data-xit="Modo d’uso">How to use</span></summary>
-      <div class="pi-b"><p data-xit="Applica una piccola quantità di crema sulle mani pulite e asciutte. Massaggia delicatamente dal dorso verso i polpastrelli e le unghie fino a completo assorbimento.">Apply a small amount to clean, dry hands. Gently massage from the backs of your hands to your fingertips and nails until fully absorbed.</p></div></details>
-    <details id="formula"><summary><span data-k="fTitle"></span></summary>
-      <div class="pi-b"><p data-k="fIntro"></p><div class="labels" id="labels"></div></div></details>
-    <details id="inbox"><summary><span data-xit="Cosa contiene l’astuccio">What’s in the box</span></summary>
-      <div class="pi-b"><p data-xit="L’astuccio illustrato contiene un vasetto in vetro da 50 ml di Crema mani con tappo rivestito in bambù.">One 50 ml glass jar of Hand Cream with a bamboo-covered lid, presented in an illustrated box.</p></div></details>
-    <details id="inci"><summary><span data-k="iTitle"></span></summary>
-      <div class="pi-b"><div class="inci"><small>INCI</small>AQUA, GLYCERIN, UREA, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, DICAPRYLYL ETHER, BUTYLENE GLYCOL, OLEA EUROPAEA FRUIT OIL, PROPYLENE GLYCOL, CETEARYL GLUCOSIDE, PHENOXYETHANOL, STEARYL ALCOHOL, TOCOPHERYL ACETATE, COCO-CAPRYLATE, CITRIC ACID, ALOE BARBADENSIS LEAF JUICE, PARFUM, HYDROXYETHYLCELLULOSE, CENTELLA ASIATICA EXTRACT, SODIUM HYDROXIDE, ALLANTOIN, SODIUM HYALURONATE, BENZYL SALICYLATE, ETHYLHEXYLGLYCERIN, HEXAMETHYLINDANOPYRAN, AMYL CINNAMAL, NELUMBIUM SPECIOSUM FLOWER EXTRACT, LINALYL ACETATE, GERANIOL, LINALOOL, CITRUS AURANTIUM PEEL OIL, COUMARIN, CITRONELLOL, TERPINEOL, SODIUM BENZOATE, POTASSIUM SORBATE.</div></div></details>
-    <details id="shipping"><summary><span data-k="sTitle"></span></summary>
-      <div class="pi-b"><p data-k="sText"></p></div></details>
-    <script>
-    /* a language switch keeps the same rows open */
-    (()=>{const K='bz_open',P=document.getElementById('pinfo');
-     document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-langswitch] a[data-l]');if(!a)return;try{sessionStorage.setItem(K,JSON.stringify({o:[...P.querySelectorAll('details[open]')].map(d=>d.id),t:Date.now()}))}catch(_){}},true);
-     try{const p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(p&&Date.now()-p.t<15000)p.o.forEach(i=>{const d=document.getElementById(i);if(d&&P.contains(d))d.open=true})}catch(_){}
-    })();
-    </script>
-  </section>
-<style>
-/* ===== Gesture 05 · A house in your pocket (Hand Cream, into The Stay) ===== */
-#g5 *{box-sizing:border-box}
-#g5{color:#222824;background:#f4f3ef;font-family:"Segoe UI",sans-serif;font-size:16px;--bronze:#794f29;--line:#c3bdb3;--f:clamp(2rem,4.4vw,5rem)}
-#g5{margin:0}
-#g5 button{color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;font:inherit;touch-action:manipulation}
-#g5 button:focus-visible{outline:2px solid #896033;outline-offset:6px}
-#g5 [hidden]{display:none!important}
-#g5{width:100%;margin:auto;min-height:min(calc(100svh - var(--hh,77px)),920px);display:grid;grid-template-columns:56fr 44fr;align-items:stretch}
-#g5 .scene{position:relative;display:grid;isolation:isolate;overflow:hidden;background:#d6cec1;min-width:0;min-height:370px}
-#g5 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:1}
-#g5 #g5-real{opacity:0}
-#g5 #g5-enter{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:manipulation;cursor:zoom-in}
-#g5 #g5-enter:focus-visible{outline:2px solid #fff;background:#ffffff08;outline-offset:-7px}
-#g5 #g5-enter .target{--dot:46px;position:absolute;left:var(--x);top:var(--y);width:var(--dot);height:var(--dot);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #fff9e2;box-shadow:0 0 0 4px #fcfbf41c,0 1px 5px #12120d5e;transition:opacity .2s,transform .52s}
-#g5 #g5-enter .target:after{content:"";position:absolute;inset:-6px;border:1px solid #fff9e260;border-radius:50%}
-@media (hover:hover){#g5 #g5-enter:hover .target,#g5:has(#g5-go:hover) #g5-enter .target{transform:translate(-50%,-50%) scale(1.14)}}
-#g5 .panel{display:flex;align-items:center;padding:clamp(26px,5vw,110px);position:relative;min-width:0;overflow-wrap:break-word}
-#g5 .copy{max-width:38rem}
-#g5 .chapter,#g5 .status{font:400 clamp(.73rem,.98vw,.89rem)/1.5 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em;color:var(--bronze);margin:0}
-#g5 h2{font:400 var(--f)/1.045 Georgia,serif;letter-spacing:-.052em;text-wrap:balance;margin:clamp(19px,3.8vh,44px) 0}
-#g5 h2 em{font-weight:400}
-#g5 .detail{max-width:34ch;font-size:clamp(1.03rem,1.35vw,1.27rem);color:#4d534f;line-height:1.55;text-wrap:pretty;margin:0}
-#g5 .actions{display:flex;align-items:center;gap:12px clamp(16px,2.1vw,38px);flex-wrap:wrap;margin-top:clamp(26px,5vh,52px)}
-#g5 .actions button{display:inline-flex;align-items:center;gap:15px;position:relative;line-height:1.35;font-size:1.05rem}
-#g5 #g5-go{font-weight:500;min-width:0}
-#g5 #g5-go:after{content:'';position:absolute;inset:auto 0 2px 0;height:1px;background:currentColor}
-#g5 #g5-go svg{display:block;transition:transform .28s}
-#g5 #g5-go:hover svg{transform:translateX(4px)}
-#g5 #g5-again{color:#575a51;font-size:.96rem;text-underline-offset:.36em}
-#g5 #g5-again:hover{text-decoration:underline}
-#g5 .status{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:.68rem}
-#g5 .status:before{content:'';width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--bronze)}
-#g5 .copy{opacity:1;transition:opacity .45s,transform .52s cubic-bezier(.15,.72,.26,1);transform:none}
-#g5 .pending .copy{transition:opacity .24s,transform .33s;opacity:0;transform:translateY(-7px)}
-@media(max-width:740px) and (orientation:portrait),(max-width:560px){#g5{display:flex;flex-direction:column;justify-content:center}
-#g5 .scene{height:clamp(254px,53svh,117vw);min-height:0;flex-shrink:0}
-#g5 .panel{padding:clamp(20px,4.6vh,36px) 7vw clamp(18px,4vh,40px);flex:1}
-#g5 .chapter,#g5 .status{font-size:.73rem}
-#g5 .copy{width:100%}
-#g5 h2{font-size:clamp(2.07rem,8.35vw,3.1rem);margin:.42em 0;line-height:1.06}
-#g5 h2 br{display:none}
-#g5 .detail{font-size:1rem;line-height:1.45;max-width:40ch}
-#g5 .actions{margin-top:18px;gap:6px 21px}
-#g5 .actions button{font-size:.98rem;gap:9px}
-#g5 #g5-again{font-size:.9rem}
-#g5 .status{margin-top:15px;padding-top:12px}}
-@media(min-width:561px) and (max-height:520px) and (orientation:landscape){#g5{grid-template-columns:50fr 50fr}
-#g5 .scene{min-height:300px}
-#g5 .chapter,#g5 .status{font-size:.7rem}
-#g5 .panel{padding:20px 4vw}
-#g5 h2{font-size:clamp(1.7rem,4vw,2.55rem);margin:12px 0}
-#g5 .detail{font-size:.96rem;line-height:1.4}
-#g5 .actions{margin-top:12px;gap:5px 16px}
-#g5 .actions button{font-size:.96rem}
-#g5 #g5-again{font-size:.85rem}
-#g5 .status{margin-top:11px;padding-top:9px}}
-@media(prefers-reduced-motion:reduce){#g5 *{transition:none!important}}
-/* site type and colours */
-#g5{--bronze:var(--soft);--line:var(--line);font-family:var(--mono);color:var(--ink);background:var(--paper);border-top:1px solid #d9d7d0}
-#g5 em{font-style:normal}
-#g5 h2{font-family:"Jost",var(--futura);font-weight:400;letter-spacing:.005em;font-size:clamp(30px,3.8vw,58px);line-height:1.08}
-#g5 .chapter,#g5 .status{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--soft)}
-#g5 .status{border-top:1px solid #d9d7d0}
-#g5 .status:before{background:var(--soft)}
-#g5 .detail{font:400 17px/28px "Jost",var(--futura);color:var(--soft);max-width:36ch}
-#g5 .actions button{font-family:var(--mono);font-size:15px}
-#g5 #g5-go{font-weight:400}
-#g5 #g5-again{font-size:14px;color:var(--soft)}
-#g5 button:focus-visible{outline:2px solid #1c1c1a;outline-offset:6px}
-#g5 #g5-enter:focus-visible{outline:2px solid #fff;outline-offset:-7px}
-@media(max-width:740px) and (orientation:portrait),(max-width:560px){
- #g5{min-height:0}
- #g5 h2{font-size:clamp(26px,7.4vw,40px)}
- #g5 .detail{font-size:16px;line-height:24px}
- #g5 .panel{padding-bottom:96px}
-}
-</style>
-<section class="gx" id="g5" aria-label="A house in your pocket">
+  <section class="gx" id="g5" aria-label="A house in your pocket">
 <div class="scene">
 <canvas id="g5-jar" aria-hidden="true"></canvas>
 <canvas id="g5-real" aria-hidden="true"></canvas>
@@ -1781,11 +1831,11 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 const S=document.getElementById("g5");if(!S)return;
 const en=window.BZL!=="it";
 const frames=en?[
- ['The hand cream','A house <br>in your pocket.','Look just beyond the sailing ship. Can you see the two blue portholes under the stairs?','Step into the drawing','The illustrated house on the Bozzolasco hand cream jar.'],
+ ['The hand cream','A house <br>in your pocket.','Look past the sailing ship. Can you see the two blue portholes under the stairs? You’ll find the same ones in the stone wall in Varigotti.','See the real portholes','The illustrated house on the Bozzolasco hand cream jar.'],
  ['Varigotti · Liguria','This house is real. <br>Come inside.','The same two portholes, set into the stones of Zefferino’s house.','Explore stays','Two round windows below the stairs at Zefferino’s house.'],
  ['The stay','Wake up <br>in Varigotti.','Two apartments will welcome guests in the family home in La Selva, a hamlet of Varigotti. Links to Airbnb and Booking.com will appear here.','Back to the jar','Two white chairs on the terrace overlooking the sea.']
 ]:[
- ['La crema mani','La casa <br>in tasca.','Guarda oltre il veliero. Li vedi i due oblò azzurri sotto la scala?','Entra nel disegno','La casa illustrata sul vasetto della crema mani Bozzolasco.'],
+ ['La crema mani','La casa <br>in tasca.','Guarda oltre il veliero. Li vedi i due oblò azzurri sotto la scala? Sono gli stessi che trovi a Varigotti, sulla parete di pietra.','Guarda gli oblò della casa','La casa illustrata sul vasetto della crema mani Bozzolasco.'],
  ['Varigotti · Liguria','Questa casa esiste. <br>E puoi entrarci.','Ecco i due oblò, incastonati fra le pietre della casa di Zefferino.','Scopri i soggiorni','I due oblò nella parete a mosaico sotto la scala di Zefferino.'],
  ['Soggiornare','Svegliarsi <br>a Varigotti.','Potrai soggiornare in uno dei due appartamenti della casa di famiglia a La Selva, una frazione di Varigotti. Qui troverai i link ad Airbnb e Booking.com.','Torna al vasetto','Due sedie bianche sulla terrazza affacciata sul mare.']
 ];
@@ -1906,6 +1956,140 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es
 })();
 
 
+</script>
+<!-- ===== Hand Cream page, 2 Jan brief: 07 reuse and 08 family archive ===== -->
+<section id="hcReuse" class="hc" aria-labelledby="hcReuseT">
+  <img class="hc-rimg" loading="lazy" src="p/hc/dsc_9165.webp" srcset="p/hc/dsc_9165_900.webp 900w, p/hc/dsc_9165.webp 1800w" sizes="(max-width:860px) 100vw, 50vw" width="1800" height="1200" alt="The illustrated jar on the stone windowsill in Varigotti.">
+  <div class="hc-rtext">
+    <p class="hc-k" data-xit="Il riuso">Reuse</p>
+    <h2 id="hcReuseT" data-xit="La crema finisce. La casa resta.">When the cream is gone, the house stays.</h2>
+    <p class="hc-p" data-xit="Per noi di Bozzolasco, la sostenibilità comincia dal progetto. Quando creiamo un prodotto, pensiamo anche a come potrai riutilizzare la sua confezione.">At Bozzolasco, sustainability starts with design. Whenever we create a product, we also think about how you might reuse its packaging.</p>
+    <p class="hc-p" data-xit="Una volta vuoto, lava e asciuga bene il vasetto di vetro. Tienilo sul comodino per custodire gli anelli che sfili la sera. E la casa di Zefferino, disegnata sul vetro, resta con te.">Once the glass jar is empty, wash it and dry it thoroughly. Keep it by your bed for the rings you slip off at night. Zefferino’s house, drawn on the glass, stays with you.</p>
+  </div>
+</section>
+<section id="hcRoots" class="hc hc-pad" aria-labelledby="hcRootsT">
+  <a class="hc-port" href="#en-zefferino" data-go="zef" tabindex="-1" aria-hidden="true"><img loading="lazy" src="p/hc/img693.webp" width="2400" height="1576" alt=""></a>
+  <div class="hc-text">
+    <p class="hc-k" data-xit="Archivio di famiglia">Family archive</p>
+    <h2 id="hcRootsT" data-xit="Le mani di Zefferino.">Zefferino’s hands.</h2>
+    <p class="hc-p" data-xit="Per oltre trent’anni hanno scelto, tagliato e posato le pietre della casa. A quelle mani abbiamo dedicato la nostra prima crema.">For over thirty years they chose, cut and laid the stones of the house. We dedicated our first cream to those hands.</p>
+    <a class="hc-line" href="#en-zefferino" data-go="zef" data-xit="Leggi la sua storia">Read his story</a>
+  </div>
+</section>
+<style>
+/* ===== Hand Cream page (2 Jan brief). Type: main heading Jost, section headings Jost 17, everything else IBM Plex Mono 13 ===== */
+main > .board,main > .lede,main > #ritv,#dock{display:none!important}
+html:not(.zefpage) main > #zef{display:none!important}
+.hc{--hcj:"Jost","Century Gothic","Segoe UI",sans-serif;--hcm:"IBM Plex Mono",ui-monospace,Menlo,monospace;--hcside:clamp(20px,6vw,120px);color:var(--ink);background:var(--paper);font:400 13px/1.7 var(--hcm)}
+.hc h1{margin:0;font:400 clamp(40px,4.6vw,59px)/1.05 var(--hcj);letter-spacing:-.01em}
+.hc h2{margin:0;font:400 17px/1.4 var(--hcj)}
+.hc p{margin:0}
+.hc .hc-k{font:400 13px/1.4 var(--hcm);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.hc .hc-p{font:400 13px/1.75 var(--hcm);max-width:46ch}
+.hc .hc-lead{font:400 17px/1.45 var(--hcj)}
+.hc .hc-line{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:400 13px/1.2 var(--hcm);letter-spacing:.03em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+.hc .hc-line:hover{opacity:.7}
+.hc :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.hc .hc-primary{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font:400 13px/1 var(--hcm);letter-spacing:.04em;text-decoration:none}
+.hc .hc-primary:hover{opacity:.88}
+.hc-pad{padding:clamp(56px,7vw,120px) var(--hcside)}
+/* 01 opening */
+#hcHero{display:grid;grid-template-columns:55fr 45fr;min-height:calc(100svh - var(--hh,76px));position:relative}
+#hcHero .hc-gal{position:relative;min-height:420px;background:#d9d7d0;overflow:hidden}
+#hcHero .hc-shot,#hcHero .hc-shot img{position:absolute;inset:0;width:100%;height:100%}
+#hcHero .hc-shot img{object-fit:cover;object-position:54% 55%;max-width:none}
+#hcHero .hc-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,2.4vw,34px);background:linear-gradient(transparent,rgba(0,0,0,.42));color:#fff}
+#hcHero .hc-thumbs{display:flex;gap:10px}
+#hcHero .hc-thumbs button{width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.55);background:none;cursor:pointer;opacity:.78}
+#hcHero .hc-thumbs button[aria-pressed=true]{opacity:1;border-color:#fff;outline:1px solid #fff;outline-offset:2px}
+#hcHero .hc-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+#hcHero .hc-cap{font:400 13px/1.3 var(--hcm);letter-spacing:.03em;text-align:right}
+#hcHero .hc-prod{display:flex;align-items:center;padding:clamp(36px,5vw,84px) clamp(24px,5vw,84px)}
+#hcHero .hc-stack{display:grid;gap:14px;width:100%;max-width:440px}
+#hcHero .hc-size{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:16px;border-top:1px solid var(--line);font:400 13px/1.4 var(--hcm)}
+#hcHero .hc-status{font:400 13px/1.4 var(--hcm);color:var(--soft);text-align:center}
+#hcHero .hc-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+.hc-sticky{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.14);white-space:nowrap}
+.hc-sticky img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.hc-sticky .hc-sn{display:grid;font:400 13px/1.3 var(--hcm)}.hc-sticky b{font-weight:500}.hc-sticky small{font-size:13px;color:var(--soft)}
+.hc-sticky .hc-primary{min-height:40px;padding:0 20px}
+body:has(dialog[open]) .hc-sticky,body:has(#nav.open) .hc-sticky,body:has(#drawer.open) .hc-sticky{display:none}
+/* 02 ritual */
+#hcRit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:center}
+.hc .hc-text{display:grid;gap:14px;justify-items:start}
+#hcRit .hc-use{color:var(--soft)}
+#hcRit .hc-film{position:relative;background:#111;aspect-ratio:16/9}
+#hcRit video{display:block;width:100%;height:100%;object-fit:cover}
+#hcRit .hc-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1c1c1a;cursor:pointer}
+#hcRit .hc-film.on .hc-circle{display:none}
+/* 03 formula */
+#hcForm{padding:clamp(56px,7vw,120px) var(--hcside) clamp(40px,5vw,80px);background:linear-gradient(180deg,#efece5,var(--paper))}
+#hcForm .hc-fin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,84px);align-items:start}
+#hcForm .hc-about{display:grid;gap:14px}
+#hcForm .hc-ingb{display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--line)}
+#hcForm .hc-ingb button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);font:400 13px/1.2 var(--hcm);cursor:pointer}
+#hcForm .hc-ingb button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+#hcForm .hc-ingc{display:grid;gap:8px;min-height:118px;padding:20px 0 10px}
+#hcForm .hc-rid{margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#hcForm #hcRid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 24px;gap:clamp(16px,5vw,84px);align-items:center;width:100%;min-height:72px;padding:14px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+#hcForm .hc-q{font:400 17px/1.4 var(--hcj)}
+#hcForm .hc-plus{position:relative;width:14px;height:14px;justify-self:end}
+#hcForm .hc-plus::before,#hcForm .hc-plus::after{content:"";position:absolute;left:0;right:0;top:6.5px;height:1px;background:currentColor}
+#hcForm .hc-plus::after{transform:rotate(90deg)}
+#hcForm #hcRid[aria-expanded=true] .hc-plus::after{display:none}
+#hcForm #hcAns{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 24px;gap:clamp(16px,5vw,84px);align-items:center;padding:6px 0 26px}
+#hcForm #hcAns[hidden]{display:none}
+#hcForm .hc-drops{justify-self:end}
+/* 07 reuse */
+#hcReuse{display:grid;grid-template-columns:1fr 1fr;background:#123e46;color:#fff}
+#hcReuse .hc-rimg{display:block;width:100%;height:100%;min-height:360px;max-width:none;object-fit:cover}
+#hcReuse .hc-rtext{display:grid;gap:14px;align-content:center;padding:clamp(40px,6vw,96px) clamp(24px,5vw,84px)}
+#hcReuse .hc-k{color:rgba(255,255,255,.72)}
+/* 08 family archive */
+#hcRoots{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,84px);align-items:center}
+#hcRoots .hc-port{display:block}
+#hcRoots .hc-port img{display:block;width:100%;height:auto}
+@media (max-width:860px){
+ #hcHero{grid-template-columns:1fr;min-height:0}
+ #hcHero .hc-gal{aspect-ratio:4/5;min-height:0}
+ #hcHero .hc-prod{padding:28px 20px 36px}
+ #hcHero .hc-stack{max-width:none}
+ #hcHero .hc-cap{display:none}
+ #hcRit,#hcForm .hc-fin,#hcReuse,#hcRoots{grid-template-columns:1fr}
+ #hcRit .hc-film{order:-1}
+ #hcForm #hcRid{grid-template-columns:1fr 24px;gap:6px 16px}
+ #hcForm #hcRid .hc-k{grid-column:1/-1}
+ #hcForm #hcAns{grid-template-columns:1fr}
+ #hcForm .hc-drops{justify-self:start}
+ #hcReuse .hc-rimg{min-height:0;aspect-ratio:3/2}
+ .hc-sticky{left:12px;right:12px;transform:none;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.hc *{transition:none!important}}
+</style>
+<script>
+/* Hand Cream page (2 Jan brief): gallery, 15-second film on request, four ingredients, one riddle, jump to the INCI row, bottom bar */
+(()=>{const H=document.getElementById('hcHero');if(!H)return;const it=window.BZL==='it',$=s=>document.querySelector(s);
+ const imgs=[['dsc_9181','Tra i fiori di rosmarino','Rosemary in bloom','Il vasetto illustrato su una pietra al sole, davanti al rosmarino in fiore.','The illustrated jar on a sunlit stone in front of flowering rosemary.',.539,.548],['dsc_9109','Il tappo in bambù','The bamboo lid','Il marchio Bozzolasco inciso sul rivestimento in bambù del tappo, tra foglie d’ulivo e pietre.','The Bozzolasco name engraved on the bamboo finish, framed by olive leaves and stones.',.5,.582],['dsc_9084','Il libro della casa','The house book','Il vasetto in equilibrio su una pietra, accanto al libro della casa sulla terrazza.','The jar balanced on a stone beside the house book on the terrace.',.42,.258],['dsc_9099','Dalla terrazza','On the terrace','Il veliero sul vasetto, accanto a un ramo d’ulivo sulla terrazza di Varigotti.','The sailing ship on the jar beside an olive branch on the terrace in Varigotti.',.275,.405]];
+ const front=$('#hcFront'),cap=$('#hcCap'),th=$('#hcThumbs');
+ function show(i,user){const m=imgs[i];if(user||i){front.srcset='p/hc/'+m[0]+'_900.webp 900w, p/hc/'+m[0]+'.webp 1800w';front.src='p/hc/'+m[0]+'.webp'}front.alt=it?m[3]:m[4];front.style.objectPosition=(m[5]*100)+'% '+(m[6]*100)+'%';cap.textContent=it?m[1]:m[2];[...th.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))}
+ imgs.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it?m[1]:m[2]);b.innerHTML='<img src="p/hc/'+m[0]+'_t.webp" width="48" height="48" alt="" loading="lazy">';b.addEventListener('click',()=>show(i,true));th.appendChild(b)});show(0);
+ const hh=()=>{const h=document.getElementById('hdr');return h?h.getBoundingClientRect().height:0};
+ const to=id=>{const e=document.getElementById(id);if(!e)return;const y=e.getBoundingClientRect().top+scrollY-hh()+1;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=e.querySelector('h2,summary');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}};
+ document.querySelectorAll('[data-hc-to]').forEach(b=>b.addEventListener('click',()=>to(b.dataset.hcTo)));
+ const v=$('#hcFilm'),box=v.parentElement,play=$('#hcPlay');v.setAttribute('aria-label',it?'Applicazione della crema sulle mani':'How to apply the hand cream');play.setAttribute('aria-label',it?'Riproduci':'Play');
+ const start=()=>{box.classList.add('on');v.play().catch(()=>{})};play.addEventListener('click',start);$('#hcWatch').addEventListener('click',()=>{to('hcRit');start()});
+ v.addEventListener('play',()=>box.classList.add('on'));v.addEventListener('ended',()=>{box.classList.remove('on')});
+ addEventListener('hashchange',()=>{try{v.pause()}catch(_){}});
+ const ing=[['Olio d’oliva','Olive oil','Olea Europaea Fruit Oil','Il filo che ci lega a Zefferino. Aiuta a lasciare la pelle morbida.','Our link to Zefferino. An emollient that helps leave skin soft.'],['Glicerina','Glycerin','Glycerin','È un umettante. Aiuta a trattenere l’acqua nello strato superficiale della pelle.','A humectant that helps retain water in the outer layer of the skin.'],['Urea','Urea','Urea','Insieme alla glicerina, aiuta a mantenere la pelle idratata.','Works alongside glycerin to help keep skin hydrated.'],['Acido ialuronico','Hyaluronic acid','Sodium Hyaluronate','È presente come sodio ialuronato, che aiuta a trattenere l’acqua.','Present as sodium hyaluronate, which helps retain water.']];
+ const ib=$('#hcIngB'),inn=$('#hcIngN'),ind=$('#hcIngD');
+ function pick(i){inn.textContent=ing[i][2];ind.textContent=it?ing[i][3]:ing[i][4];[...ib.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))}
+ ing.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=it?g[0]:g[1];b.addEventListener('click',()=>pick(i));ib.appendChild(b)});pick(0);
+ const rid=$('#hcRid'),ans=$('#hcAns');rid.addEventListener('click',()=>{const o=rid.getAttribute('aria-expanded')!=='true';rid.setAttribute('aria-expanded',String(o));ans.hidden=!o});
+ $('#hcInci').addEventListener('click',()=>{const d=document.getElementById('inci');if(d){d.open=true;to('inci')}});
+ const st=$('#hcSticky'),ord=$('#hcOrder');let past=false,foot=false;const upd=()=>{st.hidden=!(past&&!foot)};
+ if('IntersectionObserver' in window){new IntersectionObserver(e=>{const r=e[0];past=!r.isIntersecting&&r.boundingClientRect.top<0;upd()}).observe(ord);
+  addEventListener('scroll',()=>{const f=innerHeight+scrollY>=document.documentElement.scrollHeight-260;if(f!==foot){foot=f;upd()}},{passive:true})}
+})();
 </script>
 <section id="zef" aria-label="Zefferino">
 <div class="split first">
@@ -4354,13 +4538,29 @@ const run=()=>{document.querySelectorAll('[aria-label],img[alt]').forEach(e=>{['
  const nc=document.querySelector('#navClose span');if(nc)nc.textContent='Chiudi';};
 run();setTimeout(run,800);})();</script>
 <style id="typeScale">
-:is(#q#q#q#q,#abCount,#abR button.ab-cover > span.ab-open,#abR button.ab-cover > span.ab-place,#cCopy,#cartBtn span.ctext > span,#count,#count2,#drawer p.proto,#drawer span > span,#formula summary > span,#g1Dlg button.g1-bclose,#g1Dlg div.g1-ctl > span.n,#g1Dlg div.g1-desk > p.g1-hint,#g1Dlg div.g1-face.back > p.foot,#g1Dlg div.g1-face.back > p.g1-run,#g1Dlg div.g1-face.front > p.g1-run,#g1Dlg div.g1-face.front > p.txt,#g1DlgName,#g1Obs button.ob-close > span,#g1Obs div.ob-bar > p,#g1Obs div.ob-mix > button,#g1Obs p.g1-ack.ob-ack > a,#g3 div.bz-bottom > button.bz-photo,#g3 div.og-row > a.og-quiet.og-skip,#g3 div.og-row > a.og-read.og-quiet,#g3 div.og-row > button.bz-place,#g3 div.og-row > button.bz-replay.og-quiet,#g3 p.og-chap,#g4 button.run > span,#g4 div.clock > span.time,#g4 div.location > span.g4-now,#g4 figure > div.location,#g4 section.scene > div.sub,#g5 div > p.chapter,#g5 div > p.status,#g5-again,#g5-go span,#g6 button.jump,#g6 button.replay > span,#g6 div > button.more,#g6 div > p.kicker,#g6 span.orb > span,#go,#hdr div.lang > a,#hdr div.tn.tn-a > a,#hdr div.tn.tn-b > a,#hfContact,#hfForm button,#hfHand,#hfHouse,#hfRet,#hfShip,#hfStory,#hfoot div.hf-bar > span,#hfoot div.hf-brand > p.hf-sub,#hfoot div.hf-col > a,#hfoot div.hf-col > p.hf-h,#hfoot div.hf-col > span.hf-t,#howto summary > span,#hp1 a.hv-link > span,#hp1 div.over.wrap > p.hv-ey,#hp2 a.hv-link > span,#hp2 div.hv-cap > a.hv-link.quiet,#hp3 a.hv-link > span,#hp5 button.g1-explore > span,#hp5 button.g1-pill > span,#hp5 div.g1-acts > button.g1-tlink,#hp5 div.g1-words > p.g1-eyebrow,#hvCe,#hvGoT,#hvSize,#hvStripT,#inbox summary > span,#inci div > small,#inci div.pi-b > div,#inci summary > span,#menuBtn span,#nav a.nv-sub > span,#nav a.nv-sub > span.nv-ii,#nav div.lang > a,#nav li > a,#nav li.nv-z > a,#navClose span,#og-vclose span,#ogPort button > span,#ogPortBtn,#ogPortT,#rvTime,#seaCommit div.sea-in > p.sea-k,#seaEx a.sea-link > span,#seaN,#seaWhat,#shipping summary > span,#stApts article.st-apt > p.st-k,#stApts button.st-how > span,#stBK,#stBX,#stDay div > dt,#stVXT,#stay,#stayPg a.st-jump > span,#stayPg div.st-in > p.st-k,#suggest span,#tnDrop a > span,#tnDrop a > span.nv-ii,#tnZ a,#zef div.triad.fl > span,div > a.ffoot,div > span,div.fnav > a,div.zlb > button):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
+:is(#q#q#q#q,#abCount,#abR button.ab-cover > span.ab-open,#abR button.ab-cover > span.ab-place,#cCopy,#cartBtn span.ctext > span,#count,#count2,#drawer p.proto,#drawer span > span,#formula summary > span,#g1Dlg button.g1-bclose,#g1Dlg div.g1-ctl > span.n,#g1Dlg div.g1-desk > p.g1-hint,#g1Dlg div.g1-face.back > p.foot,#g1Dlg div.g1-face.back > p.g1-run,#g1Dlg div.g1-face.front > p.g1-run,#g1Dlg div.g1-face.front > p.txt,#g1DlgName,#g1Obs button.ob-close > span,#g1Obs div.ob-bar > p,#g1Obs div.ob-mix > button,#g1Obs p.g1-ack.ob-ack > a,#g3 div.bz-bottom > button.bz-photo,#g3 div.og-row > a.og-quiet.og-skip,#g3 div.og-row > a.og-read.og-quiet,#g3 div.og-row > button.bz-place,#g3 div.og-row > button.bz-replay.og-quiet,#g3 p.og-chap,#g4 button.run > span,#g4 div.clock > span.time,#g4 div.location > span.g4-now,#g4 figure > div.location,#g4 section.scene > div.sub,#g5 div > p.chapter,#g5 div > p.status,#g5-again,#g5-go span,#g6 button.jump,#g6 button.replay > span,#g6 div > button.more,#g6 div > p.kicker,#g6 span.orb > span,#go,#hdr div.lang > a,#hdr div.tn.tn-a > a,#hdr div.tn.tn-b > a,#hfContact,#hfForm button,#hfHand,#hfHouse,#hfRet,#hfShip,#hfStory,#hfoot div.hf-bar > span,#hfoot div.hf-brand > p.hf-sub,#hfoot div.hf-col > a,#hfoot div.hf-col > p.hf-h,#hfoot div.hf-col > span.hf-t,#howto summary > span,#hp1 a.hv-link > span,#hp1 div.over.wrap > p.hv-ey,#hp2 a.hv-link > span,#hp2 div.hv-cap > a.hv-link.quiet,#hp3 a.hv-link > span,#hp5 button.g1-explore > span,#hp5 button.g1-pill > span,#hp5 div.g1-acts > button.g1-tlink,#hp5 div.g1-words > p.g1-eyebrow,#hvCe,#hvGoT,#hvSize,#hvStripT,#inbox summary > span,#inci div > small,#inci div.pi-b > div,#inci summary > span,#menuBtn span,#nav a.nv-sub > span,#nav a.nv-sub > span.nv-ii,#nav div.lang > a,#nav li > a,#nav li.nv-z > a,#navClose span,#og-vclose span,#ogPort button > span,#ogPortBtn,#ogPortT,#rvTime,#seaCommit div.sea-in > p.sea-k,#seaEx a.sea-link > span,#seaN,#seaWhat,#shipping summary > span,#stApts article.st-apt > p.st-k,#stApts button.st-how > span,#stBK,#stBX,#stDay div > dt,#stVXT,#stay,#stayPg a.st-jump > span,#stayPg div.st-in > p.st-k,#suggest span,#tnDrop a > span,#tnDrop a > span.nv-ii,#tnZ a,div > a.ffoot,div > span,div.fnav > a,div.zlb > button):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
 :is(#q#q#q#q,#fCap,#fNext span.fch-k,#fNext span.fch-s,#fPhoto figcaption.fpcap,#g2GoT,#g2LNow,#g2LThen,#hvCta,#og-paircap,#og-read,#og-story button.plus > span,#og-story div.ending > a.line,#og-story figcaption > span,#og-toggle,#ogPort p.op-cap,#riddle span.ch,#riddle2,#seaCommit div.sea-in > p.sea-note,#seaSame figure > figcaption,#zMore,#zToCream,#zef div.num > small,#zef div.words > p.eyebrow.fl,#zef figcaption.cap > span,#zef figcaption.cap > span.zoom,#zr div.zr-in > p.zr-ask,#zrA,#zrClose,#zrNext,#zrOpen,#zrRev,#zt):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
-:is(#q#q#q#q,#abR button.ab-cover > span.ab-line,#contact div.c-row > p.c-lead,#formula div.pi-b > p,#g1Obs div.ob-text > p,#g2Caption,#g3 div.bz-before > p,#g4 section.scene > p,#g5 div > p.detail,#g6 button.touch > span.hint,#howto div.pi-b > p,#hp5 div.g1-story > p.g1-lead,#hvLead,#inbox div.pi-b > p,#labels div.label > span,#og-question p,#og-story div > p,#og-story div > p.motto,#og-story div.endcopy > p,#og-story div.ending > p,#og-story div.ending > p.closeLine,#og-story div.narration > p,#seaCommit div.sea-in > p.sea-terms,#seaEx details > p,#seaEx details > summary,#seaSame div.sea-txt > p.sea-story,#seaTerr figcaption > p,#shipping div.pi-b > p,#stBP,#stDay div > dd,#stHouse div > p.st-lead,#zef div.fcream > p,#zef div.fend > p,#zef div.words > p,#zef div.words > p.beat-first,#zef div.words > p.beat.fl,#zef div.words > p.beat.freedom,#zef div.words > p.fl,#zef div.words > p.lead.fl,#zef div.words > p.motto.fl,#zr div.zr-in > p.zr-src,div.over.wrap > p.hero-sub,section.lede.wrap > p.body):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
+:is(#q#q#q#q,#contact div.c-row > p.c-lead,#formula div.pi-b > p,#g1Obs div.ob-text > p,#g2Caption,#g3 div.bz-before > p,#g4 section.scene > p,#g5 div > p.detail,#howto div.pi-b > p,#hp5 div.g1-story > p.g1-lead,#inbox div.pi-b > p,#labels div.label > span,#og-question p,#og-story div > p,#og-story div > p.motto,#og-story div.endcopy > p,#og-story div.ending > p,#og-story div.narration > p,#seaEx details > p,#seaSame div.sea-txt > p.sea-story,#shipping div.pi-b > p,#stBP,#stDay div > dd,#stHouse div > p.st-lead,#zef div.fcream > p,#zef div.fend > p,#zef div.triad.fl > span,#zef div.words > p,#zef div.words > p.beat-first,#zef div.words > p.beat.fl,#zef div.words > p.fl,#zef div.words > p.lead.fl,#zr div.zr-in > p.zr-src,section.lede.wrap > p.body):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
 :is(#q#q#q#q,#labels div.label > b):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important;font-weight:500!important}
 :is(#q#q#q#q,#zr div.zr-row > p.zr-q):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important}
-:is(#q#q#q#q,#contact p.c-mail > a,#fLine,#fNext span.fch-t,#g1Dlg div.g1-face.back > h2,#g1Dlg div.g1-face.front > h2.mini,#g1Dlg div.g1-face.front > p.ask,#g1ObsT,#g2Title,#g3 div.bz-after > h2,#g3 div.bz-before > h2,#g4 section.scene > h2,#g5 div > h2,#hp5 div.g1-story > h2,#og-endtitle,#og-formtitle,#og-h2,#og-qtext,#seaCT,#seaET,#seaST,#stAT,#stApts article.st-apt > h3,#stDT,#stHT,#zef div.words > h2.fl,html:not(.zefpage) #zef div.words > h1.fl):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important;font-weight:500!important;line-height:1.5!important}
+:is(#q#q#q#q,#abR button.ab-cover > span.ab-line,#g6 button.touch > span.hint,#hvLead,#og-story div.ending > p.closeLine,#seaCommit div.sea-in > p.sea-terms,#seaEx details > summary:not([class]),#seaTerr figcaption > p:not([class]),#zef div.words > p.beat.freedom,#zef div.words > p.motto.fl,div.over.wrap > p.hero-sub):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"Jost","Century Gothic","Segoe UI",sans-serif!important;font-size:17px!important;line-height:1.45!important}
+:is(#q#q#q#q,#contact p.c-mail > a,#fLine,#fNext span.fch-t,#g1Dlg div.g1-face.back > h2,#g1Dlg div.g1-face.front > h2.mini,#g1Dlg div.g1-face.front > p.ask,#g1ObsT,#g2Title,#g3 div.bz-after > h2,#g3 div.bz-before > h2,#g4 section.scene > h2,#g5 div > h2,#hp5 div.g1-story > h2,#og-endtitle,#og-formtitle,#og-h2,#og-qtext,#seaCT,#seaET,#seaST,#stAT,#stApts article.st-apt > h3,#stDT,#stHT,#zef div.words > h2.fl,html:not(.zefpage) #zef div.words > h1.fl):not(h1,h1 *,[data-g=ack],[data-g=ack] *,#dock *,.yr,.sea-eur,.mark,.hf-logo,.ab-mark,#g4 strong,svg *){font-family:"Jost","Century Gothic","Segoe UI",sans-serif!important;font-size:17px!important;font-weight:400!important;line-height:1.4!important}
 :is(#q#q#q#q,#cTitle,#g6 div > h3:not([class]),#g6Title,#hvTitle,#og-title,#stTitle,div.over.wrap > h1:not([class]),html.zefpage #zef div.words > h1.fl){font-family:"Jost","Century Gothic","Segoe UI",sans-serif!important;font-size:clamp(40px,4.6vw,59px)!important}
 </style>
-<style>:is(#q#q#q#q,#zef .triad span,#zef .triad){font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace!important;font-size:13px!important;font-weight:500!important;line-height:1.5!important}</style>
+<style>:is(#q#q#q#q,#zef .triad span,#zef .triad){font-family:"Jost","Century Gothic","Segoe UI",sans-serif!important;font-size:17px!important;font-weight:400!important;line-height:1.4!important}</style>
 <style>@media (min-width:641px) and (min-height:681px) and (max-height:800px){.bz-o{--round:clamp(170px,min(60vw,34svh),344px)}}@media (min-width:641px) and (min-height:471px) and (max-height:680px){.bz-o{--round:clamp(126px,min(50vw,28svh),214px)}}</style>
+<style>html.house.on-paper:not(.at-foot) #hdr:not(:hover){background:var(--paper);color:var(--ink)}</style>
+<style>
+#hdr .tn a,#hdr .tn a[aria-current],#hdr .lang a,#nav a,#nav a[aria-current]{border-bottom:0!important;text-decoration:none!important;background-image:none!important}
+.hv-link,.hv-link.quiet{border-bottom:0!important;text-decoration:none!important}
+#hdr .tn-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px}
+#hdr .tn-ic svg{display:block}
+#hdr .tn-ic .tn-tip{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 9px;border-radius:3px;background:#1c1c1a;color:#fff;font:400 12px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace!important;opacity:0;pointer-events:none;transition:opacity .15s}
+#hdr .tn-ic:hover .tn-tip,#hdr .tn-ic:focus-visible .tn-tip{opacity:1}
+#hdr .tn-ic[aria-current]{opacity:1}
+#cartBtn .ctext{display:none!important}#cartBtn .cicon{display:inline-block!important}#cartBtn{display:inline-flex;align-items:center;gap:5px}
+</style>
+<style>
+@media (min-width:1000px){#hdr .left{display:flex;align-items:center;gap:28px}#hdr .tn-a{display:flex!important}#hdr .menuBtn{display:inline-flex!important}#hdr .menuBtn [data-k]{display:inline!important;font:400 13px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.03em}}
+#hdr .tn-b,#hdr .tn-a > a[data-go=house],#hdr .tn-a .tn-z{display:none!important}
+</style>
